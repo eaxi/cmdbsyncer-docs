@@ -9,12 +9,12 @@ The Included Playbook cmk_server_mngmnt.yml makes use of the following functions
 ## How It works
 
 Configure your Checkmk Target Version, and your Checkmk Sites inside the Syncer. 
-Then run the Playbook.  The Configuration can be Found in **Rules→ Checkmk**
+Then run the Playbook.  The Configuration can be Found in **Modules → Checkmk Server**
 
 Now the Details:
 
 ### CMK Server Settings
-**Rules →Checkmk →CMK Server Settings** <br>
+**Modules → Checkmk Server → Checkmk Site Updates and Creation** <br>
 Here you set the Target Version you want to use. The needed information can be found on the Checkmk Download Page:
 
 ![](img/cmk_download.png)
@@ -70,7 +70,7 @@ the *Download Proxy* of each entry. Only the version changes, so a filename
 that does not use `{{CMK_VERSION}}` has to be adapted in the form.
 
 ### CMK Sever Sites
-**Rules →Checkmk →CMK Server Sites** <br>
+**Modules → Checkmk Server → Site Settings** <br>
 As Second you add all your Sites here. Every Entry references to a Server Setting entry.
 Make sure that the operating system will match to the Server Settings.
 
@@ -96,7 +96,7 @@ For each Site, you can set Ansible Custom Variables if you need special Settings
 With the settings done, you can run Ansible now.
 
 From the web interface, click **Run Playbook** in the last column of an
-entry in **Rules → Checkmk → CMK Server Settings**. For several entries at
+entry in **Modules → Checkmk Server → Checkmk Site Updates and Creation**. For several entries at
 once, select them and choose **Run Manage OMD Server** in the action menu.
 The playbook then only runs on the servers of the enabled sites that
 use the selected settings, and the page of the run opens with its log.
