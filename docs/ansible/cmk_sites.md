@@ -33,6 +33,7 @@ When you create a rule, you find the following options:
 | Name | Name of config set |
 | Enabled | Disabled settings take all their sites out of the inventory, the playbook does not touch them. Can also be switched in the list |
 | Server User | User for Ansible to connect to the Server. Sudo needs to be possibe |
+| Server SSH Private Key | Optional private key for the login as Server User, pasted as a whole (`-----BEGIN ... PRIVATE KEY-----`). Stored encrypted and never shown again; leave the field empty to keep the stored key, or tick *Remove stored SSH Private Key*. A key protected by a passphrase is refused, the run has nobody to ask for it. Without a key, the SSH setup of the Syncer host applies |
 | CMK Version | Version's String like 2.1.0p19 |
 | CMK Edition | The edition as `omd` names it. Up to 2.4: Enterprise, RAW, Cloud or MSP. From 2.5 on: Community, Pro, Ultimate or Ultimate with Multi-Tenancy |
 |CMK Version Filename | Filename like found on the cmk download server, example: check-mk-enterprise-{{CMK_VERSION}}_0.bullseye_amd64.deb |
@@ -92,6 +93,9 @@ Every selected settings entry gets a run of its own. Settings whose sites
 share a server are refused together, so two installations never run on
 the same server at once: start them one after another.
 Starting it needs the Ansible right in addition to the Checkmk right. Disabled settings show no button and are skipped in the action.
+With a *Server SSH Private Key* in the settings, these runs log in with it;
+the key is only written to a file for the duration of the run. A run on the
+command line uses the SSH setup of the user running it.
 
 On the command line:
 
