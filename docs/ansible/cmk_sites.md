@@ -34,7 +34,7 @@ When you create a rule, you find the following options:
 | Enabled | Disabled settings take all their sites out of the inventory, the playbook does not touch them. Can also be switched in the list |
 | Server User | User for Ansible to connect to the Server. Sudo needs to be possibe |
 | Server SSH Private Key | Optional private key for the login as Server User, pasted as a whole (`-----BEGIN ... PRIVATE KEY-----`). Stored encrypted and never shown again; leave the field empty to keep the stored key, or tick *Remove stored SSH Private Key*. A key protected by a passphrase is refused, the run has nobody to ask for it. Without a key, the SSH setup of the Syncer host applies |
-| CMK Version | Version's String like 2.1.0p19 |
+| CMK Version | Version's String like 2.1.0p19. Can also be changed in the list |
 | CMK Edition | The edition as `omd` names it. Up to 2.4: Enterprise, RAW, Cloud or MSP. From 2.5 on: Community, Pro, Ultimate or Ultimate with Multi-Tenancy |
 |CMK Version Filename | Filename like found on the cmk download server, example: check-mk-enterprise-{{CMK_VERSION}}_0.bullseye_amd64.deb |
 | Installation Staging Path | Controller directory the downloaded installer is staged in. Empty = `/tmp`. Set a path outside `/tmp` when the executing user can't reliably use `/tmp` (permission issues, or the private `/tmp` under mod_wsgi). |
@@ -57,6 +57,17 @@ editions; applying a version switches the edition to the name of its release.
 The list is only loaded on that click, by the Syncer, through the *Download
 Proxy* of the saved settings. Without internet access the form just says so,
 and the examples below the button still show the format.
+
+#### Update the version in the list
+
+The *Cmk Version* column of the list can be edited with a click on the
+version. **Check checkmk.com for updates** above the list looks up the
+newest patch release of the major release each entry uses, for example
+`2.5.0p21` for an entry on `2.5.0p19`, and offers it as **Set 2.5.0p21**;
+one click saves it. Entries already on the newest patch release show *Up to
+date*. As in the form, the Syncer loads the list from checkmk.com, through
+the *Download Proxy* of each entry. Only the version changes, so a filename
+that does not use `{{CMK_VERSION}}` has to be adapted in the form.
 
 ### CMK Sever Sites
 **Rules →Checkmk →CMK Server Sites** <br>
