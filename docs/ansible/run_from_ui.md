@@ -25,6 +25,21 @@ Each playbook from the [manifest](playbook_manifest.md) shows up as a card with 
 
 After clicking, the page redirects to the freshly created run record. Status is `Running` while the daemon thread executes. While it runs, the page adds the new log lines every two seconds and updates status, end time and exit code in place, without reloading; the log only follows the output while it is scrolled to the bottom. The full stdout/stderr is rendered inline as a scrollable log block.
 
+Every run also writes to **Settings → Log** with source `Ansible`, also runs
+of the cron and of the playbook rules:
+
+- When it starts: playbook, target hosts, inventory, mode, source, who started
+  it and the id of the run. Runs of playbook rules leave this entry out, they
+  fire often.
+- When it ends: the status, exit code and duration, and the `PLAY RECAP` line
+  of every host. A failed run is marked as error, so notification rules on the
+  log pick it up: it lists for every failed host the task and the reason, for
+  example `srv01: Install Checkmk Version: SyntaxError: ...`, or the `ERROR!`
+  of Ansible itself, and names the failed hosts as affected hosts.
+
+Extra vars and passwords never go into the log; the whole output stays on the
+page of the run.
+
 ## Run History
 
 The history table sorts by `started_at` descending and offers filters for **playbook**, **host**, **status**, **mode** (run / preview), and **source** (UI / rule / CLI). Use it to:
