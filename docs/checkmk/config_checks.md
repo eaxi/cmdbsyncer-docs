@@ -4,8 +4,9 @@
 A Checkmk site collects leftovers over the years: rules nobody needs any more,
 two checks doing the same job, migrations that were started and never finished.
 The Configuration Checks look at the setup of a site and list these problems,
-each with the rules involved and what to do about it. The list can be exported
-as a PDF report.
+each with the rules involved and what to do about it. Another check lists the
+unhandled problems of the monitoring, grouped to work them off. The list can be
+exported as a PDF report.
 
 Go to: _Modules → Checkmk → Data Quality → Configuration Checks_.
 
@@ -114,6 +115,28 @@ endpoint counts as a **web page check**.
 When the certificate check uses other connection settings than the web page
 check, the report names the settings that differ (never their values), so you
 can carry them over when merging.
+
+## Unhandled problems
+
+This check reads the monitoring of the site and lists every problem nobody has
+taken care of yet, grouped so you can work them off one kind at a time.
+
+A problem counts as **unhandled** as in the Checkmk views: it is not
+acknowledged, and neither it nor its host is in a scheduled downtime. Services
+on a host that is DOWN or UNREACHABLE are left out, there the host is the
+problem. The numbers on top say how many problems were skipped for which reason.
+
+The services are grouped by **check type**: the check plugin (`df`,
+`cpu_loads`, ...) or the active check (`httpv2 (active check)`). The type with
+the worst state comes first, CRIT before UNKNOWN before WARN, then the type with
+the most services. The same problem on many hosts usually has one cause.
+
+| Topic                          | Meaning                                                                                                                                                              | What to do                                                                                               |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| Hosts DOWN or UNREACHABLE      | Hosts that are not UP. Columns: host, state, output.                                                                                                                 | Bring the host back, set a downtime for planned work, or remove the host from the monitoring.            |
+| Agent or data source fails     | The `Check_MK` service is not OK: the agent, SNMP or a special agent delivered no data, so the other services of the host are not updated.                           | Fix the connection to the agent or the data source.                                                      |
+| Service discovery pending      | The `Check_MK Discovery` service reports unmonitored or vanished services or changed host labels.                                                                    | Run a service discovery and accept the changes, or disable the services that should not be monitored.    |
+| Service problems by check type | All other services that are WARN, CRIT or UNKNOWN, one row per check type with the worst state, the number of services and hosts, and every service with its output. | Work through the check types from the top: fix the cause, adjust the levels, or acknowledge the problem. |
 
 ## Adding a check
 
