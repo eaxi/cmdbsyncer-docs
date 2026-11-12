@@ -42,7 +42,7 @@ permissions. Each permission unlocks the matching part of the UI:
 | Account Management | the Accounts views and the values in **View Cache Details** of a host, which can hold account credentials |
 | Projects <span class="since">Since 4.3</span> | the Projects views |
 | Cron <span class="since">Since 4.3</span> | the Cron groups + status views |
-| Data Quality <span class="since">Since 4.3</span> | the Data Quality dashboard |
+| Data Quality <span class="since">Since 4.3</span> | the Data Quality dashboard and Attribute Values |
 | Generic Rules | Filter, Rewrite and Custom Attribute rules |
 | Approvals | the critical-label approval queue |
 | Log View, Files, User Management, … | the matching views |

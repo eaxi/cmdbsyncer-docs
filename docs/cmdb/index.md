@@ -360,7 +360,9 @@ Manage all your presets from **Settings → Saved Searches**.
 ## Data Quality dashboard
 
 The **Data Quality** menu item opens a single read-only page that
-summarises the state of your fleet without scrolling through Hosts:
+summarises the state of your fleet without scrolling through Hosts.
+[Attribute Values](../basics/attribute_values.md), linked at the top, lists
+the values of each label and inventory attribute. The dashboard shows:
 
 - **KPI scorecard** at the top — live, stale (with %), hosts missing
   CMDB fields (with %), duplicate clusters and silent sources, each
