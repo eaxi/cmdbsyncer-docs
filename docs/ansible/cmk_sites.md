@@ -34,6 +34,7 @@ When you create a rule, you find the following options:
 | Enabled | Disabled settings take all their sites out of the inventory, the playbook does not touch them. Can also be switched in the list |
 | Server User | User for Ansible to connect to the Server. Sudo needs to be possibe |
 | Server SSH Private Key | Optional private key for the login as Server User, pasted as a whole (`-----BEGIN ... PRIVATE KEY-----`). Stored encrypted and never shown again; leave the field empty to keep the stored key, or tick *Remove stored SSH Private Key*. A key protected by a passphrase is refused, the run has nobody to ask for it. Without a key, the SSH setup of the Syncer host applies |
+| Ask for the SSH password on Run | Run Playbook asks for the password of the Server User, for that run only and never stored; needs `sshpass` on the Syncer host. The action for several entries and the weekly schedule leave these settings out, nobody is there to ask |
 | CMK Version | Version's String like 2.1.0p19. Can also be changed in the list |
 | CMK Edition | The edition as `omd` names it. Up to 2.4: Enterprise, RAW, Cloud or MSP. From 2.5 on: Community, Pro, Ultimate or Ultimate with Multi-Tenancy |
 |CMK Version Filename | Filename like found on the cmk download server, example: check-mk-enterprise-{{CMK_VERSION}}_0.bullseye_amd64.deb |
@@ -123,7 +124,18 @@ A cluster of appliances and a server that is no appliance are refused.
 With the settings done, you can run Ansible now.
 
 From the web interface, click **Run Playbook** in the last column of an
-entry in **Modules → Checkmk Server → Checkmk Site Updates and Creation**. For several entries at
+entry in **Modules → Checkmk Server → Checkmk Site Updates and Creation**. A
+dialog asks before the run. Tick **Ask for passwords** when the Server User
+needs them; with *Ask for the SSH password on Run* set in the settings, the
+dialog opens with it ticked and the SSH password is a must:
+
+| Field          | Description                                                                                                 |
+| :------------- | :---------------------------------------------------------------------------------------------------------- |
+| SSH password   | Login of the Server User. Empty: the SSH key of the settings or of the Syncer host. Needs `sshpass` there.  |
+| sudo password  | For the steps that run as root. Empty: the SSH password, as `ansible-playbook -k -K` does.                  |
+
+Both are used for this run only: they go into a file of the run that only the
+Syncer can read, never onto the command line, and are not stored. For several entries at
 once, select them and choose **Run Manage OMD Server** in the action menu.
 The playbook then only runs on the servers of the enabled sites that
 use the selected settings, and the page of the run opens with its log.
@@ -159,6 +171,10 @@ week. If checkmk.com can't be reached, the next pass of that day tries again;
 a day missed completely waits for the next week. With both options set the
 playbook runs with the new version. Due entries run one after the other,
 each waits for its playbook to end, so the cron group stays busy meanwhile.
+Settings with *Ask for the SSH password on Run* still get the version check,
+but the playbook does not run: the run is logged as failed, start it with
+**Run Playbook**.
+
 Entries another one depends on run first when both are due in the same pass.
 A dependency that leads back to the entry itself is refused, and an entry
 others depend on can't be deleted.
