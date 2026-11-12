@@ -6,6 +6,34 @@ On successful bind, CMDBsyncer looks up a local user by email and logs that user
 
 Roles and the `global_admin` flag can be driven from LDAP group membership via `LDAP_ROLE_MAPPING` — see [Role Mapping](#role-mapping) below. When role mapping is configured, LDAP is the source of truth: permissions are recomputed on every login.
 
+## Setting It Up
+
+**Settings → Configuration → Edit local_config.py**, card **LDAP login**:
+
+1. **Fill for Active Directory** or **Fill for OpenLDAP** sets how users are
+   found: the search filter and the name attribute, and empties
+   `LDAP_USER_DN_TEMPLATE`, so the service account searches the user.
+   Server, service account and search base stay as they are.
+1. Enter `LDAP_SERVER`, `LDAP_BIND_USER`, `LDAP_BIND_PASSWORD` and
+   `LDAP_SEARCH_BASE` of your directory.
+1. Under **Test login**, enter the login and password of a directory user,
+   as they would type them on the login page, and click **Test login**. The
+   test uses the values of the card, before they are applied, and saves
+   nothing. It lists every step: the search with the service account, the
+   user found, the login of the user, the groups, the required group, the
+   local user and the rights `LDAP_ROLE_MAPPING` gives. A failing step comes
+   with what it most likely means, for example an unreachable server, a
+   refused service account, a search base that does not exist or, for
+   Active Directory, a wrong password, an expired password or a locked
+   account. Each test is logged under **Settings → Log** with source `AUTH`,
+   who ran it and the result, never the password.
+1. **Apply preset** and restart the Syncer: the LDAP keys take effect after
+   a restart.
+
+The card shows the values stored in `local_config.py`; the bind password is
+never shown, an empty field keeps it. Emptying any other field and applying
+removes the key, so it goes back to its default.
+
 ## How It Works
 
 Two modes are supported. Pick the one that matches your directory setup:
@@ -154,7 +182,12 @@ DNs are compared case-insensitively and normalized via `ldap3.utils.dn.safe_dn`,
 
 If the LDAP bind fails (wrong password, user not in directory, server unreachable) and a local user with the same email exists with a local password set, that password is tried next. You can therefore mix LDAP users and local service accounts without additional configuration.
 
-Connection errors (server unreachable, bad TLS, misconfigured service account) are surfaced to the user as `LDAP Error: <reason>` and the login is aborted — the flow does not fall through to the local password in that case, to avoid silently masking misconfiguration.
+The Syncer waits 10 seconds for the server. An unreachable server, bad TLS
+or a refused service account count as a failed LDAP login as well, so the
+local password is tried next; **Test login** on the LDAP card and
+**Settings → Log** with `AUTH_DEBUG` show the reason. Only an incomplete
+configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
+`LDAP_BIND_USER`) aborts the login with `LDAP Error`.
 
 ## Security Notes
 
@@ -165,6 +198,9 @@ Connection errors (server unreachable, bad TLS, misconfigured service account) a
     The `LDAP_BIND_PASSWORD` sits in `local_config.py` on disk. Restrict file permissions accordingly (`chmod 640`, owner = the user running CMDBsyncer). Prefer a read-only service account that can only search, never modify.
 
 ## Troubleshooting
+
+Start with **Test login** on the LDAP card, see [Setting It Up](#setting-it-up):
+it names the step that fails and what it most likely means.
 
 ### `LDAP Error: LDAP_SERVER not configured`
 
