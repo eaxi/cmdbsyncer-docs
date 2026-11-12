@@ -182,3 +182,18 @@ several settings shows up with only one of them there. To run for one
 settings entry, use the provider `cmk_sites:<settings name>`, for example
 `cmk_sites:Test`, see [Inventory Providers](inventory_providers.md).
 
+#### Temp files
+
+The Checkmk server playbooks keep the temp files of Ansible on the servers in
+`/tmp`, also on the command line, and Ansible removes them again. Nothing lands
+in the home of the login user (`/root/.ansible/tmp`), so file integrity checks
+like AIDE do not report a run. Runs started by the Syncer do the same for every
+playbook, also on the Syncer host itself.
+
+On the command line, Ansible still writes its own scratch files on the Syncer
+host to `~/.ansible/tmp`. To keep them in `/tmp` as well, set it for the call:
+
+```bash
+ANSIBLE_LOCAL_TEMP=/tmp ansible-playbook -i cmk_server_inventory cmk_server_mngmt.yml
+```
+
