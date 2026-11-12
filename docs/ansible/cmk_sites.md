@@ -92,6 +92,33 @@ For each Site, you can set Ansible Custom Variables if you need special Settings
 
 ![](attachments/Pasted%20image%2020250118094335.png)
 
+### Checkmk Appliance
+
+A standalone Checkmk Appliance is updated with its own playbook,
+**Checkmk: Update Checkmk Appliance** (`cmk_appliance_mngmt.yml`). It uses
+the same CMK Server Settings and Site Settings, but is started from
+**Modules → Ansible → Run Playbook** with the inventory provider
+`cmk_sites:<settings name>`, not with the Run Playbook button of the
+settings. It does what the web interface of the appliance does: it unpacks
+the CMA package below `/omd/versions`, makes it the default version, runs its
+post-install and updates the site.
+
+What the appliance needs:
+
+- Root access over SSH, switched on in the device settings of the
+  appliance. Set *Server User* to `root`, ideally with a *Server SSH Private
+  Key*. Checkmk does not intend this as an automation path, so test it on one
+  appliance first.
+- A CMA package of a commercial edition for the platform of the appliance,
+  for example `check-mk-pro-{{CMK_VERSION}}-4-x86_64.cma`. **Fill in from
+  checkmk.com** offers it as platform *Checkmk Appliance*. The playbook
+  checks the platform and the minimal firmware version of the package before
+  it installs anything.
+- The site exists already. A new site is created in the web interface of the
+  appliance, the playbook refuses to create one there.
+
+A cluster of appliances and a server that is no appliance are refused.
+
 ### Run the automation
 With the settings done, you can run Ansible now.
 
