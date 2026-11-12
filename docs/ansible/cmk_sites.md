@@ -198,6 +198,20 @@ several settings shows up with only one of them there. To run for one
 settings entry, use the provider `cmk_sites:<settings name>`, for example
 `cmk_sites:Test`, see [Inventory Providers](inventory_providers.md).
 
+#### When the site update fails
+
+On Checkmk 2.5 the site update runs a pre-flight check and aborts on what
+would break the site: local files that do not work with the new version,
+like an own web plugin, or a missing license. The playbook then starts the site
+on its old version again and fails with the reasons `omd update` gave, for
+example `Incompatible local file '.../my-plugin.py'` or `A valid and
+non expired license is needed before updating`. They show in the log of the run
+and under **Settings → Log**. Fix them, for example by updating or removing the
+local file and licensing the site, then run again.
+
+A downtime that could not be set before the update does not stop it; the run
+says why, for example `HTTP 401 Unauthorized`.
+
 #### Temp files
 
 The Checkmk server playbooks keep the temp files of Ansible on the servers in
