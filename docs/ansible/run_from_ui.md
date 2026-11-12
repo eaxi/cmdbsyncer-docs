@@ -23,7 +23,7 @@ Each playbook from the [manifest](playbook_manifest.md) shows up as a card with 
 | **Preview** | Runs `ansible-playbook --check --diff`. No changes are applied; the rendered diff lands in the run log so you can review it before clicking Run. |
 | **Run** | Runs the playbook for real. |
 
-After clicking, the page redirects to the freshly created run record. Status is `Running` while the daemon thread executes; refresh to see it transition to `Success` / `Failure`. The full stdout/stderr is rendered inline as a scrollable log block.
+After clicking, the page redirects to the freshly created run record. Status is `Running` while the daemon thread executes. While it runs, the page adds the new log lines every two seconds and updates status, end time and exit code in place, without reloading; the log only follows the output while it is scrolled to the bottom. The full stdout/stderr is rendered inline as a scrollable log block.
 
 ## Run History
 
