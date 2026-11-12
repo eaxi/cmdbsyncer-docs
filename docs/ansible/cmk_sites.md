@@ -135,6 +135,44 @@ With a *Server SSH Private Key* in the settings, these runs log in with it;
 the key is only written to a file for the duration of the run. A run on the
 command line uses the SSH setup of the user running it.
 
+#### Weekly schedule
+
+Each settings entry can update its sites on its own day, so production and
+test servers are updated separately. In the section *Weekly Schedule* of the
+form choose:
+
+| Option | Description |
+|:-------|:------------|
+| Weekday | The day of the weekly run. *No schedule* = only by hand |
+| Hour | The hour of the run on that day |
+| Check for new version | Look up the newest patch release of the major release of *CMK Version* on checkmk.com and set it as *CMK Version*, as **Check checkmk.com for updates** does |
+| Install and update the sites | Run Manage OMD Server, as the **Run Playbook** button does: installs *CMK Version* on the servers and updates the enabled sites of this entry to it |
+| Only after success of | Optional: another settings entry, for example the test servers for production. This entry runs only if the weekly run of the other one succeeded within the last 7 days, and takes the version the other one ended with instead of looking up the newest one, so production gets exactly what was tested. Otherwise the run is skipped and logged as an error |
+
+Weekday and hour are the trigger, the two options say what happens then.
+
+The runs are done by the cron job **Checkmk Server: Scheduled Updates**. Add
+it to a cron group with the interval *Every 15 minute*, see
+[Cronjobs](../basics/cron.md). On each pass it runs the entries whose day
+and hour have come and that did not run yet that day; an entry runs once a
+week. If checkmk.com can't be reached, the next pass of that day tries again;
+a day missed completely waits for the next week. With both options set the
+playbook runs with the new version. Due entries run one after the other,
+each waits for its playbook to end, so the cron group stays busy meanwhile.
+Entries another one depends on run first when both are due in the same pass.
+A dependency that leads back to the entry itself is refused, and an entry
+others depend on can't be deleted.
+
+Every run writes to **Settings → Log** with source *Checkmk Server*: one
+entry when the playbook starts, and one with the result (*success*,
+*failure* or *skipped*), the version before and after, the servers and the
+id of the Ansible run. Failures and skipped runs are marked as errors, so a
+notification rule on the log picks them up. A failed or skipped run also
+marks the cron group as failed; the playbook run shows up under the Ansible
+runs with source *Cron*. The *Weekly Schedule* column of the list shows the
+plan of each entry, what it depends on and the result of its last run.
+Disabled settings are skipped.
+
 On the command line:
 
 `ansible-playbook -i cmk_server_inventory cmk_server_mngmt.yml`
