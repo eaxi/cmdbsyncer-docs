@@ -95,7 +95,7 @@ You can run Ansible now with the wanted Play books. I would recommend to always 
 The Ansible shipped with the Syncer is version 14. It needs:
 
 - Python 3.12 or newer on the server running Ansible. With an older Python, `pip install 'cmdbsyncer[ansible]'` finds no matching version.
-- Python 3.9 or newer on the target hosts. RedHat 8 ships Python 3.6 as system Python: install a newer one there and point `ansible_python_interpreter` to it.
+- Python 3.9 or newer on the target hosts. RedHat 8 ships Python 3.6 as system Python: install a newer one there and point `ansible_python_interpreter` to it. The bundled playbooks install RPM packages with the `dnf` command, so they also work there; the `dnf` module of own playbooks only runs with the Python 3.6 of the system's dnf bindings and fails with `SyntaxError: future feature annotations is not defined`. Use the command in own playbooks too, or point `ANSIBLE_PLAYBOOK_BIN` in `local_config.py` at an older Ansible of the system.
 
 If you have your own playbooks, check their conditions. A `when` must give a real true or false, a plain string or number stops the task with `Conditionals must have a boolean result`. Extra Vars given as `name=value` are always strings, so write `when: my_flag | bool`. See the [Ansible porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) for everything else.
 
