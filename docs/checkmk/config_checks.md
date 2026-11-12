@@ -12,7 +12,9 @@ Go to: _Modules → Checkmk → Data Quality → Configuration Checks_.
 
 !!! note
     The checks only read from Checkmk. They never change, delete or activate
-    anything. Cleaning up is up to you, with the report in hand.
+    anything. Cleaning up is up to you, with the report in hand. The one
+    exception you start yourself: the service discovery on the hosts of the
+    topic *Service discovery pending*, see below.
 
 ## Permissions
 
@@ -36,6 +38,9 @@ Each card is split by topic, one topic per kind of problem:
   this topic (a failing service has host, state and output, a duplicate has URL,
   scope and the checks involved). Topics without findings show "No findings".
 
+Every topic folds: a click on its title opens or closes it. Topics without
+findings start closed, a click on a topic in the summary opens it.
+
 Every rule involved is given with its id, to find it in Checkmk.
 
 ## Export as PDF
@@ -55,6 +60,18 @@ pip install 'cmdbsyncer[extras]'   # or just: pip install fpdf2
 The Docker image installs the extras already. Without the package the page and
 the checks work as usual; only the **Export PDF** button is disabled and says
 which package is missing.
+
+## Export one topic
+
+Every topic with findings has its own **CSV** and **PDF** button. They run that
+check again and download only this topic, named after account, check, topic and
+date, e.g. `checkmk-config-checks-cmk01-unhandled-discovery-2026-11-12.csv`.
+
+- The **CSV** opens straight in Excel: `;` between the columns, UTF-8 with a
+  BOM, one row per finding with the columns of the topic. A cell with several
+  rules or services holds one per line. It does not need `fpdf2`.
+- The **PDF** is the report of the whole page cut to this topic, in the same
+  design.
 
 ## HTTP web service checks (check_httpv2)
 
@@ -137,6 +154,36 @@ the most services. The same problem on many hosts usually has one cause.
 | Agent or data source fails     | The `Check_MK` service is not OK: the agent, SNMP or a special agent delivered no data, so the other services of the host are not updated.                           | Fix the connection to the agent or the data source.                                                      |
 | Service discovery pending      | The `Check_MK Discovery` service reports unmonitored or vanished services or changed host labels.                                                                    | Run a service discovery and accept the changes, or disable the services that should not be monitored.    |
 | Service problems by check type | All other services that are WARN, CRIT or UNKNOWN, one row per check type with the worst state, the number of services and hosts, and every service with its output. | Work through the check types from the top: fix the cause, adjust the levels, or acknowledge the problem. |
+
+### Service discovery from the topic
+
+Users with the `Checkmk` right can start a service discovery right from the
+topic *Service discovery pending*. Every host of the topic has a checkbox, all
+ticked; untick the hosts to leave out. Then choose what the discovery may
+change:
+
+| Option                      | Default | Effect                                                                    |
+| :-------------------------- | :------ | :------------------------------------------------------------------------ |
+| Add new services            | on      | Monitors the services the discovery finds that are not monitored yet.     |
+| Remove vanished services    | off     | Removes the monitored services the host no longer reports.                |
+| Update host labels          | on      | Takes over new and changed host labels.                                   |
+| Activate changes when done  | off     | Activates the changes once the discovery of all hosts went through.       |
+
+**Start discovery** asks once and starts a bulk discovery in Checkmk, with a
+full scan of the hosts. The page stays as it is and says when Checkmk started
+the job. Checkmk runs only one bulk discovery at a time; while another one runs,
+the page says Checkmk refused the start.
+
+The Syncer waits for the job in the background and writes the result to
+**Settings → Log** with source `Checkmk`: who started it, the hosts, the
+options, the job output with the number of services and labels added and
+removed, and whether the changes were activated. A host whose discovery failed
+(an unreachable agent, for example) marks the run as failed; then nothing is
+activated. The `Check_MK Discovery` service shows the new state on its next run,
+until then the host stays in the topic.
+
+The role `Checkmk: Data Quality Check (this area only)` sees the topic but not
+the discovery: unlike the checks, it changes the site.
 
 ## Adding a check
 
