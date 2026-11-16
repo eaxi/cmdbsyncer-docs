@@ -25,6 +25,8 @@ Each playbook from the [manifest](playbook_manifest.md) shows up as a card with 
 
 After clicking, the page redirects to the freshly created run record. Status is `Running` while the daemon thread executes. While it runs, the page adds the new log lines every two seconds and updates status, end time and exit code in place, without reloading; the log only follows the output while it is scrolled to the bottom. The full stdout/stderr is rendered inline as a scrollable log block.
 
+If the process running a playbook ends before the playbook does, for example by a restart of the Syncer, the run gets the status `Aborted` as soon as the Run History or the run itself is opened, with a note in its log. Its result is unknown. A run on another server of a cluster is only checked on that server.
+
 Every run also writes to **Settings → Log** with source `Ansible`, also runs
 of the cron and of the playbook rules:
 

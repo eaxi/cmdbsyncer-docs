@@ -43,6 +43,8 @@ The command is registered as **"Ansible: Fire Playbook Rules"** so you can attac
 
 Because dedup is based on a Run History row, the way to re-trigger a fire-rule for a host is to delete the corresponding row from the Run History and run the cron command again. This is by design — re-running a successful onboarding playbook needs an explicit human action, not a default.
 
+An `Aborted` run is the exception: its result is unknown, so the rule fires again for that host on the next pass.
+
 ## Example
 
 Goal: roll the Checkmk agent out automatically to every newly imported Linux host.
