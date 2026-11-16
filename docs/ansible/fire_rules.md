@@ -6,9 +6,9 @@ The editor lives under **Modules → Ansible → Playbook Fire Rules**.
 
 ## How it works
 
-1. You define a rule with the standard condition engine (match on hostname, attribute, anyway, …).
+1. You define a rule with the standard condition engine (match on hostname, attribute, anyway, …). The conditions see the attributes the Ansible inventory of the rule's project has for the host: labels, inventory data, template labels, custom attributes and rewrites. A host the project's filter rules drop fires nothing.
 2. Each rule has one or more outcomes selected from the [playbook manifest](playbook_manifest.md). Outcomes are picked from a dropdown that pulls the same list as the [Run Playbook page](run_from_ui.md), so you cannot typo a filename into a no-op. Each outcome also has an **Inventory** dropdown that overrides the playbook's manifest-default provider — useful when one rule needs to fire a playbook against a different rule source than the playbook normally uses.
-3. The `ansible fire_playbook_rules` CLI / cron command iterates all available hosts, evaluates the enabled rules, and dispatches one playbook run per matching `(rule, host, playbook)` triple — **once**.
+3. The `ansible fire_playbook_rules` CLI / cron command iterates all available hosts, evaluates the enabled rules, and dispatches one playbook run per matching `(rule, host, playbook)` triple, **once**. The runs go one after the other, and the command ends when the last one has finished.
 
 Dedup is enforced by looking at [Run History](run_from_ui.md#run-history): if there is already a row with `source = rule`, matching `playbook` + `target_host` + `rule_id`, the rule will not fire again. To re-fire, delete the run record.
 
