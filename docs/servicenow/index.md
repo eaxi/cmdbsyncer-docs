@@ -126,6 +126,21 @@ account before the first import: a wrong login, a wrong path or the wrong
 hostname field are visible right away. Nothing is written — neither in
 ServiceNow nor in the Syncer.
 
+### Compare with the Syncer
+
+**Compare with Syncer** reads every record of the table with the query of
+the form and compares the names with the hosts an export of the Syncer
+would send (no objects, no archived hosts). Upper and lower case do not
+count. It shows how many records were read, how many have no hostname, how
+many names are found in both, and two lists to copy: the Syncer hosts
+missing in ServiceNow and the ServiceNow names without a Syncer host.
+
+To compare several CI classes at once, query their base table and filter
+the classes, e.g. table `cmdb_ci` with
+`sys_class_nameINcmdb_ci_linux_server,cmdb_ci_win_server`. Without a
+`rewrite_hostname` only the hostname field is read, so even a large table
+is compared quickly. **Max. results** does not apply here.
+
 The page needs the `servicenow` role (or a global admin).
 
 ## Rewrite Fields
