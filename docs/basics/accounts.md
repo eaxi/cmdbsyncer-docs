@@ -8,19 +8,20 @@ You will find the account settings under **Settings → Accounts** in the naviga
 
 ## Basic Fields
 
-| Field         | Description                                                                      |
-| :------------ | :------------------------------------------------------------------------------- |
-| Name          | Reference name for the account, also used on the command line                    |
-| Type          | Account type — controls which fields and validation apply                        |
-| Is Master     | This account can overwrite data from other accounts on import                    |
-| Shadow Source | Import only next to the existing data of hosts, to test a new source (see below) |
-| Restrict to   | Limit the account to import only or to inventorize only (see below)              |
-| Is Object     | Imported entries are stored as Objects, not Hosts (see below)                    |
-| Object Type   | Classifies the object type for filtering and special behaviors                   |
-| Address       | URL or hostname of the target system                                             |
-| Username      | Login username for the account                                                   |
-| Password      | Password or API secret for the account                                           |
-| Custom Fields | Additional plugin-specific fields (appear after the first save, if applicable). Each field explains itself in the form: the line under it says what it configures |
+| Field                | Description                                                                      |
+| :------------------- | :------------------------------------------------------------------------------- |
+| Name                 | Reference name for the account, also used on the command line                    |
+| Type                 | Account type — controls which fields and validation apply                        |
+| Is Master            | This account can overwrite data from other accounts on import                    |
+| Shadow Source        | Import only next to the existing data of hosts, to test a new source (see below) |
+| Restrict to          | Limit the account to import only or to inventorize only (see below)              |
+| Is Object            | Imported entries are stored as Objects, not Hosts (see below)                    |
+| Object Type          | Classifies the object type for filtering and special behaviors                   |
+| Auto Apply Templates | CMDB templates every imported entry gets (see below)                             |
+| Address              | URL or hostname of the target system                                             |
+| Username             | Login username for the account                                                   |
+| Password             | Password or API secret for the account                                           |
+| Custom Fields        | Additional plugin-specific fields (appear after the first save, if applicable). Each field explains itself in the form: the line under it says what it configures |
 
 !!! tip
     Not every field is required for every integration. An API account typically only needs **Name**, **Address**, and **Password** (as the API token).
@@ -76,6 +77,12 @@ Two options under **Object Settings** control how strictly imported names are va
 - **Require FQDN** (off by default): reject imported hosts whose name is not a fully-qualified domain name (must contain a dot).
 
 These replace the former global `CHECK_FOR_VALID_HOSTNAME` and `REQUIRE_FQDN` local config settings; `cmdbsyncer sys self_configure` warns you to migrate if either is still set in `local_config.py`.
+
+### Auto Apply Templates
+
+**Auto Apply Templates** under **Object Settings** lists CMDB templates which every host or object imported through this account gets, on the first import and on every later one. Templates assigned otherwise stay on the entry. A template removed from the list here stays on the entries which already have it; remove it there with the **Remove Template** action in the host or object list.
+
+An account override without own templates applies the templates of its parent account.
 
 ## Additional Configurations
 
