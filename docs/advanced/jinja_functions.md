@@ -34,6 +34,18 @@ An unknown table, key or column, or an empty cell, gives `default`.
 
 ---
 
+## `lookup_rows(table)`
+<span class="since">Since 4.5</span>
+
+Every row of a [Lookup Table](../basics/lookup_tables.md), in the order of the table, as a dict of column name to value. An unknown table gives an empty list.
+
+```jinja
+{% for row in lookup_rows('datacenters') %}{{ row.location }}={{ row.datacenter }},{% endfor %}
+{{ lookup_rows('datacenters') | tojson }}
+```
+
+---
+
 ## `secret(key)`, `secret_value(key)` and `cmk_password(name)`
 <span class="since">Since 4.5</span>
 

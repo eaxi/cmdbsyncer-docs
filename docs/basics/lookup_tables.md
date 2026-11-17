@@ -8,8 +8,9 @@ You find them under **Modules > Lookup Tables**.
 
 ## The table
 
-Give the table a **Name** (templates refer to it by that name) and paste the
-list into **Table**, for example a block copied out of a spreadsheet:
+Give the table a **Name** (templates refer to it by that name), choose its
+[**Mode**](#mode-key-value-or-table) and paste the list into **Table**, for
+example a block copied out of a spreadsheet:
 
 ```text
 location;datacenter;owner
@@ -21,13 +22,32 @@ site-c;DC3;team-c
 - The **first line names the columns**, the same way as for a
   [pasted list](list_source.md): lower cased, everything that is not a letter,
   digit or underscore becomes `_`.
-- The **first column is the key**, every other column is a value.
+- In the mode Key / Value the **first column is the key**, every other
+  column is a value (see [Mode](#mode-key-value-or-table)).
 - The separator is detected from the first line: tab, semicolon, comma or `|`.
-- Empty lines are skipped. A key that appears twice, or a table with fewer
-  than two columns, cannot be saved.
+- Empty lines are skipped.
 - Up to 100000 entries per table.
 
 The list view shows how many keys a table has and its columns.
+
+## Mode: Key / Value or Table
+
+**Key / Value** (the default) is for `lookup()`: the first column is the
+key, every other column is a value. The table needs at least two columns,
+and a key that appears twice cannot be saved, since it would not be clear
+which line wins.
+
+**Table** is a plain list of rows: any number of columns, also a single
+one, and values may repeat. It is meant for looping over it with
+[`lookup_rows()`](#looping-over-a-table-lookup_rows), for example to build
+a request body. `lookup()` works on it as well and takes the first line
+with the key.
+
+```text
+site
+site-a
+site-b
+```
 
 ## Using it: `lookup()`
 
@@ -51,6 +71,25 @@ Signature: `lookup(table, key, column=None, default='')`.
 The key is compared exactly (surrounding spaces are ignored). An unknown
 table, key or column, an empty cell or a host without the key attribute all
 give `default`.
+
+## Looping over a table: `lookup_rows()`
+
+`lookup_rows('datacenters')` returns every line of the table as a dict of
+column name to value, in the order of the table, in both modes. An unknown
+table gives an empty list. It is meant for building a list or a request body out of the
+whole table, for example the POST body of a
+[REST API import](../rest_json/index.md#post-body-with-jinja).
+
+```jinja
+{% for row in lookup_rows('datacenters') %}{{ row.location }}: {{ row.owner }}
+{% endfor %}
+```
+
+A Table of one column works the same way:
+
+```jinja
+{% for row in lookup_rows('sites') %}{{ row.site }},{% endfor %}
+```
 
 ## Example: set the datacenter of a location
 
