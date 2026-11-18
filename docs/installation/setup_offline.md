@@ -237,7 +237,7 @@ An older Syncer version in the venv pins older dependency versions. Run
 matching release.
 
 **Packages with C extensions fail to build**
-Some integrations (notably `python-ldap`) need system headers
-(`libldap2-dev`, `libsasl2-dev`, ...) if no wheel is available. Install
+Packages with C extensions need system headers if no wheel is
+available for the target platform. Install
 them via the distribution package manager on the target server, or make
 sure the build host has matching wheels available on PyPI.

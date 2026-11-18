@@ -4,16 +4,23 @@ The Syncer can import and inventorize objects from LDAP — Active Directory, Op
 
 Create an [Account](../basics/accounts.md) of type _LDAP_ and configure the fields below. After saving, the account-specific fields appear automatically.
 
-| Field            | Description                                                                |
-| ---------------- | -------------------------------------------------------------------------- |
-| `address`        | LDAP server URL, must start with `ldap://` or `ldaps://`                   |
-| `username`       | Bind user DN                                                               |
-| `password`       | Bind password                                                              |
-| `base_dn`        | Search base, e.g. `DC=example,DC=com`                                      |
-| `search_filter`  | LDAP filter, e.g. `(&(objectCategory=Person)(objectClass=user))`           |
-| `attributes`     | Comma-separated list of attributes to fetch, e.g. `cn,mail,sAMAccountName` |
-| `hostname_field` | Attribute to use as the host identifier                                    |
-| `encoding`       | `utf-8` or `ascii`, depending on your LDAP server                          |
+| Field               | Description                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `address`           | LDAP server URL, must start with `ldap://` or `ldaps://`                           |
+| `username`          | Bind user DN                                                                       |
+| `password`          | Bind password                                                                      |
+| `base_dn`           | Search base, e.g. `DC=example,DC=com`                                              |
+| `search_filter`     | LDAP filter, e.g. `(&(objectCategory=Person)(objectClass=user))`                   |
+| `attributes`        | Comma-separated list of attributes to fetch, e.g. `cn,mail,sAMAccountName`         |
+| `hostname_field`    | Attribute to use as the host identifier                                            |
+| `encoding`          | `utf-8` or `ascii`, depending on your LDAP server                                  |
+| `allow_unencrypted` | `yes` continues on a plain `ldap://` connection when StartTLS fails                |
+| `tls_ca_file`       | CA file the server certificate is checked against, empty for the CAs of the system |
+
+The certificate of the server is always checked, on `ldaps://` and after
+StartTLS on `ldap://`. A directory with a certificate of an internal CA
+needs that CA in the system trust store of the Syncer host, or its file
+in `tls_ca_file`.
 
 !!! warning "Leave out binary attributes"
     An empty `attributes` field asks the server for every attribute. Active Directory then also sends binary ones like `objectGUID` or `objectSid`, which are no text, and the import stops with a decoding error. List the attributes you need instead: `debug_query -A` (see below) prints that list ready to paste.

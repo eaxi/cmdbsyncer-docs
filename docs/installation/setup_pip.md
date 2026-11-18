@@ -67,7 +67,7 @@ Groups that need system libraries (libldap, ODBC, Kerberos, the vmware
 SDK) are pip **extras**:
 
 ```bash
-# LDAP, MS-SQL / MySQL, vmware SDK, MCP server
+# MS-SQL / MySQL, vmware SDK, MCP server (LDAP needs no extra)
 pip install 'cmdbsyncer[extras]'
 
 # Ansible for Linux / SSH targets
