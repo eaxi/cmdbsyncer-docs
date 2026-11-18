@@ -37,7 +37,7 @@ This is useful for configuration items that are not hosts themselves — for exa
 Object types are assigned during import and serve two purposes:
 
 - They allow you to filter which objects are used in a specific export.
-- Some types have additional behavior: if the type is set to **Host**, any imported entry with an invalid hostname is rejected and logged as an error rather than saved silently.
+- Some types have additional behavior: if the type is set to **Host** and **Check for valid hostname** is on, an imported entry with an invalid hostname is skipped instead of saved.
 
 ### Restrict to Import or Inventorize
 
@@ -73,8 +73,10 @@ To switch over, turn **Shadow Source** off and **Is Master** on: from the next i
 
 Two options under **Object Settings** control how strictly imported names are validated. Both apply per account and are ignored for object accounts (an object's name is not a real hostname):
 
-- **Check for valid hostname** (on by default): reject imported hosts whose name is not RFC-valid.
-- **Require FQDN** (off by default): reject imported hosts whose name is not a fully-qualified domain name (must contain a dot).
+- **Check for valid hostname** (off by default): skip imported hosts whose name is not RFC-valid. Applies when the object type of the account is **Host**.
+- **Require FQDN** (off by default): skip imported hosts whose name is not a fully-qualified domain name (must contain a dot).
+
+A skipped host stops only its own record: the import goes on with the next one, prints `Host <name> skipped: <reason>` and lists the skipped names under `skipped` in the log entry of the run.
 
 These replace the former global `CHECK_FOR_VALID_HOSTNAME` and `REQUIRE_FQDN` local config settings; `cmdbsyncer sys self_configure` warns you to migrate if either is still set in `local_config.py`.
 
