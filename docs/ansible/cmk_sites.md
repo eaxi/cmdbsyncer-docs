@@ -163,9 +163,12 @@ form choose:
 
 Weekday and hour are the trigger, the two options say what happens then.
 
-The runs are done by the cron job **Checkmk Server: Scheduled Updates**. Add
-it to a cron group with the interval *Every 15 minute*, see
-[Cronjobs](../basics/cron.md). On each pass it runs the entries whose day
+The runs are done by the cron group **Checkmk Server: Scheduled Updates**,
+interval *Every 15 minute*. The Syncer creates it with the first entry that
+has a schedule and switches it off while no entry has one; it can be paused
+under [Cronjobs](../basics/cron.md), but not deleted. Installations that had
+schedules before get it with `cmdbsyncer sys self_configure` or the next
+save of an entry. On each pass it runs the entries whose day
 and hour have come and that did not run yet that day; an entry runs once a
 week. If checkmk.com can't be reached, the next pass of that day tries again;
 a day missed completely waits for the next week. With both options set the
