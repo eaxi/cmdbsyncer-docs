@@ -139,6 +139,15 @@ into the database and writes the effective config back to disk. It does
     decrypts every stored credential in the database. Back it up together
     with your MongoDB data or you will lose access to saved credentials.
 
+Then let cron start the configured cron groups:
+
+```bash
+cmdbsyncer cron install
+```
+
+It adds the entry for `cmdbsyncer cron run_jobs` to the crontab of the
+service user, see [Cron Jobs](../basics/cron.md#running-the-scheduler).
+
 `cmdbsyncer cli` opens an interactive shell with tab completion and
 history, see [Interactive Shell](../basics/syncer_shell.md).
 

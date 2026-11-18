@@ -37,9 +37,40 @@ run is already pending — and its last start time. The **Run** button schedules
 the next cron pass (it sets the group's "run once next" flag). The panel is only shown to users
 with the *Cron* permission (or global admins).
 
+When at least one group is enabled but `cron run_jobs` has not run for an
+hour, or never, the panel starts with a warning: then the system cron does
+not call the Syncer and no group runs on its schedule. Set it up as shown
+below.
+
 ## Running the Scheduler
 
 The Syncer does not have a built-in scheduler daemon. Instead, call the run command periodically from your system cron — every 5 to 10 minutes is typical:
+
+**Set it up in one step:** run this as the user the Syncer runs as, from
+the directory that holds `local_config.py` (for a PyPI install
+`/opt/cmdbsyncer`):
+
+```bash
+cmdbsyncer cron install
+```
+
+It adds the entry to the crontab of that user, every 5 minutes, and
+changes nothing when the crontab already runs `cron run_jobs`. Other
+entries of the crontab are kept.
+
+| Option           | Meaning                                                    |
+| :--------------- | :--------------------------------------------------------- |
+| `--interval N`   | Minutes between two runs, default 5                        |
+| `--print`        | Only print the line, e.g. for `/etc/cron.d`                |
+| `--allow-root`   | Install it for root anyway; refused by default             |
+
+The entry changes into the directory of `local_config.py` and calls the
+`cmdbsyncer` command with the Python it was installed with, so it works
+under the bare environment of cron. Normal output is dropped, the Syncer
+logs every pass under Settings, Log; errors still reach cron's mail or
+syslog.
+
+**By hand:**
 
 ```bash
 ./cmdbsyncer cron run_jobs
