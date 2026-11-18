@@ -8,7 +8,9 @@ Roles and the `global_admin` flag can be driven from LDAP group membership via `
 
 ## Setting It Up
 
-**Settings → Configuration → Edit local_config.py**, card **LDAP login**:
+**Settings → LDAP Login Test**, or the card **LDAP login** under
+**Settings → Configuration → Edit local_config.py**; both have the same
+fields:
 
 1. **Fill for Active Directory** or **Fill for OpenLDAP** sets how users are
    found: the search filter and the name attribute, and empties
@@ -218,16 +220,21 @@ Start with **Settings → LDAP Login Test** (global admins). The page shows:
   `ldap_login` licensed, login test available, `LDAP_LOGIN` on. While one
   of them fails, the login page checks local passwords only and answers
   `Wrong Password` for every directory user;
-- the LDAP settings the login runs with, without passwords;
-- a test login of a directory user against exactly these settings, step
-  by step: connection, service account, search, the user's own bind,
-  groups, required group, local user and its rights. A failing step
-  names what it most likely means.
+- the LDAP settings the running application uses, without passwords;
+- the LDAP settings to edit, with the same fields and **Fill for** buttons
+  as the LDAP card of the editor;
+- a test login of a directory user, step by step: connection, service
+  account, search, the user's own bind, groups, required group, local
+  user and its rights. A failing step names what it most likely means.
 
-Each test is logged under **Settings → Log** with source `AUTH`. The
-page tests the running configuration, so a changed `local_config.py`
-counts after the restart. To try values before saving them, use **Test
-login** on the LDAP card, see [Setting It Up](#setting-it-up).
+**Test with these values** uses the fields as they are and saves
+nothing; **Save** writes them to `local_config.py`. Settings like the
+server or the service account are used by the running application only
+after a restart; the page lists the saved keys still waiting for one.
+The service password never goes back to the browser: after a test,
+enter it again before **Save**, an empty field keeps the stored one.
+
+Each test is logged under **Settings → Log** with source `AUTH`.
 
 When `LDAP_LOGIN` is on but the LDAP login is not active, every login
 writes an `AUTH` log entry saying so.
