@@ -203,8 +203,25 @@ configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
 
 ## Troubleshooting
 
-Start with **Test login** on the LDAP card, see [Setting It Up](#setting-it-up):
-it names the step that fails and what it most likely means.
+Start with **Settings → LDAP Login Test** (global admins). The page shows:
+
+- whether the login page tries LDAP at all: Enterprise package loaded,
+  `ldap_login` licensed, login test available, `LDAP_LOGIN` on. While one
+  of them fails, the login page checks local passwords only and answers
+  `Wrong Password` for every directory user;
+- the LDAP settings the login runs with, without passwords;
+- a test login of a directory user against exactly these settings, step
+  by step: connection, service account, search, the user's own bind,
+  groups, required group, local user and its rights. A failing step
+  names what it most likely means.
+
+Each test is logged under **Settings → Log** with source `AUTH`. The
+page tests the running configuration, so a changed `local_config.py`
+counts after the restart. To try values before saving them, use **Test
+login** on the LDAP card, see [Setting It Up](#setting-it-up).
+
+When `LDAP_LOGIN` is on but the LDAP login is not active, every login
+writes an `AUTH` log entry saying so.
 
 ### `LDAP Error: LDAP_SERVER not configured`
 
@@ -218,6 +235,7 @@ Neither direct-bind nor search-bind mode is fully configured. Set either `LDAP_U
 
 Check in order:
 
+1. **Settings → LDAP Login Test** shows all preconditions green.
 1. The user's email in CMDBsyncer **exactly** matches the one used to log in (case is normalized to lowercase on submission).
 1. A local user record exists and is not disabled.
 1. If `LDAP_REQUIRED_GROUP` is set, the user is actually a member of that group (verify with `ldapsearch -b <user_dn> memberOf`).
