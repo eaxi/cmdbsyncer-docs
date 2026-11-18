@@ -179,14 +179,23 @@ DNs are compared case-insensitively and normalized via `ldap3.utils.dn.safe_dn`,
 !!! warning "LDAP overwrites manual changes"
     While `LDAP_ROLE_MAPPING` is non-empty, roles and `global_admin` are **replaced** at each login — grant additional permissions through LDAP group membership, not via the web UI, or they get reverted on the next login. Leave `LDAP_ROLE_MAPPING = {}` (the default) to disable role sync entirely; new users are then created without roles and you assign them manually.
 
-## Fallback to Local Password
+## Local Users and the Local Password
 
-If the LDAP bind fails (wrong password, user not in directory, server unreachable) and a local user with the same email exists with a local password set, that password is tried next. You can therefore mix LDAP users and local service accounts without additional configuration.
+The login checks the local password first. When a local user with that
+email exists and the password matches, the user is logged in and the
+directory is not asked: it never sees the password of a local user, and
+no failed LDAP login is logged for it. The directory is asked only when
+there is no local user or the local password does not match. You can
+therefore mix LDAP users and local service accounts without additional
+configuration.
+
+A user logged in with the local password gets no update of its rights
+from `LDAP_ROLE_MAPPING` for that login.
 
 The Syncer waits 10 seconds for the server. An unreachable server, bad TLS
-or a refused service account count as a failed LDAP login as well, so the
-local password is tried next; **Test login** on the LDAP card and
-**Settings → Log** with `AUTH_DEBUG` show the reason. Only an incomplete
+or a refused service account count as a failed LDAP login;
+**Settings → LDAP Login Test** and **Settings → Log** with `AUTH_DEBUG`
+show the reason. Only an incomplete
 configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
 `LDAP_BIND_USER`) aborts the login with `LDAP Error`.
 
