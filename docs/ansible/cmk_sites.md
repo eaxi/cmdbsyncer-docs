@@ -230,6 +230,37 @@ example stay and have to be migrated by hand later.
 A downtime that could not be set before the update does not stop it; the run
 says why, for example `HTTP 401 Unauthorized`.
 
+#### Call a URL before the update
+
+Section **Before the Update: Call a URL** of the settings calls a URL
+before a site is updated, for example a workflow that takes a snapshot of
+the VM. The update of that server goes on only after a successful answer;
+otherwise it stops before the downtime, and the run says why. Sites that
+are created or already on the version are not called for.
+
+| Option | Description |
+|:-------|:------------|
+| URL | Gets a POST from the Syncer host, may use `{{ACCOUNT:name:address}}` |
+| Bearer Token | Sent as `Authorization: Bearer <token>`, best from an account: `{{ACCOUNT:name:password}}` |
+| Body | JSON, rendered for each server and site with `{{ SERVER }}`, `{{ SITE }}`, `{{ CMK_VERSION }}` (the new one), `{{ CMK_EDITION }}`, `{{ SETTINGS }}` and the Ansible custom variables of the site |
+| Success Field / Value | A field of the JSON answer as dotted path and the value it must have. Empty: an answer with HTTP 2xx is enough |
+| Timeout | Seconds to wait for the answer, default 600 |
+
+Example for a snapshot workflow that answers with
+`{"item1": 200, "item2": {"workflowStatus": "Completed", ...}}`, with the
+vCenter of each server as custom variable `vcenter_host` on its site:
+
+    {
+        "Parameters": {
+            "Beschreibung": "Before the update to Checkmk {{ CMK_VERSION }}",
+            "Snapshot Name": "cmk-{{ SITE }}-{{ CMK_VERSION }}",
+            "VM Name": "{{ SERVER }}",
+            "vCenter Host": "{{ vcenter_host }}"
+        }
+    }
+
+Success Field `item2.workflowStatus`, Success Value `Completed`.
+
 #### Temp files
 
 The Checkmk server playbooks keep the temp files of Ansible on the servers in
