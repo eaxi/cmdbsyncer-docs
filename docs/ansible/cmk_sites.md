@@ -178,6 +178,16 @@ Settings with *Ask for the SSH password on Run* still get the version check,
 but the playbook does not run: the run is logged as failed, start it with
 **Run Playbook**.
 
+To try a weekly run without waiting for its day and hour, select the entries
+in the list and use **With selected → Run weekly run now**: the next pass of
+the cron group runs them, within a few minutes, exactly as on their day, with
+the version check, *Only after success of* and the playbook. The result shows
+in the *Schedule* column and in the log (source `Checkmk Server`), marked as
+started on request. On the command line the run starts at once, with its
+output:
+
+    cmdbsyncer checkmk run_weekly_now <settings name>
+
 Entries another one depends on run first when both are due in the same pass.
 A dependency that leads back to the entry itself is refused, and an entry
 others depend on can't be deleted.
