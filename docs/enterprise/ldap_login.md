@@ -71,19 +71,20 @@ config = {
 
 ## Configuration Reference
 
-| Name                    | Default            | Description                                                                     |
-| :---------------------- | :----------------- | :------------------------------------------------------------------------------ |
-| `LDAP_LOGIN`            | `False`            | Master switch. Must be `True` to enable LDAP authentication.                    |
-| `LDAP_SERVER`           | `''`               | Server URL, e.g. `ldaps://ldap.example.com` (use `ldaps://` in production).     |
-| `LDAP_USER_DN_TEMPLATE` | `''`               | Direct-bind mode. Format string with `{username}` and/or `{email}` placeholder. |
-| `LDAP_BIND_USER`        | `''`               | Search-bind mode. DN of a service account used to locate the user.              |
-| `LDAP_BIND_PASSWORD`    | `''`               | Password for `LDAP_BIND_USER`.                                                  |
-| `LDAP_SEARCH_BASE`      | `''`               | Base DN for the user search (search-bind only).                                 |
-| `LDAP_SEARCH_FILTER`    | `'(mail={email})'` | Filter for the user search. Placeholders `{email}` and `{username}`.            |
-| `LDAP_REQUIRED_GROUP`   | `''`               | Full DN of a group. If set, bound user must have it in `memberOf`.              |
-| `LDAP_AUTO_CREATE`      | `True`             | Auto-create local user record on first successful login.                        |
-| `LDAP_NAME_ATTR`        | `'cn'`             | LDAP attribute used for `User.name` on creation.                                |
-| `LDAP_ROLE_MAPPING`     | `{}`               | Map group DN → permissions. When set, roles sync from LDAP on every login.      |
+| Name                    | Default            | Description                                                                       |
+| :---------------------- | :----------------- | :-------------------------------------------------------------------------------- |
+| `LDAP_LOGIN`            | `False`            | Master switch. Must be `True` to enable LDAP authentication.                      |
+| `LDAP_SERVER`           | `''`               | Server URL, e.g. `ldaps://ldap.example.com` (use `ldaps://` in production).       |
+| `LDAP_TLS_CA_FILE`      | `''`               | CA file the server certificate is checked against. Empty = the CAs of the system. |
+| `LDAP_USER_DN_TEMPLATE` | `''`               | Direct-bind mode. Format string with `{username}` and/or `{email}` placeholder.   |
+| `LDAP_BIND_USER`        | `''`               | Search-bind mode. DN of a service account used to locate the user.                |
+| `LDAP_BIND_PASSWORD`    | `''`               | Password for `LDAP_BIND_USER`.                                                    |
+| `LDAP_SEARCH_BASE`      | `''`               | Base DN for the user search (search-bind only).                                   |
+| `LDAP_SEARCH_FILTER`    | `'(mail={email})'` | Filter for the user search. Placeholders `{email}` and `{username}`.              |
+| `LDAP_REQUIRED_GROUP`   | `''`               | Full DN of a group. If set, bound user must have it in `memberOf`.                |
+| `LDAP_AUTO_CREATE`      | `True`             | Auto-create local user record on first successful login.                          |
+| `LDAP_NAME_ATTR`        | `'cn'`             | LDAP attribute used for `User.name` on creation.                                  |
+| `LDAP_ROLE_MAPPING`     | `{}`               | Map group DN → permissions. When set, roles sync from LDAP on every login.        |
 
 ## Restricting Login to a Group
 
@@ -192,7 +193,10 @@ configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
 ## Security Notes
 
 !!! warning "Always use LDAPS"
-    Plain `ldap://` sends the password in cleartext over the network. In production always use `ldaps://` (LDAP over TLS) or `ldap://` combined with StartTLS via a properly configured server.
+    Plain `ldap://` sends the password in cleartext over the network, the login does not upgrade it with StartTLS. In production always use `ldaps://`.
+
+!!! note "Server certificate"
+    On `ldaps://` the certificate of the directory server is always checked, against the CAs of the system. A certificate of an internal CA needs that CA in the system trust store of the Syncer host, or its file in `LDAP_TLS_CA_FILE`. A self-signed certificate is refused unless it is set there. **Test login** in the LDAP card shows a refused certificate as `CERTIFICATE_VERIFY_FAILED`.
 
 !!! note "Service-account password"
     The `LDAP_BIND_PASSWORD` sits in `local_config.py` on disk. Restrict file permissions accordingly (`chmod 640`, owner = the user running CMDBsyncer). Prefer a read-only service account that can only search, never modify.
