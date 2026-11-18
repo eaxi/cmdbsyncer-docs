@@ -50,11 +50,7 @@ Commands prefixed with `sudo` run from your admin account.
 python3.14 -m venv venv
 source venv/bin/activate
 pip install cmdbsyncer
-echo 'source /opt/cmdbsyncer/venv/bin/activate' >> ~/.bash_profile
 ```
-
-The last line activates the venv in every later login of the service
-user, so `sudo -iu cmdbsyncer` is all it takes to work with the Syncer.
 
 The package puts three commands on the `PATH`: `cmdbsyncer` (the
 application CLI), `cmdbsyncer-plugin` (plugin packaging and install
@@ -147,6 +143,24 @@ cmdbsyncer cron install
 
 It adds the entry for `cmdbsyncer cron run_jobs` to the crontab of the
 service user, see [Cron Jobs](../basics/cron.md#running-the-scheduler).
+
+Finally set up the shell of the service user:
+
+```bash
+cmdbsyncer sys setup_shell
+```
+
+From the next `sudo -iu cmdbsyncer` on, every login starts with the venv
+active, finds `local_config.py` from any directory
+(`CMDBSYNCER_CONFIG_DIR`) and completes `cmdbsyncer` commands with Tab.
+The command writes a marked block into `~/.bashrc`, makes the login
+shell read `~/.bashrc`, and replaces its block when run again; other
+lines stay. `--print` only shows what it would write.
+
+Without a service user, run it as the account you work with the Syncer
+from. It sets up that account only. The setup is for bash; give the
+service user bash as its shell (`usermod -s /bin/bash cmdbsyncer`) if it
+has another one.
 
 `cmdbsyncer cli` opens an interactive shell with tab completion and
 history, see [Interactive Shell](../basics/syncer_shell.md).
