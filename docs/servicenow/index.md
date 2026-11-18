@@ -123,8 +123,36 @@ The result shows the request that was sent and, for every record, all the
 fields it really has plus the name it would be imported under, or that it
 would be skipped because the hostname field is empty. Use it to check a new
 account before the first import: a wrong login, a wrong path or the wrong
-hostname field are visible right away. Nothing is written — neither in
-ServiceNow nor in the Syncer.
+hostname field are visible right away. Nothing is written, neither in
+ServiceNow nor in the Syncer, unless you save the query into the account.
+
+**All fields** next to the field list asks for every field of the records
+and keeps the list for the next query.
+
+### Edit query and fields as a list
+
+**Edit as list** under the query shows it one condition per line, and the
+values of an `IN` list each on an indented line of their own:
+
+```text
+sys_class_nameINcmdb_ci_linux_server
+    cmdb_ci_win_server
+    cmdb_ci_esx_server
+operational_status=1
+```
+
+A line starts a condition (`^` in the query), an indented line adds one
+more value to the list above it (`,`). `OR` or `NQ` at the start of a line
+keep their meaning. **Edit as list** under the fields shows one field per
+line. Every change goes straight into the form.
+
+### Save into the account
+
+Once a query shows what you want, **Save into account** writes table, API
+path, hostname field, query and fields into the account, so the next
+import does the same; with **All fields** the account gets no field list.
+The table replaces the account's table if it has one, and is added if it
+reads several. Saving needs the right to edit accounts.
 
 ### Compare with the Syncer
 
@@ -132,8 +160,9 @@ ServiceNow nor in the Syncer.
 the form and compares the names with the hosts an export of the Syncer
 would send (no objects, no archived hosts). Upper and lower case do not
 count. It shows how many records were read, how many have no hostname, how
-many names are found in both, and two lists to copy: the Syncer hosts
-missing in ServiceNow and the ServiceNow names without a Syncer host.
+many names are found in both, how many Syncer hosts are missing in
+ServiceNow and how many ServiceNow names have no Syncer host. A click on a
+count opens the list of its names; a Syncer host links to its debug page.
 
 To compare several CI classes at once, query their base table and filter
 the classes, e.g. table `cmdb_ci` with
