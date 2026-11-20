@@ -203,7 +203,9 @@ from `LDAP_ROLE_MAPPING` for that login.
 The Syncer waits 10 seconds for the server. An unreachable server, bad TLS
 or a refused service account count as a failed LDAP login;
 **Settings → LDAP Login Test** and **Settings → Log** with `AUTH_DEBUG`
-show the reason. Only an incomplete
+show the reason. With `AUTH_DEBUG` each LDAP login writes one entry,
+`LDAP login: success` or `LDAP login: refused`, with all its steps; a
+refused login is marked as an error and names the reason. Only an incomplete
 configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
 `LDAP_BIND_USER`) aborts the login with `LDAP Error`.
 
