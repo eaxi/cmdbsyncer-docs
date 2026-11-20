@@ -8,9 +8,9 @@ Roles and the `global_admin` flag can be driven from LDAP group membership via `
 
 ## Setting It Up
 
-**Settings → LDAP Login Test**, or the card **LDAP login** under
+**Settings → LDAP Login**, or the card **LDAP login** under
 **Settings → Configuration → Edit local_config.py**; both have the same
-fields:
+fields. The page is there only when the license includes the LDAP login.
 
 1. **Fill for Active Directory** or **Fill for OpenLDAP** sets how users are
    found: the search filter and the name attribute, and empties
@@ -18,6 +18,9 @@ fields:
    Server, service account and search base stay as they are.
 1. Enter `LDAP_SERVER`, `LDAP_BIND_USER`, `LDAP_BIND_PASSWORD` and
    `LDAP_SEARCH_BASE` of your directory.
+1. Under `LDAP_ROLE_MAPPING`, give directory groups their rights: one row
+   per group with its full DN, **Global admin**, the roles and the API
+   roles. **Add group** adds a row, a row with an emptied group is removed.
 1. Under **Test login**, enter the login and password of a directory user,
    as they would type them on the login page, and click **Test login**. The
    test uses the values of the card, before they are applied, and saves
@@ -121,7 +124,7 @@ Disabled users are never auto-logged-in, even if the bind succeeds.
 
 ## Role Mapping
 
-To drive roles and admin rights from LDAP groups, set `LDAP_ROLE_MAPPING`. Keys are full group DNs, values are dictionaries of permissions to grant:
+To drive roles and admin rights from LDAP groups, set `LDAP_ROLE_MAPPING`, on the page **Settings → LDAP Login** or in `local_config.py`. Keys are full group DNs, values are dictionaries of permissions to grant:
 
 ```python
 config = {
@@ -202,7 +205,7 @@ from `LDAP_ROLE_MAPPING` for that login.
 
 The Syncer waits 10 seconds for the server. An unreachable server, bad TLS
 or a refused service account count as a failed LDAP login;
-**Settings → LDAP Login Test** and **Settings → Log** with `AUTH_DEBUG`
+**Settings → LDAP Login** and **Settings → Log** with `AUTH_DEBUG`
 show the reason. With `AUTH_DEBUG` each LDAP login writes one entry,
 `LDAP login: success` or `LDAP login: refused`, with all its steps; a
 refused login is marked as an error and names the reason. Only an incomplete
@@ -222,11 +225,10 @@ configuration (no `LDAP_SERVER`, neither `LDAP_USER_DN_TEMPLATE` nor
 
 ## Troubleshooting
 
-Start with **Settings → LDAP Login Test** (global admins). The page shows:
+Start with **Settings → LDAP Login** (global admins). The page shows:
 
-- whether the login page tries LDAP at all: Enterprise package loaded,
-  `ldap_login` licensed, login test available, `LDAP_LOGIN` on. While one
-  of them fails, the login page checks local passwords only and answers
+- whether the login page tries LDAP at all: login test available,
+  `LDAP_LOGIN` on. While one of them fails, the login page checks local passwords only and answers
   `Wrong Password` for every directory user;
 - the LDAP settings the running application uses, without passwords;
 - the LDAP settings to edit, with the same fields and **Fill for** buttons
@@ -245,7 +247,8 @@ enter it again before **Save**, an empty field keeps the stored one.
 Each test is logged under **Settings → Log** with source `AUTH`.
 
 When `LDAP_LOGIN` is on but the LDAP login is not active, every login
-writes an `AUTH` log entry saying so.
+writes an `AUTH` log entry saying so; then check the Enterprise package
+and the license under **Settings → License**.
 
 ### `LDAP Error: LDAP_SERVER not configured`
 
@@ -259,7 +262,7 @@ Neither direct-bind nor search-bind mode is fully configured. Set either `LDAP_U
 
 Check in order:
 
-1. **Settings → LDAP Login Test** shows all preconditions green.
+1. **Settings → LDAP Login** shows all preconditions green.
 1. The user's email in CMDBsyncer **exactly** matches the one used to log in (case is normalized to lowercase on submission).
 1. A local user record exists and is not disabled.
 1. If `LDAP_REQUIRED_GROUP` is set, the user is actually a member of that group (verify with `ldapsearch -b <user_dn> memberOf`).
