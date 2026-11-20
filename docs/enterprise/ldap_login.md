@@ -54,6 +54,8 @@ config = {
 
 The placeholder `{username}` expands to the local part of the email (everything before `@`). `{email}` is also available.
 
+The template must contain one of the two placeholders. A fixed DN is refused, otherwise every login would bind as that one user.
+
 ### Search-Bind Mode
 
 CMDBsyncer binds first with a **service account**, searches for the user via a filter, then re-binds as the found DN with the submitted password. Use this when user DNs live in different sub-trees, or when your directory is Active Directory.
@@ -70,6 +72,8 @@ config = {
 ```
 
 `LDAP_SEARCH_FILTER` supports the placeholders `{email}` and `{username}`. For Active Directory `(userPrincipalName={email})` or `(sAMAccountName={username})` are common choices.
+
+The filter must contain one of the two placeholders and find exactly one user. When it finds several, the login is refused instead of binding as one of them; the login test lists the users it found.
 
 ## Configuration Reference
 
