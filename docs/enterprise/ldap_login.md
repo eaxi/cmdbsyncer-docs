@@ -73,6 +73,8 @@ config = {
 
 `LDAP_SEARCH_FILTER` supports the placeholders `{email}` and `{username}`. For Active Directory `(userPrincipalName={email})` or `(sAMAccountName={username})` are common choices.
 
+Users can log in with their email or with their account name alone, for example the `sAMAccountName` in Active Directory. A login without `@` gets a local user whose email is the account name plus the domain of the `DC=` parts of its DN: `srv01` in `CN=Srv 01,OU=Admins,DC=corp,DC=example,DC=com` becomes `srv01@corp.example.com`. Two accounts of one person, like `srv01` and `adminsrv01`, stay two local users with their own rights.
+
 The filter must contain one of the two placeholders and find exactly one user. When it finds several, the login is refused instead of binding as one of them; the login test lists the users it found.
 
 ## Configuration Reference
