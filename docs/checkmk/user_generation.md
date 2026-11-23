@@ -177,14 +177,17 @@ pick the mode **Group by name**, enter the base DN and the group's name, and lea
 **Attributes** empty. The result lists everything the group has — those are exactly
 the variables available in the rule.
 
-## Users are updated, never removed
+## Users are updated and removed
 
 - A user that a former run created is updated when the group data changes.
-- A user someone created by hand is never touched — the generation only owns the
+- A user someone created by hand is never touched. The generation only owns the
   entries it made itself.
-- A group that disappears leaves its user standing, so nobody silently loses their
-  notifications. Remove such a user in _Manage Checkmk Users_.
+- A generated user the run no longer produces gets **Remove if found** in _Manage
+  Checkmk Users_, and the next `checkmk export_users` deletes it in Checkmk. This
+  happens when no host carries its group anymore, or its rule was disabled or deleted.
+- When the group comes back, the run clears **Remove if found** again and the next
+  export creates the user again.
 - A Jinja field that renders to nothing leaves the value as it is instead of emptying
   it, so a group missing an attribute does not wipe what is already there.
 - If the directory cannot be reached, the affected rules are skipped instead of
-  creating users without their data.
+  creating users without their data, and their users are not removed.
