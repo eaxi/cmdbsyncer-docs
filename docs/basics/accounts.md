@@ -67,7 +67,15 @@ To check the new data:
 - The host list filter **Shadow Source Data** finds hosts with or without shadow data — hosts without it are the ones the new source does not deliver.
 - The other way round, hosts only the new source knows are not created. After the import the **Log** has an entry *Shadow source <account>: N host(s) not in Syncer* with the exact number and up to 100 of the names.
 
-To switch over, turn **Shadow Source** off and **Is Master** on: from the next import on, the new source owns the hosts. Then remove the shadow data with the **Clear Shadow Source Data** action in the account list (for everything an account delivered) or in the host list (for the selected hosts).
+To switch over, select the account in the account list and run the action **Go Live with Shadow Data**. For every host with shadow data of that account it:
+
+- replaces the attributes with the shadow data,
+- makes the account the owner of the host, as its import would,
+- removes the shadow data.
+
+The account itself is switched: **Shadow Source** off, **Is Master** on. From then on its imports write the attributes directly. Hosts the new source does not deliver keep their attributes and their current owner. A host the account may not take over, like one in CMDB mode, keeps its attributes and its shadow data; the message after the action names how many.
+
+Instead of the action, turn **Shadow Source** off and **Is Master** on and wait for the next import. Shadow data left over is removed with the **Clear Shadow Source Data** action in the account list (for everything an account delivered) or in the host list (for the selected hosts).
 
 ### Import name checks
 
