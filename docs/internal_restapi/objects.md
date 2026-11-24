@@ -46,6 +46,7 @@ Create or update a host and bind it to an account.
 |---|---|---|
 | `account` | yes | Name of an existing account. An unknown name returns `400`. |
 | `labels` | yes | Flat key/value attributes. An empty object is valid. |
+| `merge_labels` | no | <span class="since">Since 4.5</span> `true` only adds or updates the labels sent and keeps all other labels of the host. Default `false` replaces all labels. |
 
 ```bash
 curl -u "user:password" \
@@ -55,8 +56,19 @@ curl -u "user:password" \
 ```
 
 ```json
-{"status": "saved"}
+{"status": "saved", "hostnames": ["srv-web01"]}
 ```
+
+<span class="since">Since 4.5</span> the `rewrite_hostname` template of the
+account applies like on an import: with `{{ HOSTNAME }}.example.com` the call
+above saves `srv-web01.example.com`. `hostnames` lists the names the host was
+saved under. The template sees the labels of the request. The bulk endpoint
+rewrites every hostname the same way.
+
+By default the labels sent replace all labels of the host: a label missing in
+the payload is removed. With `"merge_labels": true` a caller that knows only some
+attributes, e.g. a webhook for one changed field, updates those and leaves the
+rest as the last full import wrote them.
 
 A host that already belongs to a **different** account is not touched; the call
 returns `403` with `{"status": "account_conflict"}`. Re-binding a host to another
@@ -91,6 +103,7 @@ of a loop over the single-host endpoint — it is far faster for a full import r
 |---|---|---|
 | `account` | yes | Account that owns every host in this batch |
 | `objects` | yes | List of `{"hostname": ..., "labels": {...}}` |
+| `merge_labels` | no | <span class="since">Since 4.5</span> `true` keeps the labels a host has and only adds or updates the ones sent, for every host in the batch |
 
 ```bash
 curl -u "user:password" \
