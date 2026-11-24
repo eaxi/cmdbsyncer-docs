@@ -14,9 +14,9 @@ You will find the account settings under **Settings → Accounts** in the naviga
 | Type                 | Account type — controls which fields and validation apply                        |
 | Is Master            | This account can overwrite data from other accounts on import                    |
 | Shadow Source        | Import only next to the existing data of hosts, to test a new source (see below) |
-| Restrict to          | Limit the account to import only or to inventorize only (see below)              |
-| Is Object            | Imported entries are stored as Objects, not Hosts (see below)                    |
-| Object Type          | Classifies the object type for filtering and special behaviors                   |
+| Role                 | Main source, additional source, export target or not limited (see below)         |
+| Imports as           | Hosts or Objects: what the import creates (see below)                            |
+| Object type          | Classifies the object type for filtering and special behaviors                   |
 | Auto Apply Templates | CMDB templates every imported entry gets (see below)                             |
 | Address              | URL or hostname of the target system                                             |
 | Username             | Login username for the account                                                   |
@@ -28,7 +28,9 @@ You will find the account settings under **Settings → Accounts** in the naviga
 
 ## About Objects and Object Types
 
-By default, every imported entry is stored as a **Host**. Setting the **Is Object** flag changes this: the entry is stored in the Objects view instead and will not be exported to other systems as a host. However, all attributes of objects remain available in rules and can be referenced there.
+By default, every imported entry is stored as a **Host**. Setting **Imports as** in the section **Source** of the account to **Objects** changes this: the entry is stored in the Objects view instead and will not be exported to other systems as a host. However, all attributes of objects remain available in rules and can be referenced there.
+
+The account decides this, not the job: a plugin job called *Import Objects* creates hosts with an account set to Hosts, and *Import Hosts* creates objects with an account set to Objects. The cron group list shows under the account of every import job what it creates. The fields for creating entries are only shown for a main source and an account that is not limited.
 
 This is useful for configuration items that are not hosts themselves — for example, locations, contracts, or clusters — but whose attributes you want to use in your rules.
 
@@ -39,15 +41,32 @@ Object types are assigned during import and serve two purposes:
 - They allow you to filter which objects are used in a specific export.
 - Some types have additional behavior: if the type is set to **Host** and **Check for valid hostname** is on, an imported entry with an invalid hostname is skipped instead of saved.
 
-### Restrict to Import or Inventorize
+The form shows the object type only for accounts that import objects. An account that imports hosts with one job gets the type Host. An account with several import jobs, for example *Netbox: Import Devices* and *Netbox: Import VMs*, gets the type **Automatic**: each job decides what it creates, and the field cannot be changed.
 
-Most integrations can be used in two directions: **import** creates and owns hosts, **inventorize** only adds data to hosts that already exist. **Restrict to** limits an account to one of them:
+### Role and Jobs
 
-- **No restriction** (default): the account can be used for both.
-- **Only Import**: every inventorize run with this account stops with a message and writes nothing.
-- **Only Inventorize**: the account cannot import hosts of its own. The run stops with an error before the first host is written.
+A system can feed the syncer in different ways. The **Role** of an account says which one, in the section **Source** of the account form:
 
-Use it for an account that should only enrich hosts another system owns, or to make sure a cron entry that was pointed at the wrong command cannot quietly create hosts. The setting applies to every plugin and to the CLI, the cron jobs and the API alike.
+- **Main source**: the account imports hosts and their labels. Inventorize runs with it stop with a message and write nothing.
+- **Additional source**: the account only adds inventory data to hosts another account imported, under the key set in the custom field `inventorize_key`. It cannot import hosts of its own: the run stops with an error before the first host is written.
+- **Export target**: the account only exports, an import or inventorize run with it stops.
+- **Not limited** (default): every job of the plugin can use the account, as before.
+
+A child account has its own role. A Checkmk account can be an export target, while its child inventorizes as an additional source.
+
+#### Jobs of an account and the cron job Run Jobs defined by Account
+
+The field **Jobs** next to the role lists the jobs of the account in the order they run, for example *Checkmk: Export Hosts* and then *Checkmk: Activate Changes*. Drag a row at its handle to change the order. The field only offers the jobs of the plugin of the account and the ones its role allows: an export target gets no import or inventorize, a main source no inventorize, an additional source no import.
+
+The command **Run Jobs defined by Account** is the first in the job list of a cron group. It runs the jobs of the account in their order and stops at the first that fails. An account without jobs imports, an additional source inventorizes. So a cron group only needs the account, and nobody has to know which plugin command imports and which inventorizes.
+
+A main source can run several import jobs, like devices and virtual machines from Netbox. Its object type is then Automatic (see Object Types).
+
+The cron group refuses to save the job when the account cannot run: an export target without jobs, an account whose plugin has no import, or a job the role does not allow. The commands of the plugins stay and work as before.
+
+A child account without jobs runs the jobs of its parent.
+
+On the command line the same is `./cmdbsyncer accounts run_jobs ACCOUNT`.
 
 ### Shadow Source: test a new import source
 
@@ -212,7 +231,7 @@ Proxy credentials are masked in the debug log, the host and port stay readable.
 
 ## Extra Plugin Options
 
-In addition to the global account fields, each account can hold plugin-specific options. These allow you to configure behavior that applies only when the account is used for a particular action — even if the same account is reused across multiple operations.
+In addition to the global account fields, each account can hold plugin-specific options. These allow you to configure behavior that applies only when the account is used for a particular action — even if the same account is reused across multiple operations. The list only offers the jobs of the plugin of the account.
 
 ### Object Filter
 
