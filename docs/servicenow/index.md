@@ -163,12 +163,21 @@ count. It shows how many records were read, how many have no hostname, how
 many names are found in both, how many Syncer hosts are missing in
 ServiceNow and how many ServiceNow names have no Syncer host. A click on a
 count opens the list of its names; a Syncer host links to its debug page.
+The lists show the class (`sys_class_name`) of every ServiceNow name,
+sorted by class.
+
+The table **ServiceNow names by class** counts per class how many names
+have a Syncer host and how many have none, the classes with the most names
+without a host first. A class marked *partly in the Syncer* has both: its
+records are imported in part, so a filter of the query or a hostname rule
+may drop records that should come in.
 
 To compare several CI classes at once, query their base table and filter
 the classes, e.g. table `cmdb_ci` with
 `sys_class_nameINcmdb_ci_linux_server,cmdb_ci_win_server`. Without a
-`rewrite_hostname` only the hostname field is read, so even a large table
-is compared quickly. **Max. results** does not apply here.
+`rewrite_hostname` only the hostname field and the class are read, so even
+a large table is compared quickly. With a rewrite the fields of the form
+are read, plus the class. **Max. results** does not apply here.
 
 The page needs the `servicenow` role (or a global admin).
 
