@@ -133,8 +133,42 @@ curl -X POST \
 
 The answer is `202` — the run is scheduled, not executed while you wait.
 
+### Account config for one run
+
+The body is optional. With a `config` object, its key/value pairs add or
+replace settings of the account of every job in the group, for the next run
+only. The stored accounts don't change, and the run after it works with the
+normal settings again.
+
+For example, a Netbox webhook can import just the changed device by setting
+the [import filter](../netbox/account.md#import-filter) for that run:
+
+```bash
+curl -X POST \
+     -H "X-Webhook-Token: <token of the cron group>" \
+     -H "Content-Type: application/json" \
+     -d '{"config": {"import_filter": "name:srv01"}}' \
+     https://cmdbsyncer.example.com/api/v1/syncer/cron/trigger/Netbox%20Import
+```
+
+A run with config sees only part of the objects, so it archives no hosts
+missing from the import, even when the account sets
+`delete_host_if_not_found_on_import`. Set that key in `config` to archive
+anyway.
+
+Fields of the account itself (address, user name, password, type and the
+other fields of the account form) and secret settings like `api_token` can't
+be set this way, the request is refused with `400`.
+
+Triggers that arrive before the next cron pass are queued: the group runs once
+per config, one after the other, and the same config only once. A trigger
+without config, or Run in the web interface, requests a normal run, which covers
+all others, so the group runs only once then. When a task fails and the group has no Continue on error, the
+remaining runs are left out.
+
 | Code | Reason |
 |---|---|
+| `400` | `config` is no object, or sets a field of the account |
 | `401` | Token does not match, or no valid credentials |
 | `403` | The webhook is not enabled for this cron group |
 | `404` | No cron group with that name |
