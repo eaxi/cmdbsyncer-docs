@@ -123,4 +123,11 @@ Result folder /shared → contactgroups.groups = ['team_a', 'team_b']
 
 Scalar options such as `title` or `site` cannot be merged — two hosts cannot pick one title — so the **first** host to reach the folder wins for those. The Syncer is the source of truth for the merged group list: it replaces whatever contact groups are currently set on that folder in Checkmk. If you manage some folders' contact groups by hand in Checkmk, do not also set them via a folder option.
 
+### Options no rule sets any more
+<span class="since">Since 4.5</span>
+
+The Syncer remembers which folder options its rules set. When no rule sets an option on a folder any more, for example the contact groups after the last host of a team left the folder, the next export removes the option from that folder in Checkmk. The folder then inherits it from its parent again. Options set by hand in Checkmk are never removed.
+
+The removal only happens in an export that knows every host: not in a run limited to single hosts, not when the calculation of a host failed and not when Checkmk could not list its folders. Options set before the update to 4.5 are only known after one export that still sets them. To clean up permissions from before, use the cleanup [Folder Permissions](cleanups.md#folder-permissions).
+
 Which folder ends up with which options, and which host and rule gave each value, is shown on [Folders and Folder Options](folders.md).
