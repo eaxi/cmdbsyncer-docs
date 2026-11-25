@@ -19,6 +19,15 @@ for example `{{ HOSTNAME }}`; a line that renders empty is left out.
     the version automatically (Checkmk 2.4 changed the REST structure), so the
     same rule works everywhere.
 
+## Host attributes of created hosts
+
+Each **Creation Rule** can give the hosts it creates **Host Attributes**. The
+**Attribute Name** field suggests the Checkmk host attributes the Checkmk rules
+offer as Built-in Attributes, for example `ipaddress`, `alias`, `tag_agent` or
+`tag_snmp_ds`; any other attribute name can still be typed. Once a known name
+is set, **Attribute Value** shows an example, and for tag attributes it
+suggests their values, for example `no-agent` for `tag_agent`.
+
 ## Static rules
 
 A DCD connection rarely depends on a single host — it is usually a global
