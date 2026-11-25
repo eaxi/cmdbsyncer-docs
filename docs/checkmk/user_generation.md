@@ -49,23 +49,24 @@ rules that look into different parts of the directory.
 
 ## Rule Parameters
 
-| Option               | Description                                                                                                              |
-| :------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| Foreach Type         | Where the group names sit: by attribute name, by attribute value, or split out of a comma separated list or list literal |
-| Foreach              | Name of that attribute. Use `*` at the end as a wildcard (e.g. `ldap_group*`), with every Foreach Type                   |
-| Rewrite Group Name   | Jinja, optional. Shapes the value into the name the directory uses. Empty result skips that value                        |
-| LDAP Account         | The account used to reach the directory. It supplies address and credentials only                                        |
-| Group Base DN        | Subtree the groups live in, e.g. `ou=groups,dc=example,dc=com`. Empty falls back to the account's base DN                |
-| Group Search Filter  | Filter picking the group objects, e.g. `(objectClass=group)`. The account's own search filter is never used here         |
-| Group Name Attribute | Attribute the host attribute values are matched against. `cn` in most directories                                        |
-| Attributes to Read   | Comma separated. Empty reads every attribute the group has                                                               |
-| Checkmk User ID      | Jinja. `{{name}}` is the group name                                                                                      |
-| Full Name            | Jinja. What Checkmk shows in its user list                                                                               |
-| Mail Address         | Jinja, usually `{{mail}}`                                                                                                |
-| Pager Address        | Jinja, for a second contact route                                                                                        |
-| Checkmk Roles        | Jinja per entry. Roles every generated user is given                                                                     |
-| Contact Groups       | Jinja per entry. Contact groups every generated user is put into                                                         |
-| No Login             | Generated users are notification contacts, not people logging in                                                         |
+| Option               | Description                                                                                                                                          |
+| :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foreach              | One or more sources of group names, all of them are read                                                                                             |
+| Foreach Type         | Where the group names sit: by attribute name, by attribute value, split out of a comma separated list or list literal, or the rows of a Lookup Table |
+| Foreach (names)      | Name of that attribute or Lookup Table, several separated by comma. Use `*` at the end as a wildcard (e.g. `ldap_group*`)                            |
+| Rewrite Group Name   | Jinja, optional. Shapes the value into the name the directory uses. Empty result skips that value                                                    |
+| LDAP Account         | The account used to reach the directory. It supplies address and credentials only                                                                    |
+| Group Base DN        | Subtree the groups live in, e.g. `ou=groups,dc=example,dc=com`. Empty falls back to the account's base DN                                            |
+| Group Search Filter  | Filter picking the group objects, e.g. `(objectClass=group)`. The account's own search filter is never used here                                     |
+| Group Name Attribute | Attribute the host attribute values are matched against. `cn` in most directories                                                                    |
+| Attributes to Read   | Comma separated. Empty reads every attribute the group has                                                                                           |
+| Checkmk User ID      | Jinja. `{{name}}` is the group name                                                                                                                  |
+| Full Name            | Jinja. What Checkmk shows in its user list                                                                                                           |
+| Mail Address         | Jinja, usually `{{mail}}`                                                                                                                            |
+| Pager Address        | Jinja, for a second contact route                                                                                                                    |
+| Checkmk Roles        | Jinja per entry. Roles every generated user is given                                                                                                 |
+| Contact Groups       | Jinja per entry. Contact groups every generated user is put into                                                                                     |
+| No Login             | Generated users are notification contacts, not people logging in                                                                                     |
 
 Every Jinja field sees the same variables: `{{name}}` for the group name as it was
 searched, `{{original_name}}` for the value the host carried before the rewrite, plus
@@ -85,8 +86,8 @@ Checkmk user should keep the spelling the hosts use.
 Your hosts carry `ldap_group` with values like `grp-dba` and `grp-linux`, and each of
 those groups has a shared mailbox in its `mail` attribute.
 
-1. Set **Foreach Type** to _Foreach Attribute Name_
-2. Set **Foreach** to `ldap_group`
+1. In **Foreach**, set **Foreach Type** to _Foreach Attribute Name_
+2. Set the name to `ldap_group`
 3. Pick your **LDAP Account**
 4. Set **Group Base DN** to `ou=groups,dc=example,dc=com`
 5. Set **Group Search Filter** to `(objectClass=group)`
@@ -95,6 +96,15 @@ those groups has a shared mailbox in its `mail` attribute.
 
 This creates the Checkmk users `grp-dba` and `grp-linux`, each with the mail address
 of its group.
+
+## Several Sources and Lookup Tables
+
+<span class="since">Since 4.5</span>
+**Foreach** is a list: one rule reads group names from as many sources as needed, each with its own **Foreach Type**. Every source takes several names, separated by comma. A group found by more than one source is searched and created once, the first source in the list wins.
+
+With _Foreach Row of a Lookup Table_ the group names come from a [Lookup Table](../basics/lookup_tables.md) instead of the hosts: the first column of every row is a group name. The other columns are Jinja variables of the user fields, next to the attributes of the directory group; an attribute of the group wins over a column of the same name. A table with the columns `team` and `pager` and the Pager Address `{{pager}}` gives every user the number of its row.
+
+Rules created before 4.5 show their single Foreach as the first entry of the list.
 
 ## Roles and Contact Groups from the Group itself
 
