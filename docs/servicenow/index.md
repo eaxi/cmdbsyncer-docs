@@ -25,13 +25,13 @@ works — you can point it at `cmdb_ci_linux_server`, `cmdb_ci_win_server`,
 | `address` | Instance base URL, e.g. `https://instance.service-now.com` |
 | `api_path` | Path in front of `/table/<name>`, `/api/now` for a plain instance. Set it to the context path of an API gateway that sits in front of ServiceNow, or leave it empty if the gateway publishes the tables directly under the address |
 | `username` / `password` | Credentials of the ServiceNow API user (Basic Auth) |
-| `tables` | Comma-separated list of tables to import (default `cmdb_ci_server`) |
+| `tables` | Comma-separated list of tables to import (default `cmdb_ci_server`). Every CI class is a table of its own, so for several classes list their tables, e.g. `cmdb_ci_linux_server, cmdb_ci_win_server`. Each one is read on its own, the hosts of all of them are imported together |
 | `hostname_field` | Record field used as the Syncer hostname (default `name`) |
 | `rewrite_hostname` | Optional Jinja template to rewrite the hostname |
 | `sysparm_query` | Optional [encoded query](https://docs.servicenow.com/bundle/latest-platform-user-interface/page/use/using-lists/concept/c_EncodedQueryStrings.html) to filter records, e.g. `operational_status=1` |
 | `sysparm_fields` | Optional comma-separated field list to limit the imported columns |
 | `sysparm_display_value` | `true` (default) returns human-readable display values instead of sys_ids |
-| `sysparm_limit` | Page size for paging through large tables (default `1000`) |
+| `sysparm_limit` | Page size for paging through large tables (default `1000`). Empty sends no limit: the table is read in one request and the instance's own limit applies |
 | `inventorize_key` | Prefix of the inventory attributes the child tables are stored under (e.g. `snow`) |
 | `inventorize_tables` | Tables attached to an existing host instead of imported as hosts, as `table:matcher` pairs — the matcher being the record field that names the server (`cmdb_ci_network_adapter:cmdb_ci`) or `rel` to look the host up in the relationship table (`cmdb_ci_cluster:rel`) |
 | `inventorize_relation_types` | Relation types followed for the `rel` matcher, comma separated, e.g. `Contains::Contained by`. Empty reads every relation |
@@ -41,7 +41,8 @@ works — you can point it at `cmdb_ci_linux_server`, `cmdb_ci_win_server`,
 | `http_proxy` | Proxy for every request, as a URL like `http://proxy.example.com:3128`, for an instance reachable only through the corporate proxy, see [Accounts](../basics/accounts.md#http-proxy) |
 
 The plugin pages through each table with `sysparm_offset` / `sysparm_limit`,
-so tables of any size are imported completely. Every record becomes a host
+so tables of any size are imported completely. With an empty `sysparm_limit`
+neither parameter is sent and each table is read in one request. Every record becomes a host
 whose labels are the record's fields; reference fields are folded down to their
 display value.
 
@@ -114,10 +115,15 @@ If the import writes the hosts under a different name than the child records ref
 
 ## Query a Table
 
-**Modules → ServiceNow → Query Table** queries one table read only, exactly
-the way the import reads it. Pick the account and its settings — table,
+**Modules → ServiceNow → Query Table** queries a table read only, exactly
+the way the import reads it. Pick the account and its settings — tables,
 API path, query, field list, display values and hostname field — are filled
 in and can be changed for the single query without touching the account.
+
+Several tables, comma separated, are read one after the other and shown
+together, each record marked with its table. *Max. results* then applies
+per table. This is how several CI classes are checked at once: every class
+is a table of its own.
 
 The result shows the request that was sent and, for every record, all the
 fields it really has plus the name it would be imported under, or that it
@@ -151,13 +157,13 @@ line. Every change goes straight into the form.
 Once a query shows what you want, **Save into account** writes table, API
 path, hostname field, query and fields into the account, so the next
 import does the same; with **All fields** the account gets no field list.
-The table replaces the account's table if it has one, and is added if it
-reads several. Saving needs the right to edit accounts.
+A single table replaces the account's table if it has one, and is added if
+it reads several. Several tables in the form become the account's list. Saving needs the right to edit accounts.
 
 ### Compare with the Syncer
 
-**Compare with Syncer** reads every record of the table with the query of
-the form and compares the names with the hosts an export of the Syncer
+**Compare with Syncer** reads every record of the tables with the query of
+the form, all tables together, and compares the names with the hosts an export of the Syncer
 would send (no objects, no archived hosts). Upper and lower case do not
 count. It shows how many records were read, how many have no hostname, how
 many names are found in both, how many Syncer hosts are missing in
