@@ -80,6 +80,7 @@ Make sure that the operating system will match to the Server Settings.
 | name | Site Name, once per server |
 | Server Address | Address of Server for SSH (without protocoll) |
 | Settings Master | Select the CMK Server Settings Entry |
+| Bake Agents after the Update | Only on the central site: bakes the agents after its update, see [Bake the agents after the update](#bake-the-agents-after-the-update) |
 
 A server can run one site per CMK Server Settings entry. To run a
 production and a test site on the same server, create two settings
@@ -260,6 +261,27 @@ vCenter of each server as custom variable `vcenter_host` on its site:
     }
 
 Success Field `item2.workflowStatus`, Success Value `Completed`.
+
+#### Bake the agents after the update
+
+Tick **Bake Agents after the Update** on the central site, the agent bakery
+runs there. After a successful update of that site the playbook bakes the
+agents, so the agent packages carry the new version. Remote sites leave it
+off. A site that is created or already on the version does not bake.
+
+The playbook calls the Checkmk API from the Syncer host, with the API user,
+secret and server address of section **Checkmk API** of the settings. To sign
+the agents, which the agent updater needs, fill in the bakery key there:
+
+| Option | Description |
+|:-------|:------------|
+| Bakery Key ID | ID of the agent signature key in Checkmk, may use `{{ACCOUNT:name:field}}`. Empty: the agents are baked without a signature |
+| Bakery Passphrase | Passphrase of that key, best from an account: `{{ACCOUNT:name:bakery_passphrase}}` |
+
+Right after the update the site may not answer yet, so the call is repeated
+for up to a minute while there is no answer. When Checkmk refuses the bake,
+the run fails with its answer, for example `HTTP 401 Unauthorized`; the site
+itself is updated then. This works on a Checkmk Appliance as well.
 
 #### Temp files
 
