@@ -64,6 +64,8 @@ A main source can run several import jobs, like devices and virtual machines fro
 
 The cron group refuses to save the job when the account cannot run: an export target without jobs, an account whose plugin has no import, or a job the role does not allow. The commands of the plugins stay and work as before.
 
+An account with a role that no cron job names shows **In no cron job** next to its role in the account list, a child account in its row.
+
 A child account without jobs runs the jobs of its parent.
 
 On the command line the same is `./cmdbsyncer accounts run_jobs ACCOUNT`.
