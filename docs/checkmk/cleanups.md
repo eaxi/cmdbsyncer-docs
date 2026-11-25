@@ -22,6 +22,10 @@ again. The next Checkmk export sets the contact groups its rules give in the
 folder options (see
 [Contact Groups and WATO Permissions](export_rules.md#contact-groups-and-wato-permissions)).
 
+The removal runs in the background, the page returns right away. The result,
+with every changed, skipped and failed folder, appears in the _Log_ under the
+source `Checkmk Cleanup`.
+
 Activate the changes in Checkmk after the cleanup and after the export. Between
 the two, the folders have no permissions of their own.
 
