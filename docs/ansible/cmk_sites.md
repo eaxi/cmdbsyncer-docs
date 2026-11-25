@@ -214,19 +214,16 @@ settings entry, use the provider `cmk_sites:<settings name>`, for example
 
 #### When the site update fails
 
-On Checkmk 2.5 the site update runs a pre-flight check and aborts on what
-would break the site or needs a manual step: local files that do not work with
-the new version, like an own web plugin, rules of the deprecated check_http
-ruleset, or a missing license. The playbook then starts the site on its old
-version again and fails with the reasons `omd update` gave, for example
-`deprecated check_http rules present` or `A valid and non expired license is
-needed before updating`. They show in the log of the run and under
-**Settings → Log**. Fix them, then run again.
+The run passes only when `omd update` finishes, the same check as in the
+Checkmk Ansible collection. Otherwise the playbook starts the site on its old
+version again and fails with the last lines `omd update` printed, for example
+an incompatible local file like an own web plugin, or `A valid and non expired
+license is needed before updating`. They show in the log of the run and under **Settings → Log**. Fix
+them, then run again.
 
-To update past a failed pre-flight check, set the Ansible variable
-`cmk_preflight` to `ignore` for the site (default `abort`). The update then goes
-on and leaves the findings as they are, deprecated check_http rules for
-example stay and have to be migrated by hand later.
+The pre-flight check of Checkmk 2.5 is skipped, as the update did before 2.5.
+Findings like rules of the deprecated check_http ruleset do not stop the update
+and have to be migrated by hand later.
 
 A downtime that could not be set before the update does not stop it; the run
 says why, for example `HTTP 401 Unauthorized`.
