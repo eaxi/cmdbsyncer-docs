@@ -164,7 +164,10 @@ it reads several. Several tables in the form become the account's list. Saving n
 
 **Compare with Syncer** reads every record of the tables with the query of
 the form, all tables together, and compares the names with the hosts an export of the Syncer
-would send (no objects, no archived hosts). Upper and lower case do not
+would send (no objects, no archived hosts). Hosts of the accounts chosen
+under **Exclude accounts from the comparison** are left out, e.g. the ones
+a CSV import created. **Save into account** keeps that choice in the
+account field `compare_exclude_accounts`, so it is preselected next time. Upper and lower case do not
 count. It shows how many records were read, how many have no hostname, how
 many names are found in both, how many Syncer hosts are missing in
 ServiceNow and how many ServiceNow names have no Syncer host. A click on a
