@@ -55,7 +55,7 @@ The following Variables exist in the `cmk_host_agent` Ansible Role. You learn be
 | cmk_agent_port | 6556 | Agent port (for the firewall config) |
 | cmk_server_ip | False | Use an IP instead of a Hostname when DNS is not available; also needed for the firewall config |
 | cmk_main_server_ip | False | Master server IP for DNS-less setups |
-| configure_firewall | False | Enable Firewall Configuration for RedHat |
+| configure_firewall | False | Open the agent port in firewalld (RedHat) or ufw (Debian) |
 | cmk_agent_configure_firewall_zone | public | Firewall zone to open the agent port in |
 | validate_certs | True | Validate Certificates for HTTP Calls |
 
@@ -103,10 +103,18 @@ You don't need to set the Password value directly in the settings, you can also 
 
 ![](img/account_placeholder.png)
 
-## RedHat Firewalls
-You can configure the Firewall Zones and the Checkmk Server IPs to let the Syncer configure the Firewall for you.
+## Firewalls
+With `configure_firewall` the playbook opens `cmk_agent_port` in firewalld on
+RedHat and in ufw on Debian, only when that firewall is running. With
+`cmk_server_ip` set, only the Checkmk server may connect, otherwise the port is
+open for everyone. On RedHat `cmk_agent_configure_firewall_zone` names the zone.
 
-You just need to set `configure_firewall` and also the `cmk_server_ip`
+## Registrations
+A host that is already registered is not registered again: the playbook
+skips the TLS registration when the agent controller has a connection to
+this server and site, and the bakery registration when the agent updater has
+this server and site without an error. To register again, remove the
+registration on the host first (`cmk-agent-ctl delete`).
 
 
 # Run the job
