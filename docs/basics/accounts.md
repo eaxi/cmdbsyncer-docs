@@ -48,7 +48,7 @@ The form shows the object type only for accounts that import objects. An account
 A system can feed the syncer in different ways. The **Role** of an account says which one, in the section **Source** of the account form:
 
 - **Main source**: the account imports hosts and their labels. Inventorize runs with it stop with a message and write nothing.
-- **Additional source**: the account only adds inventory data to hosts another account imported, under the key set in the custom field `inventorize_key`. It cannot import hosts of its own: the run stops with an error before the first host is written.
+- **Additional source**: the account only adds inventory data to hosts another account imported, under its **Inventory key**. The field shows next to the role when you pick it and is saved as the custom field `inventorize_key`. It cannot import hosts of its own: the run stops with an error before the first host is written.
 - **Export target**: the account only exports, an import or inventorize run with it stops.
 - **Not limited** (default): every job of the plugin can use the account, as before.
 
@@ -254,3 +254,5 @@ Syntax:
 A **Config Child** is an account that inherits all settings from a parent account, but overrides the custom fields and plugin configuration.
 
 This is useful when you need slightly different behavior for the same system — for example, different filters or export settings — without duplicating the entire account configuration.
+
+The account list shows the children indented under their parent, with their role and jobs. The button with the person and the plus sign in the row of an account creates a child of it, a click on a child opens it. Leave the name of a new child empty and the syncer names it after the parent and its first job, or its role: `cmk-inventorize-hosts`, `cmk-export`. A taken name gets a number.
