@@ -164,18 +164,51 @@ it reads several. Several tables in the form become the account's list. Saving n
 
 **Compare with Syncer** reads every record of the tables with the query of
 the form, all tables together, and compares the names with the hosts an export of the Syncer
-would send (no objects, no archived hosts). Hosts of the accounts chosen
-under **Exclude accounts from the comparison** are left out, e.g. the ones
-a CSV import created. **Save into account** keeps that choice in the
-account field `compare_exclude_accounts`, so it is preselected next time. Upper and lower case do not
+would send (no objects, no archived hosts). The arrow next to the button
+opens a list of the accounts hosts come from: hosts of the ticked accounts
+are left out, e.g. the ones a CSV import created. **Save into account**
+keeps that choice in the account field `compare_exclude_accounts`, so it is
+preselected next time. The button next to the account reads the settings of
+the account again without reloading the page, e.g. after it was changed in
+another window. Upper and lower case do not
 count. It shows how many records were read, how many have no hostname, how
 many names are found in both, how many Syncer hosts are missing in
 ServiceNow and how many ServiceNow names have no Syncer host. A click on a
-count opens the list of its names; a Syncer host links to its debug page.
-The lists show the class (`sys_class_name`) of every ServiceNow name,
-sorted by class.
+count or its title opens the list of its names in a new window, with a
+filter field; a Syncer host links to its debug page. The lists show the
+class (`sys_class_name`) of every ServiceNow name, sorted by class, and a
+note:
 
-The list **ServiceNow names by class** shows every class with its name and
+| Note | Meaning |
+| ---- | ------- |
+| Other domain in ServiceNow | ServiceNow has the Syncer host under another domain, e.g. `srv01.example.org` for `srv01.example.com` |
+| Other domain in the Syncer | The Syncer has the ServiceNow name under another domain |
+| Outside the query | ServiceNow has the host, but the query of the form leaves it out. The note shows the values of the fields the query tests, e.g. `monitor=false` |
+
+A click on a name in a list opens a panel on the right with every field
+of its ServiceNow records, read when it is clicked. The list moves aside
+and can still be scrolled, Esc closes the panel. The filter for fields and
+values stays set from one name to the next, so the same field can be
+checked host after host. In *Found in both* every attribute of the Syncer
+host stands next to the ServiceNow fields that match it, whatever they are
+called:
+
+| Mark | Meaning |
+| ---- | ------- |
+| same | The value is the same, upper and lower case aside |
+| similar | One value holds the other, e.g. `DL380 Gen10` and `ProLiant DL380 Gen10` |
+| differs | The field has the name of the attribute, the value is another |
+
+Values shorter than three characters and values like `true`, `false` or
+`none` are only matched by name. Shown are the matched attributes and the
+ServiceNow fields of the class, the hostname field, the query and the field
+list of the form; **All fields** adds the others. On the page of the Syncer hosts missing in ServiceNow,
+**Look up outside the query** looks the hosts without a note up in
+ServiceNow once more without the query, by the start of the hostname
+field, 40 hosts per request, and fills in the note *Outside the query*.
+The button is there when the form has a query.
+
+The list **ServiceNow names by class**, open below the counts, shows every class with its name and
 its id (e.g. *Linux Server* and `cmdb_ci_linux_server`), how many names it
 has and how many of them have a Syncer host, the classes with the most names
 first. A click on a class opens its names in a new window: only the records
@@ -191,9 +224,9 @@ To compare several CI classes at once, enter their tables comma separated,
 e.g. `cmdb_ci_linux_server, cmdb_ci_win_server`, or query their base table
 and filter the classes, e.g. table `cmdb_ci` with
 `sys_class_nameINcmdb_ci_linux_server,cmdb_ci_win_server`. Without a
-`rewrite_hostname` only the hostname field and the class are read, so even
-a large table is compared quickly. With a rewrite the fields of the form
-are read, plus the class. **Max. results** does not apply here.
+`rewrite_hostname` only the hostname field, the class and the `sys_id` are
+read, so even a large table is compared quickly. With a rewrite the fields
+of the form are read, plus the class and the `sys_id`. **Max. results** does not apply here.
 
 The page needs the `servicenow` role (or a global admin).
 
