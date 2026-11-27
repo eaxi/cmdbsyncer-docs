@@ -97,8 +97,8 @@ If neither works, the error names the file and the first line that is not a
 
 #### Manual add
 
-Paste the hosts into **Hostnames, CSV, YAML or key/value list**, optionally pick
-a template for all of them, and choose the **Format**:
+Paste the hosts into **Hostnames, CSV, YAML or key/value list** and choose the
+**Format**:
 
 | Format | Content |
 | :----- | :------ |
@@ -144,14 +144,19 @@ Every import and every manual add opens the preview first. It shows:
   [Secret Store](../basics/secret_store.md), bound to the imported host, and
   rules reach them with `{{ secret('column') }}`. Columns whose name contains
   `token`, `password`, `secret`, `certificate` or `cert` are ticked for you.
-- **Account**: the account every host of this import (and with it its secrets)
-  belongs to. Users [restricted to accounts](../installation/authentication.md#restricting-a-user-to-accounts)
+- **Account**: the account every new host of this import (and with it its
+  secrets) belongs to. Users [restricted to accounts](../installation/authentication.md#restricting-a-user-to-accounts)
   are only offered, and only allowed, their own accounts.
-- **Assign template**: optional, for every host without its own.
+- **Move existing hosts into this account**: off by default, see
+  [existing hosts](#existing-hosts).
+- **Assign templates**: optional, one or more (Ctrl or Cmd click selects
+  several), for every host without its own.
 
 Up to 500 hosts the table is **editable**: change any value, add a column with
-**Add column**, and give single hosts their own template in the **Template**
-column (`(as above)` keeps the one picked above). Multi-line values such as
+**Add column**, and give single hosts their own templates with **Templates per
+host**, which shows a template column. Templates selected there replace the ones
+picked above for that host, none selected keeps the ones above. Hiding the column
+again drops these choices. Multi-line values such as
 certificates get a text area. A bigger import shows the first rows read only.
 
 Every column other than the hostname, `folder`, `lifecycle_state`,
@@ -160,7 +165,22 @@ Every column other than the hostname, `folder`, `lifecycle_state`,
 `inventory_<name>` columns go to the inventory.
 
 **Start import** creates or updates the hosts. The result names how many hosts
-were created and updated and how many secrets were stored. A restricted user
+were created and updated and how many secrets were stored.
+
+##### Existing hosts
+
+A host that already exists keeps the templates it has, the templates of the
+import are added. What else happens depends on its account:
+
+| Existing host | Result |
+| :------------ | :----- |
+| In the account picked for the import | Updated with the values of the import |
+| In another account | Gets only the templates. Account, labels and fields stay, so its own import keeps updating it |
+| In another account, *Move existing hosts into this account* ticked | Moves into the picked account and is updated with the values of the import |
+
+To give a list of existing hosts more templates, paste their names as a host
+list, pick the templates and start the import.
+ A restricted user
 cannot overwrite or take over an existing host outside their scope, and only
 assigns templates they are allowed to.
 
