@@ -117,7 +117,7 @@ running `export_passwords` for the target.
 
 When every host has its own secret (an API token per cluster, for example), bind
 the entries to the hosts instead of creating one global entry per host. The
-[host import](../cmdb/index.md#import-csv-yaml-and-manual-add) does that for
+[host import](../cmdb/index.md#add-several-hosts) does that for
 chosen columns. A rule rendered per host then references the entry of its host
 by key:
 

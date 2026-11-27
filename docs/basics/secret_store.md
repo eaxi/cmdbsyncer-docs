@@ -49,7 +49,7 @@ A global entry belongs to no host. Rules reach it by its **Name**, with
 A host-bound entry belongs to one host and is found by host and **Key**. Every
 host can have its own `api_token`, and a rule rendered for a host gets the entry
 of exactly that host. The usual way to create them is the
-[host import](../cmdb/index.md#import-csv-yaml-and-manual-add), which can send
+[host import](../cmdb/index.md#add-several-hosts), which can send
 chosen columns into the Secret Store instead of turning them into labels.
 
 The host overview (the detail page of a host) has a **Secrets** row listing the

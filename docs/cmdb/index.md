@@ -25,7 +25,7 @@ Thats default enabled with Syncer Version 3.12.4.
 ## Create hosts
 
 1. Open **Hosts**.
-2. Click **Create**.
+2. Click **Create** → **One host**.
 3. Fill basic data:
    - `hostname`
    - `object_type`
@@ -36,24 +36,20 @@ Thats default enabled with Syncer Version 3.12.4.
 
 Hosts created this way are treated as CMDB-managed entries inside the syncer.
 
-### Import CSV / YAML and Manual add
+### Add several hosts
 <span class="since">Since 4.3</span>, extended in 4.5
 
-In CMDB mode the host list has two more buttons next to *Export CSV*:
+In CMDB mode **Create** → **Several hosts (paste or upload)** in the host list
+opens the dialog **Add hosts**. Paste hosts into the text field or upload CSV /
+YAML files. Both open the same [import preview](#the-import-preview) before
+anything is created.
 
-- **Add hosts manually** (until 4.4 called **Bulk add hosts**): paste hosts
-  into a text field.
-- **Import CSV / YAML** (until 4.4 **Import CSV**): upload files.
+!!! note "Changed in 4.5"
+    Until 4.4 the host list had the buttons *Bulk add hosts* and *Import CSV*
+    next to *Export CSV*. They are now one dialog under **Create**, and the CSV
+    export is **Export** → **CSV**.
 
-Both open the same [import preview](#the-import-preview) before anything is
-created.
-
-!!! note "Renamed in 4.5: Bulk add is now Manual add"
-    The *Bulk add hosts* button is now **Add hosts manually**, its dialog is
-    called **Manual add**. It does what Bulk add did and understands more
-    formats.
-
-#### Import CSV / YAML
+#### Upload files
 
 Upload either **one CSV file** or **one or more YAML files** (`.yml`, `.yaml`)
 at once. A CSV holds one host per row and needs a header row. Mixing CSV and
@@ -95,7 +91,7 @@ MIIBszCCAVmgAwIBAgIUexample
 If neither works, the error names the file and the first line that is not a
 `key: value` line.
 
-#### Manual add
+#### Paste hosts
 
 Paste the hosts into **Hostnames, CSV, YAML or key/value list** and choose the
 **Format**:
@@ -133,7 +129,7 @@ Auto detect never picks the key/value list, choose it explicitly.
 
 #### The import preview
 
-Every import and every manual add opens the preview first. It shows:
+Pasted hosts and uploaded files open the preview first. It shows:
 
 - **First row contains column names**: for a CSV, untick it if the header is
   missing, the columns are numbered then.
@@ -369,7 +365,8 @@ to the host as before.
 ## Saved Searches (filter presets)
 
 The Hosts list shows a **Saved Searches** bar above the table. Apply
-your filters / search / sort, click **Save current filter** and pick a
+your filters / search / sort, click **Save filter** next to the search box
+(until 4.4 **Save current filter** in the Saved Searches bar) and pick a
 name — the URL fragment is captured as a named preset that re-opens
 the same view with one click. Presets are private to the operator that
 created them; ticking **Share with other operators** broadcasts them

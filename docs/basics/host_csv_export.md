@@ -1,8 +1,8 @@
 # Export all Hosts as CSV
 
 The Syncer can return the hosts visible in the admin list as a single CSV
-file. The host list page has an **Export CSV** button next to the
-saved-search bar; the same download is also reachable directly via the URL:
+file. In the host list it is **Export** → **CSV** in the menu bar
+(until 4.4 an **Export CSV** button next to the saved-search bar); the same download is also reachable directly via the URL:
 
 ```text
 https://<your-syncer>/admin/host/csv
