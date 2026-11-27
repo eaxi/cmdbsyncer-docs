@@ -166,6 +166,9 @@ without config, or Run in the web interface, requests a normal run, which covers
 all others, so the group runs only once then. When a task fails and the group has no Continue on error, the
 remaining runs are left out.
 
+The next cron pass starts the triggered groups first, before the groups that
+are due by their interval, so they don't wait behind a long scheduled run.
+
 | Code | Reason |
 |---|---|
 | `400` | `config` is no object, or sets a field of the account |
