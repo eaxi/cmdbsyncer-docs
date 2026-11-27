@@ -105,3 +105,19 @@ If running from a different cwd is unavoidable (e.g. a system cron without `cd`)
 ```bash
 */5 * * * * docker compose -f /opt/cmdbsyncer/docker-compose.yml exec -T cmdbsyncer /srv/cmdbsyncer cron run_jobs
 ```
+
+## One export run per account
+
+A Checkmk export (hosts, rules, groups, tags, users and the other exports) runs only once at a
+time per account. When a cron group exports the rules of an account and someone starts
+`./cmdbsyncer checkmk export_rules` for the same account by hand, the second run stops with a
+message like this and changes nothing:
+
+```text
+Checkmk: Export Rules for cmkmaster already runs since 2026-11-27 10:42:13 (PID 4711 on syncer01), this run is skipped
+```
+
+In a cron group the skipped task counts as failed. A dry run (`--dry-run`) changes nothing and is
+never blocked. Two runs at the same time would both find the same rules missing and both create
+them. When a run ends without releasing its lock (crash, container restart), the next run
+takes the lock over.
