@@ -250,6 +250,17 @@ A removed template whose `cmdb_match` still matches the host is added again the 
 
 The page size of the list goes up to 500 hosts, so larger groups can be selected in one go.
 
+### Assign or remove a template for a list of hostnames
+
+For a list of hostnames from a ticket or a spreadsheet, open **Data Quality** and click
+**Templates by host list**. Paste the hostnames (one per line, or separated by commas or
+spaces), pick the template and choose **Assign template** or **Remove template**.
+
+**Show affected hosts** changes nothing yet. It lists which hosts get the template or lose
+it, which ones already have it (or don't carry it) and which names are not found. Archived
+hosts and hosts outside your account or template restriction count as not found. The button
+below the list applies the change; it needs the Hosts permission.
+
 ### Archived templates
 
 If you delete a template it is archived (soft-deleted) and stops taking effect: it no longer contributes any field to the hosts that carry it, it is not assigned to new objects/hosts and it cannot be picked in a form. The existing assignments are kept, so restoring the template from **Archive** brings its fields back. In the host list such a template is shown as `(archived)`.
@@ -406,6 +417,8 @@ Every table has a small `⬇ CSV` link that streams that section as a
 CSV file, so findings can be handed off to ticketing without
 copy-pasting. The page exposes counts only — fixes happen on the
 regular Hosts list, the Archive view or via the `sys mark_stale` cron.
+[Templates by host list](#assign-or-remove-a-template-for-a-list-of-hostnames), linked at
+the top, assigns a template to pasted hostnames or removes it from them.
 
 ## First-class CI types
 
