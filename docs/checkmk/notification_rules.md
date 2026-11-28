@@ -138,25 +138,26 @@ Multi-select shown as a checkbox list per event-type group. Pick any number of t
 
 ### Other Filters
 
-All Jinja-rendered. Empty disables the filter.
+The filters sit in folding blocks: Event Types and Service Levels, Hosts, Services, Contacts and Time. A block opens by itself when one of its filters is set. The text fields are Jinja-rendered; empty disables the filter.
 
-| Field                          | Format                                          |
-| :----------------------------- | :---------------------------------------------- |
-| Filter Contact Groups          | Comma-separated CG names                        |
-| Filter Host Groups             | Comma-separated host group names                |
-| Filter Service Groups          | Comma-separated service group names             |
-| Filter Sites                   | Comma-separated site IDs                        |
-| Filter Folder                  | Single folder path (subfolders matched)         |
-| Filter Hosts / Exclude Hosts   | Comma-separated host names                      |
+| Field                              | Format                                       |
+| :--------------------------------- | :------------------------------------------- |
+| Filter Contact Groups              | Comma-separated CG names                     |
+| Filter Host Groups                 | Comma-separated host group names             |
+| Filter Service Groups              | Comma-separated service group names          |
+| Filter Sites                       | Comma-separated site IDs                     |
+| Filter Folder                      | Single folder path (subfolders matched)      |
+| Filter Hosts / Exclude Hosts       | Comma-separated host names                   |
 | Filter Services / Exclude Services | Comma-separated service descriptions / regex |
-| Filter Host Labels             | Comma-separated `key:value` pairs               |
-| Filter Service Labels          | Comma-separated `key:value` pairs               |
-| Filter Host Tags               | Comma-separated `tag_group:tag_id` pairs        |
-| Filter Check Types             | Comma-separated check plugin names              |
-| Filter Plugin Output           | Regex against service plugin output             |
-| Filter Time Period             | Single time period name                         |
-| Filter Service Levels          | Range `min,max` (numeric)                       |
-| Filter Contacts                | Comma-separated user IDs                        |
+| Filter Host Labels                 | Comma-separated `key:value` pairs            |
+| Filter Service Labels              | Comma-separated `key:value` pairs            |
+| Filter Host Tags                   | Comma-separated `tag_group:tag_id` pairs     |
+| Filter Check Types                 | Comma-separated check plugin names           |
+| Filter Plugin Output               | Regex against service plugin output          |
+| Filter Time Period                 | Single time period name                      |
+| Filter Contacts                    | Comma-separated user IDs                     |
+
+**Filter Service Levels** has two number fields, From and To. Enter the numbers of the service levels as defined in Checkmk (Global settings, Service Levels), for example 10 to 30. The condition matches hosts and services whose service level lies in that range. Leave both empty for no condition.
 
 If `Filter Contact Groups` is set on an outcome but renders empty for a host (the host is missing the source label), the outcome is skipped for that host — no nonsense rule with an empty CG match is sent to Checkmk. The run reports how many hosts that affected, see [Nothing Was Exported](#nothing-was-exported-what-now).
 
