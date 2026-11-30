@@ -70,7 +70,7 @@ The same numbers are available over the REST API for monitoring, for example wit
 
 ## Send Test Event
 
-**Modules → Event Driven Ansible → Send Test Event** posts one event with your own JSON to the event stream of an account, with its address, authentication and TLS settings. Rules and hosts are not involved. The page shows the HTTP status and the answer of the event stream, and the event goes into the Event History under the rule name "Test Event".
+**Modules → Event Driven Ansible → Send Test Event** posts one event with your own JSON to the event stream of an account, with its address, authentication and TLS settings. Rules and hosts are not involved. The page shows the URL the event was posted to, the HTTP status and the full answer of the event stream with its headers. The event goes into the Event History under the rule name "Test Event", which keeps the first 500 characters of the answer.
 
 Use it to check the account and the rulebook before the first rule exists. The form is prefilled with an event in the format above.
 
