@@ -68,6 +68,16 @@ With the default resend interval of 24 hours and the threshold 3, a host shows u
 
 The same numbers are available over the REST API for monitoring, for example with the Checkmk check of the Syncer: `GET /api/v1/syncer/eda`, see [Syncer Endpoints](../internal_restapi/syncer.md).
 
+## Send Test Event
+
+**Modules → Event Driven Ansible → Send Test Event** posts one event with your own JSON to the event stream of an account, with its address, authentication and TLS settings. Rules and hosts are not involved. The page shows the HTTP status and the answer of the event stream, and the event goes into the Event History under the rule name "Test Event".
+
+Use it to check the account and the rulebook before the first rule exists. The form is prefilled with an event in the format above.
+
+`{{ACCOUNT:name:field}}` in a value of the JSON is replaced by that field of the account before the event is sent, for example `{{ACCOUNT:awx:address}}`. Other Jinja is sent as written, so the rulebook can use its own. The page and the Event History show passwords of accounts as `********`.
+
+**Save payload** keeps the JSON for the selected account, with the references unresolved. Next time the account is selected, the form is filled with it.
+
 ## CLI
 
 ```bash
