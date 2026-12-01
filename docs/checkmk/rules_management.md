@@ -192,7 +192,11 @@ cmdbsyncer_<account_id> - <Name of the Syncer rule>
 ```
 
 So the Checkmk rule list already says which Syncer rule you have to edit to
-change a rule — no need to search for the matching Value Template.
+change a rule — no need to search for the matching Value Template. This holds
+for rules with **Static Rule** and **Per Template** as well.
+
+The Comment of the Checkmk rule is the Comment of the outcome, without
+additions: the export compares it to recognise its rules on the next run.
 
 A rule with **Keep manual Value** additionally ends on `(Value editable)`, as
 a reminder that its Value may be adjusted in Checkmk and the Syncer will not
