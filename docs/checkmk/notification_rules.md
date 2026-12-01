@@ -9,13 +9,15 @@ Go to: _Modules → Checkmk → Manage Notification Rules_
 
 ## How Identification Works
 
-Every rule the Syncer creates carries the description `cmdbsyncer_<account_id> - DO NOT EDIT`. On every run the Syncer:
+Every rule the Syncer writes carries the description `cmdbsyncer_<account_id> - DO NOT EDIT - <rule name> [<rule id>]`, with the name and id of the Syncer notification rule it comes from. On every run the Syncer:
 
 - fetches all notification rules whose description starts with `cmdbsyncer_<account_id>`
 - compares each rule's body against the configured outcomes
-- rewrites a rule whose content changed
-- creates rules that are missing in Checkmk
+- rewrites a rule whose content changed in place, also when its recipients or conditions changed
+- creates rules only when the configured outcomes produce more rules than Checkmk has
 - deletes rules in Checkmk that no configured outcome produces any more
+
+A changed rule is only rewritten into a rule of the same Syncer notification rule, the id in the description makes sure of that. Among those it takes the one with the same content, then the same contact groups, the same plugin and the most matching recipients and conditions. Rules written by an older Syncer version carry only `cmdbsyncer_<account_id> - DO NOT EDIT`; the first run updates them in place and adds the name and id.
 
 A manual edit to one of the Syncer's rules in Checkmk is detected on the next run because the body no longer matches what the Syncer would render — the rule is rewritten with the configured values. Do not edit them by hand.
 
@@ -127,7 +129,32 @@ Build one rule per entry of a list instead of one rule per host, with the entry 
 
 ### Contact Group Recipients
 
-Jinja-rendered, comma-separated list of contact group names that should receive the notification. **Required.** If it renders empty (or only the literal `_ALARM` because the source label is missing on the host), no rule is generated.
+Jinja-rendered, comma-separated list of contact group names that should receive the notification (_Members of contact groups_ in Checkmk). If it is set but renders empty (or only the literal `_ALARM` because the source label is missing on the host), no rule is generated.
+
+### Further Recipients
+
+The other recipient options of a Checkmk notification rule. They can be combined with the contact groups and with each other. A rule needs at least one recipient, otherwise no rule is generated.
+
+| Field                               | Type                             | In Checkmk                          |
+| :---------------------------------- | :------------------------------- | :---------------------------------- |
+| All Contacts of the Notified Object | Checkbox                         | All contacts of the notified object |
+| All Users                           | Checkbox                         | All users                           |
+| All Users with an Email Address     | Checkbox                         | All users with an email address     |
+| The Following Users                 | Comma-separated user IDs, Jinja  | The following users                 |
+| Explicit Email Addresses            | Comma-separated addresses, Jinja | Explicit email addresses            |
+
+### Restrict by Contact Groups / Restrict by Custom Macros
+
+Narrow the recipients down, like the restrict options in the recipient section of a rule in Checkmk. Both are Jinja-rendered; an empty field leaves the recipients as they are.
+
+| Field                      | Format                                   | Notifies only recipients                        |
+| :------------------------- | :--------------------------------------- | :---------------------------------------------- |
+| Restrict by Contact Groups | Comma-separated CG names                 | who are also members of one of these groups     |
+| Restrict by Custom Macros  | Comma-separated `macro_name:regex` pairs | whose custom macros match all of these patterns |
+
+A regex in a macro pair cannot contain a comma.
+
+Rules the Syncer created before are updated in place when you add a restriction or change the recipients, no second rule is created.
 
 ### Filter Host / Service Event Types
 
