@@ -126,8 +126,10 @@ cmdbsyncer sys create_user mail@example.com
 
 `self_configure` creates `local_config.py` if it is missing, generates a
 random `SECRET_KEY` and a Fernet `CRYPTOGRAPHY_KEY`, seeds default values
-into the database and writes the effective config back to disk. It does
-**not** create a login, hence `create_user`; see
+into the database and writes the effective config back to disk. It also
+creates `ansible_custom/` with an example playbook for your own
+playbooks, see [Own Playbooks](../ansible/playbook_manifest.md#own-playbooks).
+It does **not** create a login, hence `create_user`; see
 [Local Users](authentication.md) for its options.
 
 !!! warning

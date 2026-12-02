@@ -86,7 +86,7 @@ Alternatively, you can seed a set of default rules from the command line:
 You can set which Hosts you want to manage via Ansible, or deploy custom Variables to some Hosts with the Ansible Rules. The normal Filter and Rewrite Functions also apply here.
 
 The Conditions are configured in:
-**Rules → Ansible → Ansible Attributes** <br>
+**Modules → Ansible → Rules → Variables** <br>
 
 To set the Credentials Ansible should use to contact Checkmk, see here:
 ![](img/credentials.png)
@@ -150,7 +150,7 @@ kerberos: authGSSClientStep() failed: (('Unspecified GSS failure.  Minor code ma
 
 Kerberos requests a ticket for the service principal `HTTP/<hostname>`. Active Directory only knows the server by its fully qualified name, and Kerberos does not append the DNS search domain, so `HTTP/srv01` is not found.
 
-**Workaround:** create a rule in **Rules → Ansible → Ansible Attributes** that sets the custom variable `ansible_host` to the FQDN. The hostname is available as `{{ HOSTNAME }}`:
+**Workaround:** create a rule in **Modules → Ansible → Rules → Variables** that sets the custom variable `ansible_host` to the FQDN. The hostname is available as `{{ HOSTNAME }}`:
 
 | Variable | Value |
 | :--------|:------|
@@ -167,7 +167,7 @@ The inventory hostname stays short, while Ansible connects to the FQDN and build
 ### Checkmk host name differs from the inventory name
 The roles tell Checkmk the host name in several places: the agent download, the TLS and Bakery registration, the host creation, the service discovery and the downtime of the server update. They use the variable `cmk_agent_host_name` for that. It defaults to the inventory name, the name of the host in the Syncer, so nothing changes as long as both names are the same.
 
-`ansible_host` only decides where Ansible connects to. `cmk_agent_host_name` only decides which name Checkmk sees. Set them independently with a rule in **Rules → Ansible → Ansible Attributes**, limited by a condition to the hosts concerned:
+`ansible_host` only decides where Ansible connects to. `cmk_agent_host_name` only decides which name Checkmk sees. Set them independently with a rule in **Modules → Ansible → Rules → Variables**, limited by a condition to the hosts concerned:
 
 **Short name in the Syncer and in Checkmk, FQDN needed for the connection** (the Kerberos case above): set only `ansible_host`. The host stays `srv01` in Checkmk.
 

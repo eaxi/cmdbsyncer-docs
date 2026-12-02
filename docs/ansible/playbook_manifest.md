@@ -4,10 +4,12 @@ The Syncer surfaces playbooks in the [Run Playbook page](run_from_ui.md) and in 
 
 Two files are read, in this order, and merged:
 
-| File | Purpose | Tracked in git |
-| :--- | :------ | :-------------: |
-| `ansible/playbooks.yml` | Bundled catalog. Ships with the Syncer and seeds the four reference playbooks. | yes |
-| `ansible/playbooks.local.yml` | Site-local additions and overrides. | **no** (gitignored) |
+| File                          | Purpose                                                                   | Tracked in git      |
+| :---------------------------- | :------------------------------------------------------------------------ | :-----------------: |
+| `ansible/playbooks.yml`       | Bundled catalog. Ships with the Syncer and seeds the reference playbooks. | yes                 |
+| `ansible/playbooks.local.yml` | Site-local additions and overrides of bundled playbooks.                  | **no** (gitignored) |
+
+Your own playbooks need no manifest, see [Own Playbooks](#own-playbooks).
 
 Local entries are merged on top of the bundled manifest. An entry with the same `file` overrides the bundled one — that is how you rename a shipped playbook for your users without diverging from the upstream catalog.
 
@@ -26,18 +28,43 @@ playbooks:
 | `name` | yes | Friendly label shown in the Run Playbook list and as the SelectField label in Fire Rules. |
 | `description` | no | Reserved for future detail rendering. |
 
-## Adding a custom playbook
+## Own Playbooks
 
-1. Drop your playbook into `ansible/`, e.g. `ansible/restart_haproxy.yml`.
-2. Add an entry to `ansible/playbooks.local.yml` (create the file if it doesn't exist):
+Your own playbooks go into a directory of their own, `ansible_custom/`, next
+to the bundled `ansible/` directory. An update of the Syncer never touches
+it. `cmdbsyncer sys self_configure` creates it with the example playbook
+`example_ping.yml`. On a pip install without the bundled playbooks it is
+created next to the venv, in the directory of the installation.
 
-    ```yaml
-    playbooks:
-      - file: restart_haproxy.yml
-        name: "HAProxy: Rolling Restart"
-    ```
+Set another location with `ANSIBLE_CUSTOM_DIR` in `local_config.py` or the
+`CMDBSYNCER_ANSIBLE_CUSTOM_DIR` environment variable. In a container, put
+the directory on a volume (for example `/srv/ansible_custom`), otherwise it
+is lost with the next image.
 
-3. Reload the Syncer page — the new entry appears in the Run Playbook list and in the Fire Rule SelectField. No service restart required: the manifest is read on every form render.
+Every playbook directly in this directory shows up under **Own Playbooks**
+on the Run Playbook page and in the [Automatic Runs](fire_rules.md), as
+`custom/<file>`. No manifest and no restart needed. The name shown is the
+`name` of the first play, else the file name:
+
+```yaml
+# ansible_custom/restart_haproxy.yml
+- name: "HAProxy: Rolling Restart"
+  hosts: all
+  tasks:
+    - name: "Restart haproxy"
+      ansible.builtin.service:
+        name: haproxy
+        state: restarted
+```
+
+- Only files ending in `.yml` or `.yaml` that hold a list of plays count.
+  Vars files and other YAML next to them stay out of the list.
+- Roles go into `ansible_custom/roles/`. An `ansible.cfg` there applies to
+  these playbooks, the runs start in this directory.
+- An own playbook has no default inventory. Choose it in the start dialog,
+  the dialog remembers it per playbook in the browser.
+- The prefix `custom/` keeps your playbooks apart from bundled ones, a file
+  may have the same name as a bundled playbook.
 
 ## Renaming a bundled playbook
 

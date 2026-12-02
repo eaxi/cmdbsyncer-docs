@@ -1,6 +1,6 @@
-# Ansible Projects
+# Ansible Inventory Projects
 
-Ansible rules — Filter, Rewrite, Custom Variables and Playbook Fire — used to live in one global pool. Every inventory render walked every enabled rule, and there was no way to say "for this playbook, only use these rules". **Projects** add that dimension.
+Ansible rules — Host Attributes (filter), Rewrite, Variables and Automatic Runs (playbook fire rules) — used to live in one global pool. Every inventory render walked every enabled rule, and there was no way to say "for this playbook, only use these rules". **Projects** add that dimension.
 
 A project is a named group of rules. Each enabled project automatically becomes its own [inventory provider](inventory_providers.md), so the same selection mechanism that picks between `ansible` and `cmk_sites` now also picks between `prod-linux`, `dev-windows`, or whatever rule sources you define.
 
@@ -20,24 +20,75 @@ Newly created rules also default to the Default project so the project-grouped U
 
 ## The project workspace
 
-**Modules → Ansible → Projects** is the entry point. Click a project's name to open its detail page — that's the project-scoped workspace where all four rule types for the project show up in one place:
+**Modules → Ansible → Inventory Projects** is the entry point. Click **Open** next to a project's name to open its detail page — that's the project-scoped workspace with the hosts of the inventory and all four rule types of the project:
 
-- Filter Rules
+- Hosts in this inventory, see [below](#which-hosts-are-in-the-inventory)
+- Variables (custom variables of the hosts)
+- Host Attributes (filter rules): which host attributes are passed to playbooks as variables; without a rule none are
 - Rewrite Attributes
-- Ansible Attributes (custom variables)
-- Playbook Fire Rules
+- [Automatic Runs](fire_rules.md) (playbook fire rules): start a playbook once per matching host, from the cron job
 
 Each section has a **+ New** button that opens the matching rule editor with the project pre-selected, and lands you back on the project page after save. The flat list views under the same Ansible menu remain available for cross-project work — they're sorted by project and inject a banner row at every transition so you can scan many projects at once.
 
 ## Creating a project
 
-**Modules → Ansible → Projects → Create**:
+**Modules → Ansible → Inventory Projects → Create**:
 
 | Field | Notes |
 | :---- | :---- |
 | Name | Unique, alphanumeric (plus `_`, `-`, `.`). Cannot collide with built-in providers (`ansible`, `cmk_sites`). The provider name **is** the project name. |
 | Description | Free text shown in the list view. |
 | Enabled | Disabled projects are excluded from the resolver — their playbooks/rules go offline without losing the records. |
+
+## Which hosts are in the inventory
+
+The **Hosts** card of the project form holds conditions, the same as in the
+rules: match the hostname or any host attribute, all or any of them. Only
+hosts matching them are in the inventory of the project, also hosts no rule
+gives a variable. With **Match without any condition** (the default, and
+every project from before) every host is in, as long as a rule gives it a
+variable.
+
+The project page shows the hosts in the inventory, 100 at a time with
+**Show more**, and a search over the hostnames. A click on a host shows its
+variables, the values of secrets (names with `secret`, `password`, `token`,
+…) masked. It asks the same inventory a playbook run gets; searching and
+paging reuse that answer for a minute, **Reload** asks again. **Edit hosts**
+opens the conditions.
+
+For a single host the Ansible host debug page shows
+`ignore_host: not matched by the conditions of the Inventory Project` when
+the conditions leave it out.
+
+## SSH login of the inventory
+
+The **SSH Login** card of the project form keeps the login for the hosts
+of this inventory: SSH user, SSH password, sudo password, SSH private key
+(without passphrase) and a [jump host](#jump-host). Passwords and key are stored encrypted and never shown
+again; the form says **Stored.** under a field that holds one. Leave a field
+empty to keep what is stored, tick **Remove the stored passwords and key**
+to drop them. The start dialog can save its login here too,
+see [Login of the run](run_from_ui.md#login-of-the-run).
+
+A run against the inventory uses the stored login for every field the
+[start dialog](run_from_ui.md#login-of-the-run) leaves empty. An empty sudo
+password is the SSH password. [Automatic Runs](fire_rules.md) of the project
+log in with it too, they cannot ask.
+
+### Jump host
+
+When the hosts can only be reached through a jump host, enter it as
+**Jump host** in the SSH Login card or in the start dialog: `user@host`, or
+`user@host:port` for another SSH port. Every connection of the run goes
+through it, file transfers included.
+
+The login on the jump host takes the SSH private key of the run, or the keys
+of the user the Syncer runs as. A password is not possible there: `sshpass`
+answers only the password prompt of the target host. The host key of the
+jump host is not checked, as for the target hosts.
+
+A variable `ansible_ssh_common_args` on a host replaces the jump host for
+that host.
 
 The new project is reachable as a provider immediately — no app restart:
 
@@ -54,9 +105,9 @@ Every rule editor in the Ansible section has a **Project** dropdown in the Main 
 
 The four rule types covered:
 
-- **Filter** — only applies inside the chosen project's renderer.
+- **Host Attributes** (filter rules) — only applies inside the chosen project's renderer.
 - **Rewrite Attributes** — only applies inside the chosen project's renderer.
-- **Ansible Attributes** (Custom Variables) — only applies inside the chosen project's renderer.
+- **Variables** (custom variables) — only applies inside the chosen project's renderer.
 - **Playbook Fire Rules** — project is metadata for organization; firing happens project-wide via the cron command.
 
 ## Pointing a playbook at a project

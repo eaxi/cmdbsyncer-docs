@@ -1,8 +1,10 @@
-# Playbook Fire Rules
+# Automatic Runs (Playbook Fire Rules)
+
+Start a playbook automatically, once per host, for every host matching the conditions. The cron job **Ansible: Fire Playbook Rules** starts the runs.
 
 A rule-driven way to dispatch playbooks against matching hosts — useful for onboarding workflows where every freshly imported Linux host should get the Checkmk agent rolled out without an admin clicking a button.
 
-The editor lives under **Modules → Ansible → Playbook Fire Rules**.
+The editor lives under **Modules → Ansible → Rules → Automatic Runs**, and in the Automatic Runs section of each Inventory Project.
 
 ## How it works
 

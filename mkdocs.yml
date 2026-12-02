@@ -55,8 +55,8 @@ nav:
     - Run Playbooks from the UI: ansible/run_from_ui.md
     - Playbook Manifest: ansible/playbook_manifest.md
     - Inventory Providers: ansible/inventory_providers.md
-    - Projects: ansible/projects.md
-    - Playbook Fire Rules: ansible/fire_rules.md
+    - Inventory Projects: ansible/projects.md
+    - Automatic Runs: ansible/fire_rules.md
     - Event Driven Ansible: ansible/eda.md
     - Example Gallery: ansible/example_gallery.md
     - AWX / Semaphore / AAP: ansible/awx_integration.md
