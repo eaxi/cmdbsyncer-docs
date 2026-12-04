@@ -5,7 +5,8 @@ An import can succeed and still deliver too few hosts, or hosts without the
 labels your Checkmk rules depend on. Data Quality Checks count the hosts in the
 Syncer and stop the export before such data reaches Checkmk.
 
-Go to: _Objects → Data Quality Checks_. Users need the right `Data Quality`.
+Go to: _Objects → Data Quality_, tab **Checks**, and create one with **New
+check**. Users need the right `Data Quality`.
 
 ## Create a check
 

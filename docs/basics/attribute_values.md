@@ -6,9 +6,8 @@ spelling variants like `Linux` and `linux` break rules that expect one value.
 The Attribute Values page lists every value of an attribute with the number of
 hosts that carry it, so such variants show up at once.
 
-Go to: _Objects → Data Quality → Attribute Values_. Without CMDB mode the menu
-item _Objects → Data Quality_ opens this page directly; with CMDB mode it opens
-the Data Quality dashboard, which links to it.
+Go to: _Objects → Data Quality_, tab **Attribute Values**. Without CMDB mode
+the page opens on this tab.
 
 The page only reads. It counts the live hosts: no objects, nothing archived.
 Users need the right `Data Quality`.
