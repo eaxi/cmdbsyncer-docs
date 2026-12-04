@@ -387,10 +387,11 @@ Manage all your presets from **Settings → Saved Searches**.
 
 ## Data Quality dashboard
 
-The **Data Quality** menu item opens a single read-only page that
-summarises the state of your fleet without scrolling through Hosts.
-[Attribute Values](../basics/attribute_values.md), linked at the top, lists
-the values of each label and inventory attribute. The dashboard shows:
+The **Data Quality** menu item opens a page with the tabs **Overview**,
+[Attribute Values](../basics/attribute_values.md),
+[Checks](../basics/data_quality_checks.md), [Cleanup](../basics/data_cleanup.md)
+and **Assign Templates**. The read-only Overview summarises the state of
+your fleet without scrolling through Hosts. It shows:
 
 - **KPI scorecard** at the top — live, stale (with %), hosts missing
   CMDB fields (with %), duplicate clusters and silent sources, each
@@ -415,9 +416,10 @@ the values of each label and inventory attribute. The dashboard shows:
 
 Every table has a small `⬇ CSV` link that streams that section as a
 CSV file, so findings can be handed off to ticketing without
-copy-pasting. The page exposes counts only — fixes happen on the
-regular Hosts list, the Archive view or via the `sys mark_stale` cron.
-The tab [Assign Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
+copy-pasting. The Overview exposes counts only. Fixes happen on the
+regular Hosts list, the Archive view, the Cleanup tab or via the
+`sys mark_stale` cron. The tab
+[Assign Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
 assigns a template to pasted hostnames or removes it from them.
 
 ## First-class CI types
