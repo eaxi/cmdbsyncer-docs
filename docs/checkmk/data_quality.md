@@ -77,7 +77,8 @@ monitors:
 ## Create the missing hosts in the CMDB
 
 When the report contains `Not found` rows, a card below it offers to create
-them. They are preselected; untick what you do not want.
+them. Nothing is preselected: tick the hosts to create, the button shows how
+many are ticked.
 
 The hosts are created as regular Syncer-managed hosts with the source `cmdb` —
 not as CMDB objects — so they show up in the normal host list and the ordinary
@@ -103,8 +104,9 @@ host.
 
 ## Give an existing host a CMDB template
 
-The last card lists the hosts from the report that are already in the CMDB, with
-the ones carrying no template preselected. The chosen template is **added** to
+The last card lists the hosts from the report that are already in the CMDB.
+Only the hosts you tick get the template, the button shows how many are ticked;
+**Toggle all** ticks all of them. The chosen template is **added** to
 what a host already has — nothing is replaced or removed, and a host that
 already carries it stays untouched.
 
