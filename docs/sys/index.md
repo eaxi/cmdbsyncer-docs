@@ -21,7 +21,7 @@ It is only available via the CLI:
 | `reset_folder_pools` | — | Reset the usage counters of all Checkmk folder pools and clear the assigned folder from all hosts. Prompts for confirmation. Run a full re-sync afterwards. |
 | `self_configure` | — | Seed required default configuration. Creates `local_config.py` if missing, generates `SECRET_KEY` and `CRYPTOGRAPHY_KEY` if not yet set, and runs any pending database migrations. **Run this after every update.** |
 | `show_accounts` | — | Print a table of all enabled accounts (name, type, address). Useful when working on the CLI without access to the GUI. |
-| `update_cmdb` | — | Re-apply CMDB templates to all hosts in the database. Use after changing template matching rules. |
+| `update_cmdb` | — | Re-apply the conditions of all CMDB templates to all hosts in the database. |
 
 ---
 

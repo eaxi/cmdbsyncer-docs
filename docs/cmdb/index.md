@@ -211,7 +211,7 @@ In the related account, enable object mode and set `cmdb_object`:
 - If`is_object` is enabled, the data can be used in rules, but will not exportet to systems like Checkmk
 - Set the matching `object_type`
 
-## Create and use templates (`cmdb_match`)
+## Create and use templates
 
 Templates are special CMDB objects used to standardize fields.
 
@@ -219,25 +219,8 @@ Templates are special CMDB objects used to standardize fields.
 2. Create or edit a template with:
    - template name
    - Add `CMDB Fields`
-   - optional `cmdb_match`
+   - optional conditions under **Assign by Conditions**
 3. Save.
-
-`cmdb_match` is used for automatic assignment of templates to objects/hosts.
-
-- Format: `label_key:label_value`
-- Matching is exact (label key and value)
-- Example: `site:dc1`
-
-When an object/host is created or processed and its labels match the expression, the template is added automatically to `cmdb_templates`.
-
-Editing a template never re-assigns it on its own — which hosts carry a template stays as it is until you say otherwise.
-
-To re-apply the matching after you changed a `cmdb_match`, select the template in **Objects** → **Templates** and run one of the two actions:
-
-- **Re-apply to matching hosts**: every object/host matching the pattern gets the template. Existing assignments are kept.
-- **Re-apply and remove from non-matching hosts**: the pattern becomes authoritative — every object/host that does not match loses the template. Use this to clean up after a changed `cmdb_match`, but keep in mind that it also removes templates that were assigned by hand.
-
-A template without a `cmdb_match` is only ever assigned by hand and is skipped by both actions.
 
 ### Assign a template by conditions
 <span class="since">Since 4.5</span>
@@ -254,8 +237,28 @@ the API or the command line. The conditions see the account
 attributes of other templates or of rules.
 
 A template with conditions is assigned only by them: a hand-made assignment is
-taken off again when the host does not match. **No conditions** keeps the
-template on the `cmdb_match` and manual assignment described above.
+taken off again when the host does not match. A template with **No
+conditions** is only assigned by hand or by an import account.
+
+To re-run the conditions of a template, for example after hosts were changed
+directly in the database, select it in **Objects** → **Templates** and run
+**Re-apply conditions**. Templates without conditions are skipped.
+
+On the command line the conditions of all templates are re-applied at once:
+
+```bash
+./cmdbsyncer sys update_cmdb
+```
+
+#### From the CMDB Match Rule
+
+Up to 4.4 a template had a **CMDB Match Rule** (`label_key:label_value`). It
+only added the template to matching hosts and kept every other assignment.
+`./cmdbsyncer sys self_configure`, which runs on every container start, turns it
+into one condition (attribute `label_key` equals `label_value`) and applies it.
+Its output lists per template the hosts that carried the template without
+matching and lost it. A template that already had conditions keeps them and
+the pattern is dropped.
 
 ### Templates from Custom Attributes
 
@@ -297,7 +300,7 @@ In the **Hosts** list, select the hosts and pick an action from **With selected*
 - **Set Template**: adds the template to every selected host. Templates the host already carries stay.
 - **Remove Template**: takes the template off every selected host. Its other templates stay, and hosts without the template are left alone.
 
-A removed template whose `cmdb_match` still matches the host is added again the next time the host is imported or saved. To keep it off, change the `cmdb_match` or the host's labels.
+Templates with conditions are set and removed by their conditions: a template set or removed by hand on such a host goes back to what the conditions say the next time the host is imported or saved.
 
 The page size of the list goes up to 500 hosts, so larger groups can be selected in one go.
 
@@ -315,14 +318,6 @@ below the list applies the change; it needs the Hosts permission.
 ### Archived templates
 
 If you delete a template it is archived (soft-deleted) and stops taking effect: it no longer contributes any field to the hosts that carry it, it is not assigned to new objects/hosts and it cannot be picked in a form. The existing assignments are kept, so restoring the template from **Archive** brings its fields back. In the host list such a template is shown as `(archived)`.
-
-On the command line the same re-matching is available for all templates at once:
-
-```bash
-./cmdbsyncer sys update_cmdb
-```
-
-The command only adds templates to matching hosts, it never removes an assignment — use the **Re-sync assignments on hosts** action for that.
 
 ### Merged attributes
 

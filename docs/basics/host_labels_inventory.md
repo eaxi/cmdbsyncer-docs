@@ -42,4 +42,4 @@ Every module provides an inventorize endpoint that enriches host data with addit
 
 CMDBsyncer can also act as a lightweight CMDB itself — without requiring an external source system. In this mode, you create and maintain objects and hosts directly in the UI, assign them to templates, and manage custom fields.
 
-See [Use as CMDB](../cmdb/index.md) for full documentation on CMDB mode, templates, and the `cmdb_match` automatic assignment feature.
+See [Use as CMDB](../cmdb/index.md) for full documentation on CMDB mode, templates, and how templates are assigned by conditions.

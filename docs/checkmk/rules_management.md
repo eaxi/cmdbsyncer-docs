@@ -340,7 +340,7 @@ Notes:
 
 ## Rules per CMDB template
 
-A host can carry several [CMDB templates](../cmdb/index.md#create-and-use-templates-cmdb_match).
+A host can carry several [CMDB templates](../cmdb/index.md#create-and-use-templates).
 For the export their labels are joined into one set of attributes: per
 attribute the first template wins, an attribute listed as
 [merged](../cmdb/index.md#merged-attributes) collects the values of all of
