@@ -135,10 +135,10 @@ ServiceNow nor in the Syncer, unless you save the query into the account.
 **All fields** next to the field list asks for every field of the records
 and keeps the list for the next query.
 
-**Show relations** in the header of a record reads the relations of that
-CI and lists them below its fields, the same table as in the panel of
+**Relations** in the header of a record opens the CI in a panel on the
+right: its relations first, then its fields, as in the panel of
 [Compare with the Syncer](#compare-with-the-syncer). A click on the other
-CI of a relation opens its fields and relations in a panel on the right.
+CI of a relation opens that CI in the panel.
 The `sys_id` of every record is asked for even when the field list leaves
 it out; it is then not shown among the fields.
 
