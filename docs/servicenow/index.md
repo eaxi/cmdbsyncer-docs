@@ -208,6 +208,15 @@ ServiceNow once more without the query, by the start of the hostname
 field, 40 hosts per request, and fills in the note *Outside the query*.
 The button is there when the form has a query.
 
+Below the fields the panel lists the relations of the record, read from
+`cmdb_rel_ci` with its `sys_id` as parent or child. Every relation is shown
+with its type, whether the other CI is the parent or the child, and the
+name, class and `sys_id` of the other CI. All relation types are listed;
+a type that is not in `inventorize_relation_types` of the account is marked
+*not inventorized*. A click on the other CI opens its fields and relations
+in the panel. If the user of the account may not read `cmdb_rel_ci`, the
+panel shows the error instead of the relations and the fields stay.
+
 The list **ServiceNow names by class**, open below the counts, shows every class with its name and
 its id (e.g. *Linux Server* and `cmdb_ci_linux_server`), how many names it
 has and how many of them have a Syncer host, the classes with the most names
