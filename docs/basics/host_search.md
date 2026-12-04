@@ -7,26 +7,27 @@ under the hood.
 
 ## Quick reference
 
-| You type                          | Matches                                                          |
-|-----------------------------------|------------------------------------------------------------------|
-| `prod`                            | Hosts whose `hostname` contains `prod`, or who carry a label / inventory entry **named exactly** `prod`, or whose label / inventory **value** contains `prod` |
-| `prod web`                        | Both terms must match (implicit `AND`)                           |
-| `prod AND web`                    | Same as above, explicit                                          |
-| `prod OR stage`                   | Either term matches                                              |
-| `NOT archived` / `!archived`      | Hosts where no field contains `archived`                         |
-| `(prod OR stage) AND NOT test`    | Parentheses group sub-expressions                                |
-| `hostname:web`                    | Match only against the `hostname` column                         |
-| `env:prod`                        | Look for the value in `labels.env` **or** `inventory.env`        |
-| `labels.env:prod`                 | Look only in `labels.env`                                        |
-| `inventory.cpu:8`                 | Look only in `inventory.cpu`                                     |
-| `hostname:web*`                   | Wildcard — `*` matches anything, `?` matches one character       |
-| `h:web*`                          | Short form of `hostname:`                                        |
-| `l.env:prod` / `i.cpu:8`          | Short forms of `labels.env:` / `inventory.cpu:`                  |
-| `h:/^web[0-9]+$/`                 | Value between slashes is used as a regular expression            |
-| `hostname:"web 01"`               | Quoted value preserves spaces and disables wildcards             |
-| `created:today`                   | Hosts created today, on your own clock (also `created:yesterday`) |
-| `created:2026-09-22`              | Hosts created on that day                                         |
-| `created:>=2026-09-01`            | Hosts created on or after that day (`>`, `<=`, `<` work too)      |
+| You type                       | Matches                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prod`                         | Hosts whose `hostname` contains `prod`, or who carry a label / inventory entry **named exactly** `prod`, or whose label / inventory **value** contains `prod` |
+| `prod web`                     | Both terms must match (implicit `AND`)                                                                                                                        |
+| `prod AND web`                 | Same as above, explicit                                                                                                                                       |
+| `prod OR stage`                | Either term matches                                                                                                                                           |
+| `NOT archived` / `!archived`   | Hosts where no field contains `archived`                                                                                                                      |
+| `(prod OR stage) AND NOT test` | Parentheses group sub-expressions                                                                                                                             |
+| `hostname:web`                 | Match only against the `hostname` column                                                                                                                      |
+| `env:prod`                     | Look for the value in `labels.env` **or** `inventory.env`                                                                                                     |
+| `labels.env:prod`              | Look only in `labels.env`                                                                                                                                     |
+| `inventory.cpu:8`              | Look only in `inventory.cpu`                                                                                                                                  |
+| `hostname:web*`                | Wildcard — `*` matches anything, `?` matches one character                                                                                                    |
+| `h:web*`                       | Short form of `hostname:`                                                                                                                                     |
+| `l.env:prod` / `i.cpu:8`       | Short forms of `labels.env:` / `inventory.cpu:`                                                                                                               |
+| `h:/^web[0-9]+$/`              | Value between slashes is used as a regular expression                                                                                                         |
+| `hostname:"web 01"`            | Quoted value preserves spaces and disables wildcards                                                                                                          |
+| `created:today`                | Hosts created today, on your own clock (also `created:yesterday`)                                                                                             |
+| `created:2026-09-22`           | Hosts created on that day                                                                                                                                     |
+| `created:>=2026-09-01`         | Hosts created on or after that day (`>`, `<=`, `<` work too)                                                                                                  |
+| `source_account:servicenow`    | Hosts imported by the account `servicenow` (wildcards work)                                                                                                   |
 
 ## Operators
 
