@@ -252,8 +252,8 @@ The page size of the list goes up to 500 hosts, so larger groups can be selected
 
 ### Assign or remove a template for a list of hostnames
 
-For a list of hostnames from a ticket or a spreadsheet, open **Data Quality** and click
-**Templates by host list**. Paste the hostnames (one per line, or separated by commas or
+For a list of hostnames from a ticket or a spreadsheet, open **Data Quality** and the tab
+**Assign Templates**. Paste the hostnames (one per line, or separated by commas or
 spaces), pick the template and choose **Assign template** or **Remove template**.
 
 **Show affected hosts** changes nothing yet. It lists which hosts get the template or lose
@@ -417,8 +417,8 @@ Every table has a small `⬇ CSV` link that streams that section as a
 CSV file, so findings can be handed off to ticketing without
 copy-pasting. The page exposes counts only — fixes happen on the
 regular Hosts list, the Archive view or via the `sys mark_stale` cron.
-[Templates by host list](#assign-or-remove-a-template-for-a-list-of-hostnames), linked at
-the top, assigns a template to pasted hostnames or removes it from them.
+The tab [Assign Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
+assigns a template to pasted hostnames or removes it from them.
 
 ## First-class CI types
 
