@@ -229,16 +229,16 @@ Under **Assign by Conditions** a template takes conditions like a rule: a
 condition type (all must match, any can match, or every host) and conditions on
 the hostname or on attributes. See [Conditions](../basics/conditions.md).
 
-The template then goes to every host the conditions match and comes off a host
-that stops matching. This happens when the template is saved and every time a
+The template then goes to every host the conditions match, and comes off a host
+it was given to by the conditions once that host stops matching. This happens when the template is saved and every time a
 host is saved with changed labels, inventory or account, by an import, the GUI,
 the API or the command line. The conditions see the account
 (`SOURCE_ACCOUNT`), the labels and the inventory of the host, not the
 attributes of other templates or of rules.
 
-A template with conditions is assigned only by them: a hand-made assignment is
-taken off again when the host does not match. A template with **No
-conditions** is only assigned by hand or by an import account.
+A template assigned by hand stays on the host, also when its conditions do not
+match. A template with **No conditions** is only assigned by hand or by an
+import account.
 
 To re-run the conditions of a template, for example after hosts were changed
 directly in the database, select it in **Objects** → **Templates** and run
@@ -256,9 +256,9 @@ Up to 4.4 a template had a **CMDB Match Rule** (`label_key:label_value`). It
 only added the template to matching hosts and kept every other assignment.
 `./cmdbsyncer sys self_configure`, which runs on every container start, turns it
 into one condition (attribute `label_key` equals `label_value`) and applies it.
-Its output lists per template the hosts that carried the template without
-matching and lost it. A template that already had conditions keeps them and
-the pattern is dropped.
+Every host that carries the template keeps it, the condition only takes off
+what it gives from then on. A template that already had conditions keeps them
+and the pattern is dropped.
 
 ### Templates from Custom Attributes
 
@@ -300,7 +300,7 @@ In the **Hosts** list, select the hosts and pick an action from **With selected*
 - **Set Template**: adds the template to every selected host. Templates the host already carries stay.
 - **Remove Template**: takes the template off every selected host. Its other templates stay, and hosts without the template are left alone.
 
-Templates with conditions are set and removed by their conditions: a template set or removed by hand on such a host goes back to what the conditions say the next time the host is imported or saved.
+A template set by hand stays, also when its conditions do not match the host. A template with conditions removed by hand from a host they match comes back the next time the host is imported or saved with changed labels.
 
 The page size of the list goes up to 500 hosts, so larger groups can be selected in one go.
 
