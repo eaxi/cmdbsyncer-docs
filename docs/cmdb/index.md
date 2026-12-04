@@ -239,6 +239,57 @@ To re-apply the matching after you changed a `cmdb_match`, select the template i
 
 A template without a `cmdb_match` is only ever assigned by hand and is skipped by both actions.
 
+### Assign a template by conditions
+<span class="since">Since 4.5</span>
+
+Under **Assign by Conditions** a template takes conditions like a rule: a
+condition type (all must match, any can match, or every host) and conditions on
+the hostname or on attributes. See [Conditions](../basics/conditions.md).
+
+The template then goes to every host the conditions match and comes off a host
+that stops matching. This happens when the template is saved and every time a
+host is saved with changed labels, inventory or account, by an import, the GUI,
+the API or the command line. The conditions see the account
+(`SOURCE_ACCOUNT`), the labels and the inventory of the host, not the
+attributes of other templates or of rules.
+
+A template with conditions is assigned only by them: a hand-made assignment is
+taken off again when the host does not match. **No conditions** keeps the
+template on the `cmdb_match` and manual assignment described above.
+
+### Templates from Custom Attributes
+
+Rules of the [Custom Attributes](../basics/custom_attributes.md) that set a
+group, an owner or a site per condition can become templates. Open **Global
+Custom Attributes** and click **Create Templates**, then pick the attribute.
+
+Every enabled rule setting it is listed with its conditions, its value and the
+number of hosts the conditions match. Per rule enter:
+
+| Field               | Description                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| Template name       | Suggested from the value of the attribute.                                                  |
+| Template attributes | One `name: value` per line. Suggested from all attributes the rule sets, Jinja is kept.     |
+
+**Create templates** creates a template for every ticked rule, with the
+conditions of the rule, gives it to the hosts the conditions match and disables
+the rule, so the attribute does not come twice. The rule is not deleted:
+enabling it again and archiving the template goes back. Nothing is created when
+a name is empty or exists already.
+
+Differences to the rule:
+
+- When several rules match a host, the last rule wins. Several templates on a
+  host give the value of the first template providing it. The page warns when
+  hosts match more than one of the listed rules.
+- A label the host has itself wins over the template, while the rule overwrote
+  it.
+- The conditions see labels, inventory and account. A rule condition on an
+  attribute set by another rule or by a template does not match on the
+  template.
+
+You need the Objects permission and no account or template restriction.
+
 ### Assign or remove a template on selected hosts
 
 In the **Hosts** list, select the hosts and pick an action from **With selected**:

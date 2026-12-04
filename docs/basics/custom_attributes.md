@@ -11,6 +11,10 @@ A rule consists of a [Condition](conditions.md) and an outcome:
 - **Attribute Name** — the name of the new or existing attribute to set
 - **Attribute Value** — the value to assign
 
+In CMDB mode the rules setting an attribute can be turned into CMDB templates
+with the same conditions, see
+[Templates from Custom Attributes](../cmdb/index.md#templates-from-custom-attributes).
+
 ## The Rule List: Grouped by Attribute
 
 Since version 4.5 the list of Global Custom Attributes groups the rules by the
