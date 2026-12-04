@@ -35,13 +35,13 @@ without storing it. Use it to find the right limits.
 
 ### Examples
 
-| Purpose                                 | Search                      | Value                                        |
-| --------------------------------------- | --------------------------- | -------------------------------------------- |
-| All hosts, no objects, nothing archived | empty                       | Number of hosts                              |
-| Hosts from Hungary                      | `l.country:HU`              | Number of hosts                              |
-| Hosts of one import account             | `source_account:servicenow` | Number of hosts                              |
-| Hosts with a ServiceNow group label     | `i.snow_mon_dcg__groups:*`  | Number of hosts                              |
-| All group entries on these hosts        | `i.snow_mon_dcg__groups:*`  | Sum of the entries of `snow_mon_dcg__groups` |
+| Purpose                                 | Search                      | Value                               |
+| --------------------------------------- | --------------------------- | ----------------------------------- |
+| All hosts, no objects, nothing archived | empty                       | Number of hosts                     |
+| Hosts from Hungary                      | `l.country:HU`              | Number of hosts                     |
+| Hosts of one import account             | `source_account:servicenow` | Number of hosts                     |
+| Hosts with a ServiceNow group label     | `i.snow_groups:*`           | Number of hosts                     |
+| All group entries on these hosts        | `i.snow_groups:*`           | Sum of the entries of `snow_groups` |
 
 ## The gate
 
