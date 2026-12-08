@@ -39,6 +39,20 @@ Each row is one folder, shown as a tree:
 Folders made by the action **Create Empty Folder** are listed as well, with
 their options.
 
+## Compare with shadow data
+
+Hosts can carry labels from a shadow source account next to their live labels.
+Tick **Compare with shadow data** before **Calculate** to see what switching to
+them would change in Checkmk. Every host with shadow labels is calculated once
+more from those labels; hosts without shadow labels keep their result. Above the
+folder list the page then shows:
+
+- the hosts that would land in another folder, or that the export would add or
+  leave out (shown as "not exported"),
+- the folder options that would get another value, per folder and option.
+
+The folder list below stays the one of the live labels.
+
 ## Debug of a folder
 
 **Debug** next to a folder opens its debug page. It is the counterpart of the
