@@ -73,6 +73,14 @@ monitors:
   source of duplicates.
 - **Find hosts without FQDN** lists every monitored host whose name carries no
   dot.
+- **Find hosts not in the Syncer** lists every monitored host the Syncer has
+  no host for, archived hosts count as known. Tick the hosts to take over,
+  optionally pick CMDB templates, and **Take over** creates them in the Syncer
+  under their Checkmk name (source `cmdb`). From then on the Checkmk export
+  manages them like every other host, so their folder, attributes and labels
+  come from your rules. A host the Syncer knows under another domain (same
+  part before the first dot) is shown with its Syncer name and can't be
+  ticked, taking it over would create it twice.
 
 ## Create the missing hosts in the CMDB
 
