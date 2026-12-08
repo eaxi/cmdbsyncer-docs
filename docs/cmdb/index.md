@@ -342,6 +342,10 @@ For a list of hostnames from a ticket or a spreadsheet, open **Data Quality** an
 **Assign Templates**. Paste the hostnames (one per line, or separated by commas or
 spaces), pick the template and choose **Assign template** or **Remove template**.
 
+Rows copied from a spreadsheet or a CSV with semicolons or tabs between the columns work
+too: only the hostname column counts, the column under a header like `hostname`, else the
+first one. With `LOWERCASE_HOSTNAMES` the pasted names are lowercased like on an import.
+
 **Show affected hosts** changes nothing yet. It lists which hosts get the template or lose
 it, which ones already have it (or don't carry it) and which names are not found. Archived
 hosts and hosts outside your account or template restriction count as not found. The button
