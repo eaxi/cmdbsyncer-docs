@@ -23,6 +23,7 @@ Each outcome action is chosen from a set of categorized cards (Folder placement,
 | Move Optout                            | Host is never moved to another folder after initial creation.                                                                    |
 | Update Optout                          | Host attributes are never updated after initial creation.                                                                        |
 | Create Optout                          | Host is not created in Checkmk, but its attributes are updated if it already exists.                                             |
+| Delete Optout                          | Host is never deleted from Checkmk, also when a filter leaves it out of the export. Works while the host exists in the Syncer.   |
 | Prefix Labels                          | Every exported label gets the configured prefix.                                                                                 |
 | Update only Prefixed Labels            | Only labels with the given prefix are changed by the Syncer.                                                                     |
 | Dont update prefixed Labels            | Labels with the given prefix are never touched by the Syncer.                                                                    |
