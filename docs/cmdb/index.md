@@ -225,9 +225,17 @@ Templates are special CMDB objects used to standardize fields.
 ### Assign a template by conditions
 <span class="since">Since 4.5</span>
 
-Under **Assign by Conditions** a template takes conditions like a rule: a
-condition type (all must match, any can match, or every host) and conditions on
-the hostname or on attributes. See [Conditions](../basics/conditions.md).
+Under **Assign by Conditions** a template takes condition blocks. Each block
+has a condition type (all must match, any can match, or every host) and
+conditions on the hostname or on attributes, like a rule. See
+[Conditions](../basics/conditions.md). **Add Condition Block** adds a block.
+
+The template matches a host when one of its blocks matches. One template can so
+cover hosts that need different conditions, like `site` is `dc1` in one block,
+and `os` is `linux` and `env` is `prod` in another.
+
+A template saved before blocks existed shows its conditions as the first block
+and stores them as one on the next save.
 
 The template then goes to every host the conditions match, and comes off a host
 it was given to by the conditions once that host stops matching. This happens when the template is saved and every time a
@@ -236,13 +244,18 @@ the API or the command line. The conditions see the account
 (`SOURCE_ACCOUNT`), the labels and the inventory of the host, not the
 attributes of other templates or of rules.
 
+After saving a template, the hosts get or lose it in the background, since
+matching every host can take longer than a page may load. The result is in the
+**Log**, with the hosts added and removed per template.
+
 A template assigned by hand stays on the host, also when its conditions do not
-match. A template with **No conditions** is only assigned by hand or by an
-import account.
+match. A template without a block is only assigned by hand or by an import
+account.
 
 To re-run the conditions of a template, for example after hosts were changed
 directly in the database, select it in **Objects** → **Templates** and run
-**Re-apply conditions**. Templates without conditions are skipped.
+**Re-apply conditions**. Templates without conditions are skipped. This also
+runs in the background, the result is in the **Log**.
 
 On the command line the conditions of all templates are re-applied at once:
 
@@ -275,10 +288,21 @@ number of hosts the conditions match. Per rule enter:
 | Template attributes | One `name: value` per line. Suggested from all attributes the rule sets, Jinja is kept.     |
 
 **Create templates** creates a template for every ticked rule, with the
-conditions of the rule, gives it to the hosts the conditions match and disables
-the rule, so the attribute does not come twice. The rule is not deleted:
-enabling it again and archiving the template goes back. Nothing is created when
-a name is empty or exists already.
+conditions of the rule, and disables the rule. The hosts the conditions match
+get the template in the background, the result is in the **Log**. The rule is
+disabled so the attribute does not come twice. The rule is not deleted:
+enabling it again and archiving the template goes back.
+
+Rules given the same template name and the same attributes become one template
+with the conditions of each rule as a condition block. A template that exists
+with this name and these attributes gets the conditions of the rules added as
+blocks, so rules can also be turned into
+templates one after the other. Nothing is created when a name is empty, when
+rules of the same name have other attributes, or when the name exists with
+other attributes or is not a template. The page then keeps what was entered and names the problem
+next to each rule. A rule whose template name has other attributes can still
+be added with **Add anyway**: its conditions become a block of that template,
+and the template keeps its attributes.
 
 Differences to the rule:
 
