@@ -147,6 +147,14 @@ Pasted hosts and uploaded files open the preview first. It shows:
   [existing hosts](#existing-hosts).
 - **Assign templates**: optional, one or more (Ctrl or Cmd click selects
   several), for every host without its own.
+- **Templates by column value**: optional. Pick the column that names the
+  templates, for example an area. Tick **The column holds comma separated
+  values** when a cell lists several, like `area-a,area-b`. A table then lists
+  every value of the column with a template to pick; a template with a similar
+  name is preselected. A host gets the templates of all its values instead of
+  the ones picked above. A host with its own templates (see below) keeps them, a
+  host whose values have no template gets the ones picked above. The column
+  still becomes a label.
 
 Up to 500 hosts the table is **editable**: change any value, add a column with
 **Add column**, and give single hosts their own templates with **Templates per
