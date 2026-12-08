@@ -351,8 +351,13 @@ If you delete a template it is archived (soft-deleted) and stops taking effect: 
 ### Merged attributes
 
 By default a field only fills a gap: a value the host carries itself wins,
-and if several templates provide the same field the first one wins and the
-others are dropped.
+and if several templates provide the same field one of them wins and the
+others are dropped. Which one is set by the **Priority** of the template: the
+higher priority wins, with the same priority the template assigned first. Give
+for example a `DB-mssql` template priority 10 and keep a `windows` template at
+0, then a Windows database server gets the `group` of `DB-mssql`. The host view
+shows the values that are not used struck through. In **Objects** → **Templates** the
+arrows in the Priority column raise or lower it by one.
 
 For attributes that are really lists — contact groups, tags, service lists —
 that is the wrong rule. List them under **Configuration** → **System Config**
