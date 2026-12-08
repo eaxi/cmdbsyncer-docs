@@ -55,11 +55,12 @@ A rule that uses one of these conditions, or that renders `syncer_last_seen` / `
 
 Besides the host's labels, inventory and custom attributes, every rule can match on these attributes, which the syncer provides automatically:
 
-| Attribute        | Description                                                                     |
-| :--------------- | :------------------------------------------------------------------------------ |
-| `SOURCE_ACCOUNT` | Name of the account the host was imported from (empty for manually created hosts) |
-| `syncer_last_seen` | When an import last saw the host (UTC). Missing on hosts no import has seen yet |
-| `syncer_last_sync` | When an import last changed the host (UTC). Missing on hosts no import has changed yet |
+| Attribute          | Description                                                                                                                   |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| `SOURCE_ACCOUNT`   | Name of the account the host was imported from (empty for manually created hosts)                                             |
+| `syncer_last_seen` | When an import last saw the host (UTC). Missing on hosts no import has seen yet                                               |
+| `syncer_last_sync` | When an import last changed the host (UTC). Missing on hosts no import has changed yet                                        |
+| `CMDB_TEMPLATES`   | The CMDB templates of the host, comma separated, the one with the highest priority first. Missing on hosts without a template |
 
 They are also available in Jinja values, e.g. `{{SOURCE_ACCOUNT}}`.
 
@@ -73,6 +74,17 @@ If you import from several accounts (e.g. one per object type) and need differen
 - Set _Value Match_ to `String Equal` and the value to the account name, e.g. `jira-prod-vms`
 
 This works in every rule type, including export rules, so an export can be restricted to the hosts of a single import account without relying on hostname patterns.
+
+### Match hosts without a template
+
+`CMDB_TEMPLATES` exists only on hosts with at least one template. To select the
+hosts without one, for example to keep them out of an export with a filter rule:
+
+- Set _Tag Match_ to `Always Match`, tick _Tag Match Negate_ and set _Tag_ to `CMDB_TEMPLATES`
+  (the attribute does not exist)
+
+For the hosts with a given template set _Tag_ to `CMDB_TEMPLATES`, _Value Match_ to
+`Contains` and the value to the template name.
 
 ### Match hosts that were not seen for a while
 
