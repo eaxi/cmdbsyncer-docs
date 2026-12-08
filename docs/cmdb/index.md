@@ -339,6 +339,11 @@ it, which ones already have it (or don't carry it) and which names are not found
 hosts and hosts outside your account or template restriction count as not found. The button
 below the list applies the change; it needs the Hosts permission.
 
+**Show hosts without templates** lists the live hosts that carry no template, with their
+source account and type, up to 1000. Filter the list by hostname, tick the hosts (or
+**Tick all shown**) and one or more templates, then **Assign**. Each ticked host gets every
+ticked template.
+
 ### Archived templates
 
 If you delete a template it is archived (soft-deleted) and stops taking effect: it no longer contributes any field to the hosts that carry it, it is not assigned to new objects/hosts and it cannot be picked in a form. The existing assignments are kept, so restoring the template from **Archive** brings its fields back. In the host list such a template is shown as `(archived)`.
@@ -460,7 +465,7 @@ Manage all your presets from **Settings → Saved Searches**.
 The **Data Quality** menu item opens a page with the tabs **Overview**,
 [Attribute Values](../basics/attribute_values.md),
 [Checks](../basics/data_quality_checks.md), [Cleanup](../basics/data_cleanup.md)
-and **Assign Templates**. The read-only Overview summarises the state of
+and **Assign Templates**. The Overview summarises the state of
 your fleet without scrolling through Hosts. It shows:
 
 - **KPI scorecard** at the top — live, stale (with %), hosts missing
@@ -479,14 +484,18 @@ your fleet without scrolling through Hosts. It shows:
 - **Configured accounts with no live hosts** — enabled, non-CMDB-store
   accounts that haven't delivered anything. Catches forgotten imports
   and silently broken auth.
-- **Possible duplicate hostnames** — hostnames normalised to lowercase
-  alphanumerics so `web01`, `WEB01.dc1` and `web-01` all collide.
+- **Possible duplicate hostnames**: hostnames normalised to lowercase
+  alphanumerics so `web01`, `WEB01.dc1` and `web-01` all collide. Each
+  name shows the account it was imported from. Tick the hosts to remove and
+  click **Archive ticked hosts** (needs the Hosts permission): they are
+  archived like with Delete in the host list, an import does not bring them
+  back, and they can be restored from **Objects** → **Archive**.
 - **Hosts with empty CMDB fields** — sample of hosts whose
   `CMDB_MODELS[<type>]` declares a field that is still blank.
 
 Every table has a small `⬇ CSV` link that streams that section as a
 CSV file, so findings can be handed off to ticketing without
-copy-pasting. The Overview exposes counts only. Fixes happen on the
+copy-pasting. Apart from archiving duplicates, fixes happen on the
 regular Hosts list, the Archive view, the Cleanup tab or via the
 `sys mark_stale` cron. The tab
 [Assign Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
