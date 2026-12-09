@@ -16,6 +16,8 @@ Jobs inside a group run sequentially. If any job fails, the entire group stops. 
 
 To run the remaining jobs anyway, enable **Continue On Error** on the group; the group still counts as failed.
 
+**Max Runtime Minutes** limits how long a run of the group may take. A run taking longer is aborted at the job it is in, the remaining jobs of the group are skipped and the group counts as failed. The other groups run on. Without a limit, a job that waits on a connection that never answers keeps the whole cron from starting anything else. Leave the field empty for no limit.
+
 ## State Table
 
 Go to: _Settings → Cronjobs → State Table_
