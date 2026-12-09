@@ -46,6 +46,27 @@ These variables are available in the templates:
 | `LABELS`   | Labels of the service as of the last Inventorize: `LABELS.my_label`              |
 | Attributes | Every attribute of the host under its own name, and `lookup()` for Lookup Tables |
 
+## From a Pasted List
+
+A rule can take a pasted list as its input instead of the hosts: set **Rule source** to **From a pasted list**. Every row sets the labels of the outcomes on the Checkmk host named in its `hostname` (or `name`) column, a row without one sets nothing. See [Rules from a Pasted List](../basics/list_source.md) for the list itself.
+
+Every field of an outcome is Jinja with the columns as variables, the Service Pattern too. `SERVICE`, `MATCH` and `LABELS` are empty here, the rows don't read the inventory. The rendered pattern is a regular expression like any other, so `^{{ service }}$` labels exactly the service of the row:
+
+```text
+hostname;service;owner
+srv01;Port 1;team-a
+srv01;Port 2;team-a
+srv02;CPU load;team-b
+```
+
+```text
+Service Pattern: ^{{ service }}$
+Label Name:      owner
+Label Value:     {{ owner }}
+```
+
+The rows of one host are taken together like the outcomes of a host rule: services ending up with the same labels share one Checkmk rule, and per service and label the first row with a value wins. A row removed from the list takes its rule out of Checkmk with the next export.
+
 ## Example: Repair a Name
 
 A device plugin reports the names of the units attached to a device as label `raw_name`, for example `e-s05-a` on the port services of `rack-x-dc1-s04-b`. The services should also carry `display_name` with `rack-x-dc1-s05-a`: the first part has to be replaced with the first three parts of the host name. The rule should only act where one of the two labels is missing.

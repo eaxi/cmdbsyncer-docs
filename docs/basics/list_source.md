@@ -99,6 +99,7 @@ creates no such object and is reported by the export.
 | [Checkmk BI Rules and Aggregations](../checkmk/bi.md) | one BI rule or aggregation per outcome; the same ID is created once |
 | [Checkmk Notification Rules](../checkmk/notification_rules.md) | one notification rule per outcome; identical rules are created once |
 | [Checkmk Downtimes](../checkmk/create_downtimes.md) | the downtimes of its outcomes, on the Checkmk host the row names |
+| [Checkmk Service Labels](../checkmk/service_labels.md#from-a-pasted-list) | the labels of its outcomes, on the services of the Checkmk host the row names |
 | [i-doit Custom Attributes](../i-doit/index.md) | one i-doit object, titled with the row's name |
 | [Jira Export Rules](../jira/index.md) | one Jira object, found by and named with the row's name |
 | [Netbox](../netbox/index.md) Devices, Virtual Machines | one device or virtual machine, named by the row |
