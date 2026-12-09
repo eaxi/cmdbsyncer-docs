@@ -151,10 +151,10 @@ Pasted hosts and uploaded files open the preview first. It shows:
   templates, for example an area. Tick **The column holds comma separated
   values** when a cell lists several, like `area-a,area-b`. A table then lists
   every value of the column with a template to pick; a template with a similar
-  name is preselected. A host gets the templates of all its values instead of
-  the ones picked above. A host with its own templates (see below) keeps them, a
-  host whose values have no template gets the ones picked above. The column
-  still becomes a label.
+  name is preselected. A host gets the templates of all its values in addition
+  to the ones picked above, ahead of them, so between templates of the same
+  priority the one of the value wins. A host with its own templates (see below)
+  keeps them. The column still becomes a label.
 
 Up to 500 hosts the table is **editable**: change any value, add a column with
 **Add column**, and give single hosts their own templates with **Templates per
@@ -338,18 +338,32 @@ The page size of the list goes up to 500 hosts, so larger groups can be selected
 
 ### Assign or remove a template for a list of hostnames
 
-For a list of hostnames from a ticket or a spreadsheet, open **Data Quality** and the tab
-**Assign Templates**. Paste the hostnames (one per line, or separated by commas or
-spaces), pick the template and choose **Assign template** or **Remove template**.
+For a list of hostnames from a ticket or a spreadsheet, open **Data Quality**
+and the tab **Assign Templates**. Paste the hostnames (one per line, or
+separated by commas or spaces), pick one or more templates (Ctrl or Cmd click
+selects several) and choose **Assign templates** or **Remove templates**. A host
+gets the templates in the order of the list, which decides between templates of
+the same priority.
 
-Rows copied from a spreadsheet or a CSV with semicolons or tabs between the columns work
-too: only the hostname column counts, the column under a header like `hostname`, else the
-first one. With `LOWERCASE_HOSTNAMES` the pasted names are lowercased like on an import.
+Rows copied from a spreadsheet or a CSV with semicolons or tabs between the
+columns work too: the hostname column is the one under a header like `hostname`,
+else the first one. With `LOWERCASE_HOSTNAMES` the pasted names are lowercased
+like on an import.
 
-**Show affected hosts** changes nothing yet. It lists which hosts get the template or lose
-it, which ones already have it (or don't carry it) and which names are not found. Archived
-hosts and hosts outside your account or template restriction count as not found. The button
-below the list applies the change; it needs the Hosts permission.
+Pasted CSV can take the templates from another column, like the [import
+preview](#the-import-preview) does: after **Show affected hosts** the page
+offers **Templates by column value**. Pick the column, tick **The column holds
+comma separated values** when a cell lists several, like `area-a,area-b`, and
+pick a template for every value; a template with a similar name is preselected.
+A host gets the templates of all its values in addition to the ones picked
+above, ahead of them, so between templates of the same priority the one of the
+value wins. Then **Show affected hosts** again.
+
+**Show affected hosts** changes nothing yet. It lists which hosts get or lose
+which templates, which ones already have them (or don't carry them), hosts no
+template was picked for, and names that are not found. Archived hosts
+and hosts outside your account or template restriction count as not found. The
+button below the list applies the change; it needs the Hosts permission.
 
 **Show hosts without templates** lists the live hosts that carry no template, with their
 source account and type, up to 1000. Filter the list by hostname, tick the hosts (or
