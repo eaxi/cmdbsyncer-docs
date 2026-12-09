@@ -73,34 +73,40 @@ nav:
   - SQL:
     - MSSQL / ODBC / MySQL: sql/index.md
   - Checkmk:
-      - Checkmk Basics: checkmk/index.md
-      - Commandline Parameters: checkmk/commandline.md
-      - Account Parameters: checkmk/accounts.md
-      - Set Folders and Host Attributes: checkmk/export_rules.md
-      - Folders and Folder Options: checkmk/folders.md
-      - Host-/ Contact-/ Service-Groups: checkmk/groups_management.md
-      - Checkmk Setup Rules: checkmk/rules_management.md
-      - Rule Optimization: checkmk/rule_optimization.md
-      - Limit Host Export to Folders: checkmk/limit_host_export_folders.md
-      - Host Tags: checkmk/create_hosttags.md
-      - Checkmk Users: checkmk/users.md
-      - Generate Checkmk Users: checkmk/user_generation.md
-      - LDAP Connections: checkmk/ldap_connections.md
-      - Downtimes: checkmk/create_downtimes.md
-      - Service Labels: checkmk/service_labels.md
-      - Notification Rules: checkmk/notification_rules.md
-      - DCD Rules: checkmk/dcd_rules.md
-      - Password Store (now Secret Store): checkmk/password_store.md
-      - Passwords in Setup Rules: checkmk/passwords_in_rules.md
-      - Business Intelligence: checkmk/bi.md
-      - Folder Pools: checkmk/folder_pools.md
-      - Site Pools: checkmk/site_pools.md
-      - Inventorize Checkmk: checkmk/inventorize.md
-      - Data Quality Check: checkmk/data_quality.md
-      - Configuration Checks: checkmk/config_checks.md
-      - Cleanups: checkmk/cleanups.md
-      - Local Config Variables: checkmk/config_vars.md
-      - Checkmk Attributes and Host Tags: checkmk/cmk_attributes.md
+      - Basics:
+        - Checkmk Basics: checkmk/index.md
+        - Commandline Parameters: checkmk/commandline.md
+        - Account Parameters: checkmk/accounts.md
+        - Local Config Variables: checkmk/config_vars.md
+      - Host Export:
+        - Set Folders and Host Attributes: checkmk/export_rules.md
+        - Checkmk Attributes and Host Tags: checkmk/cmk_attributes.md
+        - Folders and Folder Options: checkmk/folders.md
+        - Limit Host Export to Folders: checkmk/limit_host_export_folders.md
+        - Folder Pools: checkmk/folder_pools.md
+        - Site Pools: checkmk/site_pools.md
+      - Setup Rules:
+        - Checkmk Setup Rules: checkmk/rules_management.md
+        - Rule Optimization: checkmk/rule_optimization.md
+        - Passwords in Setup Rules: checkmk/passwords_in_rules.md
+        - Password Store (now Secret Store): checkmk/password_store.md
+        - Service Labels: checkmk/service_labels.md
+        - Notification Rules: checkmk/notification_rules.md
+        - DCD Rules: checkmk/dcd_rules.md
+      - Checkmk Objects:
+        - Host-/ Contact-/ Service-Groups: checkmk/groups_management.md
+        - Host Tags: checkmk/create_hosttags.md
+        - Checkmk Users: checkmk/users.md
+        - Generate Checkmk Users: checkmk/user_generation.md
+        - LDAP Connections: checkmk/ldap_connections.md
+        - Downtimes: checkmk/create_downtimes.md
+        - Business Intelligence: checkmk/bi.md
+      - Data from Checkmk:
+        - Inventorize Checkmk: checkmk/inventorize.md
+      - Checks and Cleanups:
+        - Data Quality Check: checkmk/data_quality.md
+        - Configuration Checks: checkmk/config_checks.md
+        - Cleanups: checkmk/cleanups.md
       - Howtos:
         - Export Hosts to Checkmk: checkmk/recipe_export_hosts.md
         - Create Labels in Checkmk: checkmk/recipe_create_label.md
