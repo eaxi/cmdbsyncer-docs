@@ -81,6 +81,12 @@ monitors:
   come from your rules. A host the Syncer knows under another domain (same
   part before the first dot) is shown with its Syncer name and can't be
   ticked, taking it over would create it twice.
+  Every host shows its labels from Checkmk, including the built-in ones such
+  as `cmk/site`. The filter field narrows the list to hosts with matching
+  labels: each word has to be part of one `key:value` pair, so `os:linux
+  env:prod` finds the Linux hosts in production. **Group by** sorts the list
+  by the value of one label, hosts without that label come last. Toggle all
+  only ticks the hosts the filter shows.
 
 ## Create the missing hosts in the CMDB
 
