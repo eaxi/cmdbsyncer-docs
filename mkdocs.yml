@@ -35,9 +35,6 @@ nav:
     - Export Hosts as CSV: basics/host_csv_export.md
     - Remove Hosts: basics/maintenance.md
     - Hosts, Labels and Inventory: basics/host_labels_inventory.md
-    - Attribute Values: basics/attribute_values.md
-    - Data Quality Checks: basics/data_quality_checks.md
-    - Data Cleanup: basics/data_cleanup.md
     - Host Search Syntax: basics/host_search.md
     - Conditions: basics/conditions.md
     - Outcomes List Mode: basics/list_mode.md
@@ -68,6 +65,9 @@ nav:
     - Manage Checkmk Sites: ansible/cmk_sites.md
   - CMDB:
     - Use as CMDB: cmdb/index.md
+    - Attribute Values: basics/attribute_values.md
+    - Data Quality Checks: basics/data_quality_checks.md
+    - Data Cleanup: basics/data_cleanup.md
   - CSV:
     - CSV Basics: csv/index.md
   - SQL:
