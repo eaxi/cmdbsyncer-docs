@@ -8,6 +8,9 @@ hosts at once.
 Go to: _Objects → Data Quality_, tab **Cleanup**. Users need the right
 `Data Quality` to see the tab and the right `Hosts` to apply a cleanup.
 
+Data Cleanup changes the hosts in the Syncer only. To clean up a Checkmk
+site, see [Checkmk Cleanups](../checkmk/cleanups.md).
+
 Every cleanup first lists the affected hosts with **Show affected hosts**.
 Nothing changes until you press **Apply** and confirm. Templates are never
 changed. An import that still delivers a removed attribute brings it back with

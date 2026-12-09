@@ -7,6 +7,9 @@ what it would change, nothing is changed before you confirm.
 
 Go to: _Modules → Checkmk → Cleanups_.
 
+These cleanups change Checkmk. To clean the host data in the Syncer itself
+(hostnames, labels, attributes), see [Data Cleanup](../basics/data_cleanup.md).
+
 The cleanups change Checkmk and need the Checkmk permission. Users limited to
 accounts only see their own accounts.
 
