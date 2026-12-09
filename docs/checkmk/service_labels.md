@@ -29,6 +29,7 @@ Each outcome of a rule has these fields:
 | Label Name      | Name of the label to set (Jinja)                                                                               |
 | Label Value     | The new value (Jinja). An empty result sets nothing                                                            |
 | Folder          | Checkmk folder of the created rule (Jinja, default `/`). `{{ HOST_FOLDER }}` is available                      |
+| Host Name       | Checkmk host the labels are set on (Jinja). Empty: the host of the rule                                        |
 
 One outcome covers every service its pattern matches, so `^(Port|Fan)` puts the label on all of them, each with its own rendered value. For another label or value, add a further outcome.
 
@@ -48,7 +49,7 @@ These variables are available in the templates:
 
 ## From a Pasted List
 
-A rule can take a pasted list as its input instead of the hosts: set **Rule source** to **From a pasted list**. Every row sets the labels of the outcomes on the Checkmk host named in its `hostname` (or `name`) column, a row without one sets nothing. See [Rules from a Pasted List](../basics/list_source.md) for the list itself.
+A rule can take a pasted list as its input instead of the hosts: set **Rule source** to **From a pasted list**. Every row sets the labels of the outcomes on the Checkmk host the Host Name of the outcome renders. With Host Name empty, the row's `hostname` (or `name`) column names the host, a row without either sets nothing. See [Rules from a Pasted List](../basics/list_source.md) for the list itself.
 
 Every field of an outcome is Jinja with the columns as variables, the Service Pattern too. `SERVICE`, `MATCH` and `LABELS` are empty here, the rows don't read the inventory. The rendered pattern is a regular expression like any other, so `^{{ service }}$` labels exactly the service of the row:
 
