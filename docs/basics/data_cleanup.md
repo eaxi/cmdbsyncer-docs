@@ -39,6 +39,15 @@ Pick **Labels** or **Inventory**, then **is exactly** or **starts with**, and
 enter the name. Upper and lower case do not matter. `starts with` and
 `cmdb_old_` removes every attribute whose name begins with it.
 
+## Delete all hosts of an account
+
+Pick the account. Every host and object the account imported goes to the
+Archive, where it can be restored. Use it when a source is replaced and
+delivers the same hosts under other names, for example as FQDN instead of
+short names. Hosts with **No Autodelete** and templates stay; the summary
+names how many. A user limited to accounts only reaches the hosts within
+them.
+
 ## Command line
 
 The same cleanups run from the command line, as a dry run without `--apply`:
