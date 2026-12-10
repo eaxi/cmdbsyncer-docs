@@ -178,6 +178,7 @@ nav:
      - Prometheus Metrics: enterprise/prometheus_metrics.md
      - Scheduled Backups: enterprise/scheduled_backup.md
      - 4-Eyes Approval Workflow: enterprise/approval_workflow.md
+     - Assets: enterprise/assets.md
 
 theme:
   name: material
