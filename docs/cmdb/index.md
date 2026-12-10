@@ -339,7 +339,7 @@ The page size of the list goes up to 500 hosts, so larger groups can be selected
 ### Assign or remove a template for a list of hostnames
 
 For a list of hostnames from a ticket or a spreadsheet, open **Data Quality**
-and the tab **Assign Templates**. Paste the hostnames (one per line, or
+and the tab **Templates**. Paste the hostnames (one per line, or
 separated by commas or spaces), pick one or more templates (Ctrl or Cmd click
 selects several) and choose **Assign templates** or **Remove templates**. A host
 gets the templates in the order of the list, which decides between templates of
@@ -496,7 +496,7 @@ Manage all your presets from **Settings → Saved Searches**.
 The **Data Quality** menu item opens a page with the tabs **Overview**,
 [Attribute Values](../basics/attribute_values.md),
 [Checks](../basics/data_quality_checks.md), [Cleanup](../basics/data_cleanup.md)
-and **Assign Templates**. The Overview summarises the state of
+and **Templates**. The Overview summarises the state of
 your fleet without scrolling through Hosts. It shows:
 
 - **KPI scorecard** at the top — live, stale (with %), hosts missing
@@ -529,7 +529,7 @@ CSV file, so findings can be handed off to ticketing without
 copy-pasting. Apart from archiving duplicates, fixes happen on the
 regular Hosts list, the Archive view, the Cleanup tab or via the
 `sys mark_stale` cron. The tab
-[Assign Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
+[Templates](#assign-or-remove-a-template-for-a-list-of-hostnames)
 assigns a template to pasted hostnames or removes it from them.
 
 ## First-class CI types
