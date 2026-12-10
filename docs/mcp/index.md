@@ -208,7 +208,7 @@ or a globally installed copy.
 | `list_hosts(start, limit)` | Paginated listing of host objects. |
 | `get_host(hostname)` | Resolved labels + inventory + last-seen timestamps. |
 | `upsert_host(hostname, account, labels)` | Create or update a host, bind it to an account. Returns `account_conflict` if the host already belongs to a different account. |
-| `delete_host(hostname)` | Delete a host; frees a Checkmk folder pool seat if held. |
+| `delete_host(hostname)` | Archive a host like the REST API, it stays restorable; frees a Checkmk folder pool seat if held. |
 | `update_host_inventory(hostname, key, inventory)` | Replace one inventory section. Never auto-creates a host. |
 | `list_accounts()` | All accounts with name, type, enabled flag. |
 | `get_account(name)` | Full resolved account record (cleartext password — handle with care). Global admins only, see [Authentication](#authentication). |

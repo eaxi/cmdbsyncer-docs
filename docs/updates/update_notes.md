@@ -44,6 +44,7 @@ These changes can affect a running installation. Check them before you update.
 
 - Accounts and users can only be exported and imported on the command line. `include_users` and `include_accounts` answer 403, so adapt backup scripts to `rules export_all_rules` and `rules import_rules`.
 - MCP: read-only and scope limits now apply, and only a global admin without a limit can read an account with its password.
+- MCP `delete_host` archives the host like the REST API instead of deleting it for good. Permanent removal is the Hard Delete in the Archive.
 - MCP over SSE only answers to localhost by default. A remote client or a reverse proxy that passes on its own host name needs that name in `MCP_ALLOWED_HOSTS`.
 
 **Ansible and Jinja**

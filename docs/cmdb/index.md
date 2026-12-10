@@ -610,7 +610,9 @@ timestamp and reason. From there you can:
   `delete_host_if_not_found_on_import`, the next import archives it again if
   the source still doesn't deliver it, unless the host has `no_autodelete` set.
 - **Hard Delete** — irreversible removal; requires the *Permanently delete
-  archived objects* permission.
+  archived objects* permission. Every permanent delete, also by the purge of
+  `sys maintenance`, writes a log entry with source `host_hard_delete` that
+  names the hosts and who deleted them (the user, or `CLI`).
 
 The Archive itself requires the *Hosts*, *Objects* or that permission. Users
 restricted to accounts or templates only reach archived hosts within their
