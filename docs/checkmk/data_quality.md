@@ -11,7 +11,8 @@ Checkmk account, and it shows you a row per host. From the result you can create
 the missing hosts in the Syncer's own CMDB and give the existing ones a CMDB
 template.
 
-Go to: _Modules → Checkmk → Data Quality → Data Quality Check_.
+Go to: _Modules → Checkmk → Data Quality → Compare Host List_. The account-wide
+checks below have their own entries in the same menu.
 
 !!! note
     Running a check never changes anything in Checkmk. The two actions below the
@@ -19,8 +20,8 @@ Go to: _Modules → Checkmk → Data Quality → Data Quality Check_.
 
 ## Permissions
 
-The page has its own permission, `Checkmk: Data Quality Check (this area only)`.
-Give it to a user and they get this page and nothing else from the Checkmk
+The Data Quality pages have their own permission, `Checkmk: Data Quality Check (this area only)`.
+Give it to a user and they get these pages and nothing else from the Checkmk
 section — useful for a service desk that should look up hosts without being able
 to touch rules or exports. Users with the full `Checkmk` right have it anyway.
 
@@ -64,16 +65,17 @@ The three status values:
 
 ## Account-wide checks
 
-The second card needs no host list — it scans everything the chosen account
-monitors:
+These need no host list, they scan everything the chosen account monitors.
+Each is an entry of its own under _Modules → Checkmk → Data Quality_: pick the
+account and click **Scan**.
 
-- **Find uppercase names** lists every monitored host whose name contains
+- **Uppercase Hostnames** lists every monitored host whose name contains
   uppercase letters, together with the lowercase spelling it should have.
   Checkmk tells `SRV1` and `srv1` apart, so mixed-case names are a recurring
   source of duplicates.
-- **Find hosts without FQDN** lists every monitored host whose name carries no
+- **Hosts without FQDN** lists every monitored host whose name carries no
   dot.
-- **Find hosts not in the Syncer** lists every monitored host the Syncer has
+- **Hosts not in the Syncer** lists every monitored host the Syncer has
   no host for, archived hosts count as known. Tick the hosts to take over,
   optionally pick CMDB templates, and **Take over** creates them in the Syncer
   under their Checkmk name (source `cmdb`). From then on the Checkmk export

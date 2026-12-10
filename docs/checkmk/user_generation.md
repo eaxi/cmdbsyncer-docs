@@ -118,7 +118,7 @@ existing rules keep working; a template lets the group decide:
 
 ## Preview what a Run would do
 
-Go to: _Modules → Checkmk → Preview Generated Users_, or the button above the rule
+Go to: _Modules → Checkmk → Debug → Preview Generated Users_, or the button above the rule
 list.
 
 The page runs the real generation with the writing left out: the same host attributes,

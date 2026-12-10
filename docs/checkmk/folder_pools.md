@@ -2,7 +2,7 @@
 
 Folder Pools distribute hosts automatically across a set of predefined folders — useful when you want to spread hosts across multiple Checkmk remote sites or when you need balanced folder sizes.
 
-Go to: _Modules → Checkmk → Folder Pools_
+Go to: _Modules → Checkmk → Pools → Folder Pools_
 
 ## How It Works
 

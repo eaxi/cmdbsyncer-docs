@@ -10,7 +10,7 @@ set. This page shows the result: which folders the host export would use, which
 hosts land in them and which folder options are sent to Checkmk. The debug of a
 folder tells you where every value comes from.
 
-Go to: _Modules → Checkmk → Folders and Folder Options_.
+Go to: _Modules → Checkmk → Debug → Folders and Folder Options_.
 
 !!! note
     Everything is calculated from the rules and hosts in the Syncer. Checkmk is
