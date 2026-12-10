@@ -52,7 +52,7 @@ of exactly that host. The usual way to create them is the
 [host import](../cmdb/index.md#add-several-hosts), which can send
 chosen columns into the Secret Store instead of turning them into labels.
 
-The host overview (the detail page of a host) has a **Secrets** row listing the
+The host overview (the detail page of a host) has a **Secrets** block listing the
 entries bound to the host: key, kind, the reference to use in rules, the value
 masked as `******`, a link to the entry and, with the matching role, a link to
 show the value.

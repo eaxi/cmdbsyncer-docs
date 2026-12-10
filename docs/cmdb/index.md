@@ -552,11 +552,25 @@ The relation system above pairs naturally with these CI types — for
 example a Service `runs_on` an Application, an Application `runs_on` a
 Host, and the Host is `member_of` a Location.
 
+## Host details
+
+In CMDB mode the Overview of a host is grouped into cards. The first names
+what the host is: its lifecycle state, account, last import, CMDB templates
+and a lock when **No Autodelete** protects it. Below follow the labels (with
+the differences of a shadow source, if there are any), the relations with a
+link to the graph, the inventory and the secrets. The log and the technical
+fields (import id, raw data, cache, pool folder) are folded at the end. Empty
+fields are left out.
+
 ## Host relations (Impact Chain)
 
 Hosts can carry typed links to other hosts. Open a host's Detail page to
 see the **Relations** block with all outgoing edges plus an **Inbound
 (Impact Chain)** section that lists every host pointing back at this one.
+A user limited to accounts or templates only sees related hosts within them,
+an archived host is marked. In the edit form the target of a relation is
+found by typing part of its name; templates and the host itself can't be a
+target.
 
 Available relation types:
 
