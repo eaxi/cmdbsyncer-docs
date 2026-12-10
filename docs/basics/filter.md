@@ -24,6 +24,14 @@ Use this action to select which attributes are exported by name. The attribute n
 - `ipaddress` — exports only the attribute named `ipaddress`
 - `cmk__*` — exports all attributes whose name starts with `cmk__`
 
+One action can take a whole list: paste the names one per line or separated by commas, each with the same matching. One action with a hundred names replaces a hundred actions:
+
+```text
+ipaddress
+os
+cmk__*
+```
+
 ## Whitelist Attribute with Value
 
 Use this action to export only attributes whose _value_ matches. Useful for exporting only label values that meet a certain pattern, regardless of the attribute name.
