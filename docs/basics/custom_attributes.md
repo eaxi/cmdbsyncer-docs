@@ -79,6 +79,24 @@ Since version 3.12.1, the outcome value field supports Jinja templating. You can
 
 This makes it easy to compose derived attributes from existing data.
 
+## Empty Values Set Nothing
+
+Since version 4.5.1 an outcome whose value comes out empty (an empty or
+blank text, or a Jinja expression that renders to nothing) does not set the
+attribute. The host does not get the attribute, so no empty label reaches an
+export, and a value an earlier rule set for the same attribute stays.
+
+This lets one rule with a [lookup](lookup_tables.md) cover all hosts: the
+hosts whose key is in the table get the attribute, all others do not.
+
+```jinja
+{{ lookup('device_types', (HOSTNAME|lower)[:3]) }}
+```
+
+A filter rule can then leave out the hosts without the attribute: condition
+on the attribute name with _Always Match_ and _Negate_ (the attribute does
+not exist), action _Ignore Matching Hosts_.
+
 ## Example: Mark Hosts That Have Not Been Seen for a While
 
 Every import stamps the host with the timestamp of its last sighting. The
@@ -139,7 +157,7 @@ Jinja) is stored as a real boolean. Either way, a later condition matching on
   versions the cached value could stay in place until the host's data changed.
 - A host that has never been imported has no `syncer_last_seen` at all. Without
   the `{% if syncer_last_seen is defined %}` guard the outcome renders to an
-  empty value instead of `active`. Alternatively, restrict the rule via its
+  empty value, and the host gets no `disabled` attribute instead of `active`. Alternatively, restrict the rule via its
   condition so it only matches hosts that have the attribute.
 
 ## Rule-based vs. Rewrite-based Custom Attributes

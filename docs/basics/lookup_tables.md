@@ -72,6 +72,9 @@ The key is compared exactly (surrounding spaces are ignored). An unknown
 table, key or column, an empty cell or a host without the key attribute all
 give `default`.
 
+In a Custom Attribute an empty result sets no attribute, see
+[Empty Values Set Nothing](custom_attributes.md#empty-values-set-nothing).
+
 ## Looping over a table: `lookup_rows()`
 
 `lookup_rows('datacenters')` returns every line of the table as a dict of
