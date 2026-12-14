@@ -576,7 +576,8 @@ In the lists of Hosts, Objects and Templates the eye icon (View Record) opens
 the record in a side panel over the right part of the list: type, account, lifecycle,
 templates and last import, then the labels and the inventory, with a field
 to filter them. **Open** in the panel, or Ctrl or Cmd click on the icon,
-opens the full Overview. Drag the left edge of the panel to make it wider;
+opens the full Overview. The bug icon (Debug) opens the debug page of the
+host in the same panel. Drag the left edge of the panel to make it wider;
 the browser keeps the width.
 
 ## Host relations (Impact Chain)
