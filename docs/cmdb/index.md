@@ -371,6 +371,16 @@ To leave out the hosts of an account, for example a source whose hosts need
 no template, add **Account** with *not contains*, once per account. Tick the
 hosts and assign with **With selected** → **Set Template**.
 
+More host list filters:
+
+- **Project**: the hosts of a project, or *No project*.
+- **No Autodelete**: the hosts an import never archives, or the others.
+  **With selected** → **Protect from Autodelete** / **Allow Autodelete**
+  sets or clears it for the ticked hosts.
+- **Label missing**: enter a label key. Lists the hosts without a value
+  for it: the label is missing or empty and no active template of the
+  host fills it.
+
 ### Archived templates
 
 If you delete a template it is archived (soft-deleted) and stops taking effect: it no longer contributes any field to the hosts that carry it, it is not assigned to new objects/hosts and it cannot be picked in a form. The existing assignments are kept, so restoring the template from **Archive** brings its fields back. In the host list such a template is shown as `(archived)`.
