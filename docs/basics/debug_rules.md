@@ -75,6 +75,18 @@ Every Checkmk Setup Rule has a bug icon in the Setup Rules list:
 - A rule built **per host** opens the host debug page with that rule
   preselected as preview, since its result depends on the host you pick.
 
+## Where Does a Rule Match
+<span class="since">Since 4.6</span>
+
+In the lists of Filter rules and Rewrite rules, the crosshair icon of a
+rule opens the hosts and objects whose attributes meet its conditions,
+for example to find rules that no longer match anything. A Filter rule is
+checked against the attributes after the rewrites of its module, a Rewrite
+rule against those before any rewrite. Only the conditions count: a
+disabled rule is checked too, and a rule with Last Match before it is not
+taken into account. A click on a hostname shows the attributes the rule
+saw, **CSV** downloads the list.
+
 ## Inspecting Without Exporting
 
 Some modules provide read-only commands to inspect what would be exported — without making any changes to the target system:
