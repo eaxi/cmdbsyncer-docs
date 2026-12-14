@@ -76,13 +76,19 @@ account and click **Scan**.
 - **Hosts without FQDN** lists every monitored host whose name carries no
   dot.
 - **Hosts not in the Syncer** lists every monitored host the Syncer has
-  no host for, archived hosts count as known. Tick the hosts to take over,
+  no host for. Tick the hosts to take over,
   optionally pick CMDB templates, and **Take over** creates them in the Syncer
   under their Checkmk name (source `cmdb`). From then on the Checkmk export
   manages them like every other host, so their folder, attributes and labels
   come from your rules. A host the Syncer knows under another domain (same
   part before the first dot) is shown with its Syncer name and can't be
-  ticked, taking it over would create it twice.
+  ticked, taking it over would create it twice. A host in the Archive of
+  the Syncer is marked **in Archive**: tick it and **Restore** brings it back
+  with its data instead of creating it again (needs the Hosts permission).
+  The **Show** field narrows the list to the hosts not in the Syncer, those
+  in the Archive or those under another domain. A template with the same
+  name as a Checkmk host does not count as that host, an object does: an
+  export can send objects too.
   The option **Only hosts the Syncer exported from this account** limits the
   list to hosts whose `cmdb_syncer` label holds the ID of this account. The
   Syncer exported them, yet has no host for them any more, for example after
