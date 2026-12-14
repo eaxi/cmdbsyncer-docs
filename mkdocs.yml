@@ -28,6 +28,7 @@ nav:
     - Interactive Shell: basics/syncer_shell.md
     - Fileadmin: basics/fileadmin.md
     - Debugging: basics/debug_rules.md
+    - Host Flow: basics/host_flow.md
     - Monitor the Syncer: basics/monitoring.md
   - Functions:
     - Import Systems: basics/import.md
