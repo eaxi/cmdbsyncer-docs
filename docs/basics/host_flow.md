@@ -1,5 +1,5 @@
 # Host Flow
-<span class="since">Since 4.6</span>
+<span class="since">Since 4.5.1</span>
 
 The Flow of a host shows where it comes from and which rules of a module
 change something on its way to the export, with what they change. It is
@@ -24,7 +24,7 @@ first rule stage that changes something.
 - **Import name**: shows **renamed** when the hostname rewrite of the
   account (see [Rewrite Hostnames](rewrite_hostnames.md)) made another name
   of the one the source delivers. The Syncer records the source name with
-  every import from 4.6 on; hosts last imported before show nothing here.
+  every import from 4.5.1 on; hosts last imported before show nothing here.
 - **Templates**: how many attributes the templates add. The details list
   every template in order of priority with its labels: the value it gives
   the host, merged for attributes merged in the System Config, or why it

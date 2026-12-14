@@ -1,5 +1,5 @@
 # Filtered Hosts
-<span class="since">Since 4.6</span>
+<span class="since">Since 4.5.1</span>
 
 Lists the hosts a module leaves out of its export because one of its Filter
 rules has the outcome **Ignore Host(s)**. Use it to check what a Filter rule

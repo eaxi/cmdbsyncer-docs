@@ -76,7 +76,7 @@ Every Checkmk Setup Rule has a bug icon in the Setup Rules list:
   preselected as preview, since its result depends on the host you pick.
 
 ## Where Does a Rule Match
-<span class="since">Since 4.6</span>
+<span class="since">Since 4.5.1</span>
 
 In the lists of Filter rules and Rewrite rules, the crosshair icon of a
 rule opens the hosts and objects whose attributes meet its conditions,
