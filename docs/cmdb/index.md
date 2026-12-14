@@ -365,15 +365,11 @@ template was picked for, and names that are not found. Archived hosts
 and hosts outside your account or template restriction count as not found. The
 button below the list applies the change; it needs the Hosts permission.
 
-**Show hosts without templates** lists the live hosts that carry no template, with their
-source account and type, up to 1000. **Hide hosts of these accounts** leaves out the
-hosts of the ticked accounts, for example a source whose hosts need no template.
-The filter field takes hostnames and attributes: `os:linux` shows the hosts with that
-label or inventory value, several terms must all match. A click on a hostname opens a
-panel with its labels and inventory. **Export CSV** downloads the shown hosts with one
-column per attribute. Tick the hosts (or
-**Tick all shown**) and one or more templates, then **Assign**. Each ticked host gets every
-ticked template.
+Hosts without a template are found in the host list: **Add Filter** →
+**Has CMDB Template** → *Not assigned*.
+To leave out the hosts of an account, for example a source whose hosts need
+no template, add **Account** with *not contains*, once per account. Tick the
+hosts and assign with **With selected** → **Set Template**.
 
 ### Archived templates
 
