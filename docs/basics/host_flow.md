@@ -46,6 +46,29 @@ of rules and changes:
 4. The export rules of the module and their outcomes.
 
 The last stage says whether the host passes the rules of the module.
+
+## Ends of the way
+
+Below the way, purple, are the ends: what the export sends for the host.
+Each end hangs below the stage it comes from. Its details list the values,
+each with the rule that set it.
+
+For Checkmk:
+
+- **Labels**, below Filter: the labels the host gets, with the label
+  prefix. A second arrow comes from the export rules when one of them sets
+  the prefix or how existing labels are updated.
+- **Folder**, below the export rules: the target folder, with the folder
+  options and Don't move.
+- **Attributes**, below the export rules: the Checkmk attributes the host
+  gets or loses.
+- **Settings**, below the export rules: other outcomes such as Don't
+  update. Shown only when a rule sets one.
+- **Checkmk Rules**, **Downtimes**, **Service Labels**: below Setup,
+  Downtime and Service Label Rules, when one of them matches the host.
+
+The other modules end in **Attributes**, the attributes they send, and
+**Outcomes**, the outcomes of their export rules.
 Every rule links to its edit page. Account passwords in rule outcomes show
 as a placeholder. Like the debug page, opening the Flow clears the cached
 rule results of the host; the next export computes them again.
