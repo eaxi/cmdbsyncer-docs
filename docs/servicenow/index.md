@@ -193,8 +193,9 @@ note:
 | Outside the query | ServiceNow has the host, but the query of the form leaves it out. The note shows the values of the fields the query tests, e.g. `monitor=false` |
 
 A click on a name in a list opens a panel on the right with every field
-of its ServiceNow records, read when it is clicked. The list moves aside
-and can still be scrolled, Esc closes the panel. The filter for fields and
+of its ServiceNow records, read when it is clicked. The panel lies over
+the page below the navigation, the list can still be scrolled, Esc closes
+the panel. The filter for fields and
 values stays set from one name to the next, so the same field can be
 checked host after host. In *Found in both* every attribute of the Syncer
 host stands next to the ServiceNow fields that match it, whatever they are

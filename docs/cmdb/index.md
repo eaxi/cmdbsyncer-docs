@@ -573,7 +573,7 @@ fields (import id, raw data, cache, pool folder) are folded at the end. Empty
 fields are left out.
 
 In the lists of Hosts, Objects and Templates the eye icon (View Record) opens
-the record in a side panel next to the list: type, account, lifecycle,
+the record in a side panel over the right part of the list: type, account, lifecycle,
 templates and last import, then the labels and the inventory, with a field
 to filter them. **Open** in the panel, or Ctrl or Cmd click on the icon,
 opens the full Overview. Drag the left edge of the panel to make it wider;
