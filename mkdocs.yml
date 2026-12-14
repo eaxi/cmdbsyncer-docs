@@ -68,6 +68,7 @@ nav:
     - Attribute Values: basics/attribute_values.md
     - Data Quality Checks: basics/data_quality_checks.md
     - Data Cleanup: basics/data_cleanup.md
+    - Filtered Hosts: basics/filtered_hosts.md
   - CSV:
     - CSV Basics: csv/index.md
   - SQL:
