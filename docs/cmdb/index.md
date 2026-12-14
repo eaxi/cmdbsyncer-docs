@@ -500,7 +500,8 @@ Manage all your presets from **Settings → Saved Searches**.
 
 The **Data Quality** menu item opens a page with the tabs **Overview**,
 [Attribute Values](../basics/attribute_values.md),
-[Checks](../basics/data_quality_checks.md), [Cleanup](../basics/data_cleanup.md)
+[Checks](../basics/data_quality_checks.md),
+[Filtered Hosts](../basics/filtered_hosts.md), [Cleanup](../basics/data_cleanup.md)
 and **Templates**. The Overview summarises the state of
 your fleet without scrolling through Hosts. It shows:
 
@@ -522,14 +523,18 @@ your fleet without scrolling through Hosts. It shows:
   and silently broken auth.
 - **Possible duplicate hostnames**: hostnames normalised to lowercase
   alphanumerics so `web01`, `WEB01.dc1` and `web-01` all collide. Each
-  name shows the account it was imported from. Tick the hosts to remove and
-  click **Archive ticked hosts** (needs the Hosts permission): they are
-  archived like with Delete in the host list, an import does not bring them
-  back, and they can be restored from **Objects** → **Archive**.
+  name shows the account it was imported from. The first 50 groups are
+  listed, **Show all** lists every one. A click on a name opens a panel with
+  its labels and inventory, the link icon next to it opens the host list.
+  Tick the hosts to remove, or tick in bulk: the chip of an account ticks
+  all its hosts, **All but one per group** keeps the first host of every
+  group. Then click **Archive ticked hosts** (needs the Hosts permission):
+  they are archived like with Delete in the host list, an import does not
+  bring them back, and they can be restored from **Objects** → **Archive**.
 - **Hosts with empty CMDB fields** — sample of hosts whose
   `CMDB_MODELS[<type>]` declares a field that is still blank.
 
-Every table has a small `⬇ CSV` link that streams that section as a
+Every table has a small **CSV** link that streams that section as a
 CSV file, so findings can be handed off to ticketing without
 copy-pasting. Apart from archiving duplicates, fixes happen on the
 regular Hosts list, the Archive view, the Cleanup tab or via the
