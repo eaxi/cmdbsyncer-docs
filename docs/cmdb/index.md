@@ -366,7 +366,12 @@ and hosts outside your account or template restriction count as not found. The
 button below the list applies the change; it needs the Hosts permission.
 
 **Show hosts without templates** lists the live hosts that carry no template, with their
-source account and type, up to 1000. Filter the list by hostname, tick the hosts (or
+source account and type, up to 1000. **Hide hosts of these accounts** leaves out the
+hosts of the ticked accounts, for example a source whose hosts need no template.
+The filter field takes hostnames and attributes: `os:linux` shows the hosts with that
+label or inventory value, several terms must all match. A click on a hostname opens a
+panel with its labels and inventory. **Export CSV** downloads the shown hosts with one
+column per attribute. Tick the hosts (or
 **Tick all shown**) and one or more templates, then **Assign**. Each ticked host gets every
 ticked template.
 
