@@ -8,9 +8,10 @@ or match and change nothing, are left out.
 
 Go to: open a host, tab **Flow**, or click the shuffle icon in the host list.
 
-The page shows the way as a chain of stages, from the source to the module.
-A stage with an effect is highlighted, a stage without one is greyed out.
-A click on a stage shows its details below the chain. The page opens on the
+The page draws the way as a graph of stages, from the source to the module.
+A stage with an effect is blue, a stage without one grey. A Filter rule that
+drops the host shows red and branches off to **Not exported**, the stages
+behind it are dashed. A click on a stage shows its details below the graph. The page opens on the
 first rule stage that changes something.
 
 ## Origin
@@ -37,7 +38,7 @@ of rules and changes:
 2. Rewrite Attributes that change a value, as old → new, or remove an
    attribute. A rewrite to the value the attribute already has is left out.
 3. Filter rules: a rule with Ignore Host(s) ends the way with
-   **not exported**, the later stages show as skipped.
+   **Not exported**, the later stages show as skipped.
 4. The export rules of the module and their outcomes.
 
 The last stage says whether the host passes the rules of the module.
