@@ -17,15 +17,19 @@ first rule stage that changes something.
 ## Origin
 
 - **Source**: the account that imported the host, with its type. A host
-  without an account was created in the GUI or through the API. The details
-  also show the shadow source, the creation and last import times and a
-  lifecycle other than active.
+  without an account was created in the GUI or through the API; an object
+  of CMDB mode shows as managed in the Syncer. The details also show the
+  shadow source, the creation and last import times and a lifecycle other
+  than active.
 - **Import name**: shows **renamed** when the hostname rewrite of the
   account (see [Rewrite Hostnames](rewrite_hostnames.md)) made another name
   of the one the source delivers. The Syncer records the source name with
   every import from 4.6 on; hosts last imported before show nothing here.
-- **Templates**: the templates of the host, marked when the account gives
-  them to every host it imports.
+- **Templates**: how many attributes the templates add. The details list
+  every template in order of priority with its labels: the value it gives
+  the host, merged for attributes merged in the System Config, or why it
+  gives nothing (the host has its own value, or an earlier template sets
+  it). Templates the account gives every host it imports are marked.
 
 ## Way through a module
 
