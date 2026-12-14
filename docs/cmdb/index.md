@@ -329,8 +329,8 @@ You need the Objects permission and no account or template restriction.
 
 In the **Hosts** list, select the hosts and pick an action from **With selected**:
 
-- **Set Template**: adds the template to every selected host. Templates the host already carries stay.
-- **Remove Template**: takes the template off every selected host. Its other templates stay, and hosts without the template are left alone.
+- **Set Template**: adds the ticked templates to every selected host, in the order of the list. Templates the host already carries stay. A filter field above the list narrows it by name.
+- **Remove Template**: takes the ticked templates off every selected host. Its other templates stay, and hosts without them are left alone.
 
 A template set by hand stays, also when its conditions do not match the host. A template with conditions removed by hand from a host they match comes back the next time the host is imported or saved with changed labels.
 
@@ -380,6 +380,12 @@ More host list filters:
 - **Label missing**: enter a label key. Lists the hosts without a value
   for it: the label is missing or empty and no active template of the
   host fills it.
+
+Most filters also have an opposite operation that lists the hosts the plain
+one leaves out: *not regex* for Hostname, *not contains* for CMDB Template,
+Account and the Checkmk Folder Pool, *does not match* for the Key:Value
+filters and *is not* for Lifecycle State, Project and the Checkmk Site Pool.
+Pick it in the operation field of the filter.
 
 ### Archived templates
 
