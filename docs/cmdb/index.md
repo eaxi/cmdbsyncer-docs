@@ -619,6 +619,27 @@ without a second write.
 Each entry tracks a `source` field (`manual` by default, plugins can set
 their own value) so manual links can be told apart from imported ones.
 
+### Relations set by imports
+
+Since 4.5.2 some imports set relations themselves, in CMDB mode only:
+
+| Import                    | Relation                                      | Source   |
+|---------------------------|-----------------------------------------------|----------|
+| Netbox Virtual Machines   | VM `runs_on` the device it is assigned to     | `netbox` |
+| Netbox Devices            | Device in a device bay `member_of` its parent | `netbox` |
+| VMware Inventorize (both) | VM `runs_on` its ESXi host                    | `vmware` |
+
+The target must already exist in the Syncer as host or object, under the
+name the source system uses for it. A host the hostname rewrite of its
+account renamed is found by its original name. If the target is missing,
+there is no relation; it appears with the first run after the target was
+imported.
+
+Every run keeps this relation current: when a VM moves to another host,
+the relation moves along, and it is removed when the source names no
+target anymore. Relations with another source, like manual ones, stay
+untouched.
+
 ## Stale data detection per account
 
 Each account exposes two custom fields driven by the maintenance plugin:
