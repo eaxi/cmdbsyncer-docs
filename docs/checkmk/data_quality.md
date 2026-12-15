@@ -115,7 +115,17 @@ account and click **Scan**.
       with a similar name carry. Digits in the name count as equal, so
       `web-ber07` is compared with `web-ber01` and `web-ber02`; without a
       match the comparison shortens the name part by part, down to the
-      first two parts. The suggestion says on how many hosts it is based.
+      first two parts. The suggestion says on how many hosts it is based;
+      the host itself never counts.
+- **Hosts not in Checkmk** (since 4.5.2) lists the hosts and objects of
+  the Syncer the Checkmk account has no host for, the name compared
+  without case, with their labels and CMDB templates. Hosts the Checkmk
+  Filter rules leave out are only listed with the option **Also hosts the
+  Checkmk Filter rules leave out**, marked `filtered`. The list shows at
+  most 1000 hosts. The same two actions as above work on the ticked hosts:
+  **Write attribute** (by default `cmk_dq__tag` with the value `review`) to
+  mark them for rules or for a later look, and **Assign the picked
+  template** with a suggestion from hosts with a similar name.
 
 ## Create the missing hosts in the CMDB
 
