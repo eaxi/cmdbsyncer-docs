@@ -99,6 +99,23 @@ account and click **Scan**.
   env:prod` finds the Linux hosts in production. **Group by** sorts the list
   by the value of one label, hosts without that label come last. Toggle all
   only ticks the hosts the filter shows.
+- **Filtered Hosts in Checkmk** (since 4.5.2) lists the hosts of the Syncer
+  the Checkmk Filter rules leave out of the export (Ignore Matching Hosts)
+  that Checkmk still has. The name is compared without case. Every host
+  shows its Checkmk folder, its labels in Checkmk and its CMDB templates.
+  Two actions work on the ticked hosts:
+    - **Write attribute** stores a value in the inventory of each host, by
+      default the Checkmk folder (`{{ folder }}`, `{{ hostname }}` also
+      works). With the name `folder` the attribute is `cmk_dq__folder`. An
+      import does not replace the inventory, and rules can use it, for
+      example to move the host to the folder it has in Checkmk today. An
+      empty value removes the attribute.
+    - **Assign the picked template** gives each host the template chosen in
+      its row. The row comes with a suggestion: the template most hosts
+      with a similar name carry. Digits in the name count as equal, so
+      `web-ber07` is compared with `web-ber01` and `web-ber02`; without a
+      match the comparison shortens the name part by part, down to the
+      first two parts. The suggestion says on how many hosts it is based.
 
 ## Create the missing hosts in the CMDB
 
