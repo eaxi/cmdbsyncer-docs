@@ -30,6 +30,13 @@ site-c;DC3;team-c
 
 The list view shows how many keys a table has and its columns.
 
+Below the table, the form shows a **Preview** while you type: the header line
+(it is never an entry), the column that is searched and the one that is
+returned, the `lookup()` call to copy and a field to test a key. In Key / Value
+mode only the position of the columns counts: the first column is searched,
+the second is returned. The names of the header only matter when you ask for
+another column or loop with `lookup_rows()`.
+
 ## Mode: Key / Value or Table
 
 **Key / Value** (the default) is for `lookup()`: the first column is the
