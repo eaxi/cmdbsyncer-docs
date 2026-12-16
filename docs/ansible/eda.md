@@ -31,9 +31,12 @@ Create an account under **Accounts** with the type **Event Driven Ansible**.
 | Field | Meaning |
 | :---- | :------ |
 | Conditions | Which hosts send the event |
-| Event | Name of the event, the rulebook matches on `event.payload.event`. Jinja with the host attributes is allowed. |
-| Extra Vars | YAML `key: value` pairs, Jinja with the host attributes is allowed. Sent as `event.payload.vars`. |
+| Event Name | With Extra Vars the name the rulebook matches on as `event.payload.event`. With a Payload only the name in the Event History. Jinja with the host attributes is allowed. |
+| Extra Vars (or Payload) | YAML `key: value` pairs, Jinja with the host attributes is allowed. Sent as `event.payload.vars` in the format below. |
+| Payload (or Extra Vars) | YAML `key: value` pairs sent as the whole event, nothing added, see [Own Payload](#own-payload). |
 | Resend after hours | Send again after this many hours while the host still matches (default 24). `0` sends once and never again. |
+
+An event takes either Extra Vars or a Payload, the form refuses both.
 
 An event looks like this:
 
@@ -48,7 +51,25 @@ An event looks like this:
 }
 ```
 
-Extra Vars that are no valid YAML mapping are not sent: the event shows up as failure in the Event History with the reason.
+Extra Vars or a Payload that are no valid YAML mapping are not sent: the event shows up as failure in the Event History with the reason.
+
+`{{ACCOUNT:name:field}}` in Extra Vars or Payload is replaced by that field of the account. The Event History and the dry run show passwords of accounts as `********`, the event itself carries them.
+
+### Own Payload
+
+When the rulebook expects its own format, for example the payload that worked on [Send Test Event](#send-test-event), put it into **Payload**. It is sent as it is, with the Jinja rendered for the host, so the keys end up directly under `event.payload`. Values that depend on the host come from Jinja: an expression without quotes gives `true` or `false`.
+
+```yaml
+action: deploy
+checkmk_automation_user: "{{ACCOUNT:cmk:username}}"
+checkmk_automation_secret: "{{ACCOUNT:cmk:password}}"
+checkmk_server_url: "{{ACCOUNT:cmk:address}}"
+cmk_register_hostname: "{{ HOSTNAME }}"
+cmk_register_tls: {{ 'TLS is not' in cmk_svc__check_mk_agent_output }}
+cmk_register_bakery: {{ 'updater is not registered' in cmk_svc__check_mk_agent_output }}
+```
+
+One rule whose conditions match a host with either problem then sends one event with both switches set as needed.
 
 ## Repeated Events
 
@@ -91,7 +112,7 @@ Use it to check the account and the rulebook before the first rule exists. The f
 1. Inventorize the agent state from Checkmk: under **Checkmk → Inventorize from Checkmk Settings**, add `Check_MK Agent` with the source **Service Plugin Output**, and run `./cmdbsyncer checkmk inventorize_hosts ACCOUNT` (or its cronjob). Every host then carries `cmk_svc__check_mk_agent_output` (see [Manage Checkmk Agents](cmk_agents.md)).
 2. Create two Event Rules:
 
-| Rule | Condition | Event |
+| Rule | Condition | Event Name |
 | :--- | :-------- | :---- |
 | Register TLS | `cmk_svc__check_mk_agent_output` contains `TLS is not activated on monitored host` | `register_agent_tls` |
 | Register Bakery | `cmk_svc__check_mk_agent_output` contains `not registered` | `register_agent_bakery` |
