@@ -108,6 +108,7 @@ Use it to check the account and the rulebook before the first rule exists. The f
 ```bash
 ./cmdbsyncer eda send_events ACCOUNT            # send the events
 ./cmdbsyncer eda send_events ACCOUNT --dry-run  # only print them
+./cmdbsyncer eda send_events ACCOUNT --force    # send also what went out within Resend after hours
 ./cmdbsyncer eda debug_host srv01               # matching rules and the events of one host
 ```
 
