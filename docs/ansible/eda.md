@@ -111,8 +111,11 @@ Use it to check the account and the rulebook before the first rule exists. The f
 ./cmdbsyncer eda send_events ACCOUNT            # send the events
 ./cmdbsyncer eda send_events ACCOUNT --dry-run  # only print them
 ./cmdbsyncer eda send_events ACCOUNT --force    # send also what went out within Resend after hours
+./cmdbsyncer eda send_events ACCOUNT --host srv01 --force  # fire the events of one host now
 ./cmdbsyncer eda debug_host srv01               # matching rules and the events of one host
 ```
+
+`--host` evaluates only that host. The other hosts and their [Repeated Events](#repeated-events) streaks stay as they are; without `--force` the Resend after hours still applies.
 
 ## Example: register Checkmk agents that are not registered
 
