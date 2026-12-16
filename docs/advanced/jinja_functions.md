@@ -135,6 +135,19 @@ Cleans a string so it can be used as a valid Checkmk hostname. Replaces or remov
 
 ---
 
+## `cmk_site_address(name)`
+
+The Server Address of the Checkmk site `name` from **Checkmk → Site Management**. Enabled entries count first. An unknown site, or a site name on several servers, gives an empty string and an error in the log.
+
+```jinja
+{{ cmk_site_address(cmk__site) }}
+{# "remote1" → "mon01.example.com" #}
+```
+
+`cmk__site` is there once `site` is in the Checkmk attributes of **Inventorize from Checkmk Settings**.
+
+---
+
 ## `get_ip_network(ip_string)`
 
 Converts an IP address with a subnet mask into CIDR network notation (host bits zeroed out).

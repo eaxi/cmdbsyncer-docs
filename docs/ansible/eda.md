@@ -65,9 +65,13 @@ checkmk_automation_user: "{{ACCOUNT:cmk:username}}"
 checkmk_automation_secret: "{{ACCOUNT:cmk:password}}"
 checkmk_server_url: "{{ACCOUNT:cmk:address}}"
 cmk_register_hostname: "{{ HOSTNAME }}"
+cmk_register_tls_site: "{{ cmk__site }}"
+cmk_register_tls_server: "{{ cmk_site_address(cmk__site) }}"
 cmk_register_tls: {{ 'TLS is not' in cmk_svc__check_mk_agent_output }}
 cmk_register_bakery: {{ 'updater is not registered' in cmk_svc__check_mk_agent_output }}
 ```
+
+`cmk__site` is the site of the host from the Checkmk inventory (`site` in the Checkmk attributes of **Inventorize from Checkmk Settings**), [`cmk_site_address()`](../advanced/jinja_functions.md#cmk_site_addressname) gives its server from Site Management.
 
 One rule whose conditions match a host with either problem then sends one event with both switches set as needed.
 
