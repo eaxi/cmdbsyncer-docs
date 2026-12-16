@@ -75,6 +75,8 @@ cmk_register_bakery: {{ 'updater is not registered' in cmk_svc__check_mk_agent_o
 
 One rule whose conditions match a host with either problem then sends one event with both switches set as needed.
 
+The Event History keeps for every event the URL, the payload as sent (passwords as `********`) and the full answer of the event stream with its status line and headers, up to 20000 characters.
+
 ## Repeated Events
 
 An event should make its condition go away: after the registration the agent no longer reports that it is not registered, the host no longer matches, nothing is sent anymore. When that does not happen, the event goes out again after every resend interval (or, while the event stream does not accept it, on every cron run) and nothing changes.
@@ -95,7 +97,7 @@ The same numbers are available over the REST API for monitoring, for example wit
 
 ## Send Test Event
 
-**Modules → Event Driven Ansible → Send Test Event** posts one event with your own JSON to the event stream of an account, with its address, authentication and TLS settings. Rules and hosts are not involved. The page shows the URL the event was posted to, the HTTP status and the full answer of the event stream with its headers. The event goes into the Event History under the rule name "Test Event", which keeps the first 500 characters of the answer.
+**Modules → Event Driven Ansible → Send Test Event** posts one event with your own JSON to the event stream of an account, with its address, authentication and TLS settings. Rules and hosts are not involved. The page shows the URL the event was posted to, the HTTP status and the full answer of the event stream with its headers. The event goes into the Event History under the rule name "Test Event".
 
 Use it to check the account and the rulebook before the first rule exists. The form is prefilled with an event in the format above.
 
