@@ -40,7 +40,7 @@ You can combine `--debug-rules` with `--debug` to also raise exceptions during t
 
 ## Debug Page in the Web Interface
 
-The same analysis is available in the GUI: open a host and switch to its **Debug** tab, or use the **Debug** entry and enter a hostname. Pick the target system (Checkmk, Netbox, Ansible, i-doit, VMware, Jira Cloud) and press *Analyze*.
+The same analysis is available in the GUI: open a host and switch to its **Debug** tab, or use the **Debug** entry and enter a hostname. Pick the target system (Checkmk, Netbox, Ansible, i-doit, VMware, Jira Cloud, Event Driven Ansible) and press *Analyze*.
 
 The page shows:
 

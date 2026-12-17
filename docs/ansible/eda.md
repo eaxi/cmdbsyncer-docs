@@ -117,6 +117,8 @@ Use it to check the account and the rulebook before the first rule exists. The f
 
 `--host` evaluates only that host. The other hosts and their [Repeated Events](#repeated-events) streaks stay as they are; without `--force` the Resend after hours still applies.
 
+The same check is in the GUI: on the **Debug** tab of a host, pick the target **Event Driven Ansible**. It lists the matching rules and the events the host would send, with masked secrets. Nothing is sent. <span class="since">Since 4.5.3</span>
+
 ## Example: register Checkmk agents that are not registered
 
 1. Inventorize the agent state from Checkmk: under **Checkmk → Inventorize from Checkmk Settings**, add `Check_MK Agent` with the source **Service Plugin Output**, and run `./cmdbsyncer checkmk inventorize_hosts ACCOUNT` (or its cronjob). Every host then carries `cmk_svc__check_mk_agent_output` (see [Manage Checkmk Agents](cmk_agents.md)).
