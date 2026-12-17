@@ -233,8 +233,9 @@ says why, for example `HTTP 401 Unauthorized`.
 Section **Before the Update: Call a URL** of the settings calls a URL
 before a site is updated, for example a workflow that takes a snapshot of
 the VM. The update of that server goes on only after a successful answer;
-otherwise it stops before the downtime, and the run says why. Sites that
-are created or already on the version are not called for.
+otherwise it stops before the downtime, and the run says why (see Continue
+on Failure below). Sites that are created or already on the version are not
+called for.
 
 | Option | Description |
 |:-------|:------------|
@@ -243,6 +244,7 @@ are created or already on the version are not called for.
 | Body | JSON, rendered for each server and site with `{{ SERVER }}`, `{{ SITE }}`, `{{ CMK_VERSION }}` (the new one), `{{ CMK_EDITION }}`, `{{ SETTINGS }}` and the Ansible custom variables of the site |
 | Success Field / Value | A field of the JSON answer as dotted path and the value it must have. Empty: an answer with HTTP 2xx is enough |
 | Timeout | Seconds to wait for the answer, default 600 |
+| Continue on Failure | <span class="since">Since 4.5.3</span> A failed call does not stop the update: the run shows the reason as a warning and updates the server anyway |
 
 Example for a snapshot workflow that answers with
 `{"item1": 200, "item2": {"workflowStatus": "Completed", ...}}`, with the
