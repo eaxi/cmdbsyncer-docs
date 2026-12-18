@@ -2,7 +2,7 @@
 
 This page is a complete, worked example: Netbox network devices — switches,
 routers and firewalls — are exported as CIs into ServiceNow. The rule set was
-tested end to end against Netbox 4.5 and a ServiceNow instance; it is a good
+tested end to end against Netbox 4.5 and 4.7 with a ServiceNow instance; it is a good
 starting point to adapt to your own roles, statuses and fields.
 
 What it does:
@@ -24,7 +24,8 @@ named `snow-export`.
 
 - ServiceNow prepared as in [ServiceNow Setup](servicenow_setup.md),
   optionally with the `NetBox` choice for `discovery_source`.
-- Netbox devices imported: `./cmdbsyncer netbox import_devices netbox`.
+- Netbox devices imported: `./cmdbsyncer netbox import_devices netbox`
+  (the Netbox account needs a v1 token, see [Netbox Setup](../netbox/index.md)).
 - A ServiceNow account `snow-export` (see [Account](account.md)), e.g.:
 
   ```text
@@ -128,6 +129,9 @@ comments:NetBox device {{ id }} | site {{ nb_site | default('-') }}{% if nb_loca
 
 Netbox custom fields are under `custom_fields`, e.g.
 `{{ custom_fields.sw_version }}`. Any other custom field works the same way.
+Since Netbox 4.7 a selection custom field comes as value and label, e.g.
+`{'value': 'done', 'label': 'Done'}`: use `{{ custom_fields.ztp_state.value }}`
+(before 4.7: `{{ custom_fields.ztp_state }}`).
 
 !!! tip "Empty Netbox values"
     `serial_number:{{ serial or '' }}` sends an empty string when the device

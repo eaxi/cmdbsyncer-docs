@@ -3,6 +3,13 @@ You need at Least an API Key, to Set up the Connection as Account in Syncer.
 To create one, login to Netbox and switch to Admin → API Token.
 This Token you have to set as Password for the Syncer Account you use with Netbox.
 
+!!! note "Netbox 4.5 and newer: use a v1 token"
+    The Syncer sends the token as `Authorization: Token <token>`, which only
+    works for v1 (legacy) tokens. Since Netbox 4.5 a new token is v2 by
+    default (`nbt_<key>.<token>`, sent as `Bearer`); select **Version v1**
+    when you create it. Tested with Netbox 4.5 and 4.7. Netbox deprecated
+    v1 tokens since 4.6 and will remove them in a later release.
+
 If the Netbox Installation is a new one, also make sure to set a Default Location (Site) which is required for every Device you create.
 
 Also, you need to Set up a Reference Field for the Devices, that the Syncer can mark systems owned by him. This Field does not need to be Visible, and the Syncer uses it to store the Account ID in there. This way, the Syncer knows which Device was created by him. 
