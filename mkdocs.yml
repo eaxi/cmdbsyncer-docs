@@ -147,7 +147,14 @@ nav:
   - I-Doit:
       - Idoit Basics: i-doit/index.md
   - ServiceNow:
-      - ServiceNow Import: servicenow/index.md
+      - Overview: servicenow/index.md
+      - ServiceNow Setup: servicenow/servicenow_setup.md
+      - Account: servicenow/account.md
+      - Import: servicenow/import.md
+      - Export: servicenow/export.md
+      - Netbox → ServiceNow: servicenow/netbox_to_servicenow.md
+      - Bidirectional Sync: servicenow/bidirectional.md
+      - Troubleshooting: servicenow/troubleshooting.md
   - VMware:
       - VMware vCenter: vmware/index.md
   - Rest APIs/ Json:

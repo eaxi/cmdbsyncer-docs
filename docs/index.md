@@ -53,6 +53,7 @@ CMDBsyncer imports hosts and attributes from one or more sources, processes them
 | [Checkmk](checkmk/index.md) | ✓ | ✓ | Full host lifecycle, rules, tags, labels, groups, BI, DCD, agents, sites — tested with 140,000+ hosts |
 | [Netbox](netbox/index.md) | ✓ | ✓ | Devices, VMs, interfaces, IPAM, contacts, sites |
 | [I-Doit](i-doit/index.md) | ✓ | ✓ | Template-based device sync |
+| [ServiceNow](servicenow/index.md) | ✓ | ✓ | CMDB CIs via the Table API: import, rule-based export, Netbox round trip |
 | [Ansible](ansible/index.md) | — | ✓ | Dynamic inventory source, Checkmk agent and site management, UI playbook runner with run history and rule-driven firing |
 | [CMDB Mode](cmdb/index.md) | ✓ | ✓ | Use CMDBsyncer itself as a lightweight CMDB |
 
@@ -64,7 +65,6 @@ CMDBsyncer imports hosts and attributes from one or more sources, processes them
 | [CSV](csv/index.md) | Import hosts or enrich attributes from CSV files |
 | [LDAP](ldap/index.md) | Import objects from LDAP directories |
 | [JDisc](jdisc/index.md) | Import devices from JDisc Discovery |
-| [ServiceNow](servicenow/index.md) | Import hosts from the ServiceNow Table API (CMDB CIs) |
 | [Jira](jira/index.md) | Import objects from Jira (on-prem and cloud) |
 | [Cisco DNA](ciscodna/index.md) | Import devices and interface information |
 | BMC Remedy | Limited import from BMC Remedy |
