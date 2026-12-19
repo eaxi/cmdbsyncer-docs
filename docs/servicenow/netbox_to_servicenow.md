@@ -35,9 +35,10 @@ named `snow-export`.
   export_correlation_prefix  cmdbsyncer:
   ```
 
-  With these identifier fields a device is found by its serial number first,
-  so a renamed device keeps its CI, and CIs that already exist with the same
-  serial (Discovery, manual) are adopted. See
+  With these identifier fields (the default is `correlation_id` only) a
+  device is found by its serial number first, so a renamed device keeps its
+  CI, and CIs that already exist with the same serial (Discovery, manual) are
+  adopted. See
   [Choosing identifier fields](export.md#how-the-export-finds-an-existing-ci).
 - On the Netbox account, `delete_host_if_not_found_on_import` (e.g.
   `source_account_name:netbox`, see
@@ -241,11 +242,12 @@ this order (see [Schedule](bidirectional.md#schedule)).
 
 ## Variations
 
-- **Only own CIs.** The default `serial_number,correlation_id` adopts CIs
-  that already exist with the same serial number (Discovery, manual): they
-  are updated with the fields of the rules, including `name`, and keep their
-  own `correlation_id` if they have one. To touch only CIs this account
-  created, set `export_identifier_fields` to `correlation_id`. A renamed
+- **Only own CIs.** The identifier fields of this example,
+  `serial_number,correlation_id`, adopt CIs that already exist with the same
+  serial number (Discovery, manual): they are updated with the fields of the
+  rules, including `name`, and keep their own `correlation_id` if they have
+  one. To touch only CIs this account created, leave
+  `export_identifier_fields` at its default `correlation_id`. A renamed
   device then gets a new CI, unless a stable
   `snow_correlation_id` = `cmdbsyncer:snow-export:nb-{{ id }}` is added to
   rule 60 before the first export (see

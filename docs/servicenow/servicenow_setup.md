@@ -231,7 +231,7 @@ The network classes `cmdb_ci_ip_switch`, `cmdb_ci_ip_router` and
 | Field | Type | Notes |
 | :---- | :--- | :---- |
 | `name`, `serial_number`, `asset_tag`, `model_number` | string | Neither `name` nor `serial_number` is unique: the Table API accepts duplicates |
-| `correlation_id` | string (512) | Key of the export. By default the export looks a CI up by `serial_number`, then `correlation_id`, see [Export](export.md#how-the-export-finds-an-existing-ci) |
+| `correlation_id` | string (512) | Key of the export. By default the export looks a CI up by `correlation_id` only (opt-in: `serial_number` first), see [Export](export.md#how-the-export-finds-an-existing-ci) |
 | `manufacturer` | reference → `core_company` | Resolved by name |
 | `model_id` | reference → `cmdb_model` | Resolved by display name, e.g. `Cisco Catalyst 6500` |
 | `location` | reference → `cmn_location` | Resolved by name |

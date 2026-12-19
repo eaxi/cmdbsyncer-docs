@@ -42,8 +42,11 @@ entry of the run (`skipped_without_hostname`).
 When the same Syncer also [exports](export.md) to ServiceNow, the import would
 read the CIs of its own export again and create a second host for each of
 them. To prevent that, the import leaves out every record whose
-`correlation_id` starts with the account's `export_correlation_prefix`
-(default `cmdbsyncer:`) — the prefix every CI created by the export carries.
+`correlation_id` starts with `<export_correlation_prefix><account>:` of one
+of the ServiceNow accounts of this Syncer (default prefix `cmdbsyncer:`, e.g.
+`cmdbsyncer:snow-export:`) — the start every CI created by the export of that
+account carries. A CI someone else marks with the prefix alone, e.g.
+`cmdbsyncer:netbox:42`, is imported.
 
 - The check is on by default: `import_exclude_own_records = True`. Set it to
   `False` to import every record.
@@ -56,18 +59,21 @@ them. To prevent that, the import leaves out every record whose
 - **Query Table** shows such a record without a hostname, as the import
   would not create it.
 - Use the **same `export_correlation_prefix` on all ServiceNow accounts** of a
-  Syncer. The import account compares with its own prefix, not with the one
-  of the export account.
+  Syncer. The import account combines its own prefix with the names of all
+  ServiceNow accounts, not with the prefix of the export account.
+- Renaming an exporting account (or deleting it) makes its CIs foreign: the
+  import reads them again, and the export no longer finds them by
+  `correlation_id`.
 
 !!! note
     The export only stamps its `correlation_id` on a CI it creates, or on an
     existing CI whose `correlation_id` is still empty (see
     [Matching](export.md#how-the-export-finds-an-existing-ci)). Such a matched
     CI, e.g. one created by Discovery and found by its serial number, is from
-    then on treated as an own record and no longer imported. With the default
-    `export_identifier_fields` (`serial_number,correlation_id`) this happens to
+    then on treated as an own record and no longer imported. With
+    `serial_number` among the `export_identifier_fields` this happens to
     every existing CI without a `correlation_id` that the export finds by its
-    serial number.
+    serial number. The default `correlation_id` finds no foreign CIs.
 
 ## Master Account and Ownership
 

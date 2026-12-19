@@ -62,7 +62,8 @@ The recommended order is in [Bidirectional Sync](bidirectional.md#schedule).
   rules do not set are never touched, so ServiceNow users and other tools can
   maintain them.
 - A CI that already existed (Discovery, SCCM, manual) and is found by an
-  identifier field — by default its serial number — is updated with the
+  identifier field — e.g. its serial number, when the account opts in with
+  `serial_number,correlation_id` — is updated with the
   fields of the rules, but keeps its own `correlation_id` if it has one.
 - A host that was imported **from** ServiceNow is never exported **to**
   ServiceNow.
@@ -84,11 +85,12 @@ The plugin deliberately keeps to a small, predictable feature set:
   ignored by a rule, leaves its CI untouched in ServiceNow. Retire CIs in
   ServiceNow, or map a status to `install_status = 7` (Retired) with a rule
   while the host still exists.
-- **Renames need a serial number.** A device renamed in Netbox is a new host
-  in the Syncer. If it has a serial number and the rules send
-  `serial_number`, the export finds its CI by the serial and renames it — no
-  second CI. Without a serial only the `correlation_id`, which contains the
-  hostname, is left: the rename creates a new CI and the old one stays (see
+- **Renames need serial matching.** A device renamed in Netbox is a new host
+  in the Syncer. With `export_identifier_fields = serial_number,correlation_id`,
+  a serial number and rules that send `serial_number`, the export finds its
+  CI by the serial and renames it — no second CI. With the default, or
+  without a serial, only the `correlation_id`, which contains the hostname,
+  is left: the rename creates a new CI and the old one stays (see
   [Troubleshooting](troubleshooting.md#a-renamed-device-gets-a-second-ci)).
 - **No reference lookups.** Reference fields (`manufacturer`, `location`,
   `model_id`, …) are sent as text. ServiceNow resolves an existing name to its

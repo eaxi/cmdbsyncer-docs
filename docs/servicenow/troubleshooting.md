@@ -177,14 +177,16 @@ Typical causes:
 
 A renamed device is a new host in the Syncer without a stored `sys_id`, and
 the default correlation id `<prefix><account>:<hostname>` no longer matches.
-The export finds the CI by its serial number instead, renames it and, for a
-CI this account created, changes its `correlation_id` too. A second CI is
-only created when that does not work:
+With `serial_number` among the identifier fields, the export finds the CI by
+its serial number instead, renames it and, for a CI this account created,
+changes its `correlation_id` too. A second CI is created when that does not
+work:
 
-- the device has no serial number in Netbox,
-- the rules do not send `serial_number` (check with `debug_host`),
 - `export_identifier_fields` (or a `snow_identifier_fields` rule) does not
-  contain `serial_number`.
+  contain `serial_number` — the default is `correlation_id` only, set
+  `serial_number,correlation_id`,
+- the device has no serial number in Netbox,
+- the rules do not send `serial_number` (check with `debug_host`).
 
 Retire or delete the second CI in ServiceNow by hand. For devices without a
 serial, a stable `snow_correlation_id` avoids it, set **before** the first

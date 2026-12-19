@@ -73,7 +73,7 @@ of both methods is described in [ServiceNow Setup](servicenow_setup.md).
 | `sysparm_fields` | *(empty)* | Comma-separated field list. Empty reads every field |
 | `sysparm_display_value` | `true` | `true`: readable values (a reference shows its name), `false`: raw values and sys_ids, `all`: both |
 | `sysparm_limit` | `1000` | Records per request while paging. Empty sends no limit and reads a table in one request |
-| `import_exclude_own_records` | `True` | Leave out the CIs this Syncer's export created (`correlation_id` starting with `export_correlation_prefix`), see [Import](import.md#cis-the-syncer-exported-itself) |
+| `import_exclude_own_records` | `True` | Leave out the CIs the exports of this Syncer created (`correlation_id` starting with `<export_correlation_prefix><account>:` of one of its ServiceNow accounts), see [Import](import.md#cis-the-syncer-exported-itself) |
 | `compare_exclude_accounts` | *(empty)* | Accounts whose hosts **Compare with Syncer** leaves out, set from Query Table |
 
 ### Child tables (inventorize)
@@ -95,8 +95,8 @@ Details: [Network Adapters and Databases of a Server](import.md#network-adapters
 | Field | Default | Description |
 | :---- | :------ | :---------- |
 | `export_default_class` | `cmdb_ci_server` | CI class (table) of a host no `snow_class` rule sets one for, e.g. `cmdb_ci_netgear`. Empty, and no rule sets a class: the host fails with `No CI class` |
-| `export_identifier_fields` | `serial_number,correlation_id` | Fields an existing CI is looked up by when the host has no stored `sys_id`, comma separated, tried in order. Fields without a value for the host are skipped. With the default, a device is found by its serial number first, so a renamed device keeps its CI; `correlation_id` alone only ever touches CIs this account created. The `correlation_id` of a CI found this way is only set when it is empty or was created by this account. See [Matching](export.md#how-the-export-finds-an-existing-ci) |
-| `export_correlation_prefix` | `cmdbsyncer:` | Start of the `correlation_id` of a created CI: `<prefix><account>:<hostname>`. Use the same prefix on **all** ServiceNow accounts of this Syncer; the import's own-record check matches on it |
+| `export_identifier_fields` | `correlation_id` | Fields an existing CI is looked up by when the host has no stored `sys_id`, comma separated, tried in order. Fields without a value for the host are skipped. The default only ever finds CIs this account created. With `serial_number,correlation_id` a device is found by its serial number first, so a renamed device keeps its CI — but a CI of another source (Discovery, SCCM) with the same serial is written too. The `correlation_id` of a CI found this way is only set when it is empty or was created by this account. See [Matching](export.md#how-the-export-finds-an-existing-ci) |
+| `export_correlation_prefix` | `cmdbsyncer:` | Start of the `correlation_id` of a created CI: `<prefix><account>:<hostname>`. Use the same prefix on **all** ServiceNow accounts of this Syncer; the import's own-record check matches on `<prefix><account>:` of every ServiceNow account. The name of an exporting account must not contain `:`, the export refuses to run otherwise |
 
 The export also honours the account's **Object Filter** for the job
 *ServiceNow: Export hosts* (see

@@ -11,7 +11,8 @@ updated; only fields that differ are written.
    `inventory_user`), optionally OAuth — see [ServiceNow Setup](servicenow_setup.md).
 2. Create an [account](account.md) of type **ServiceNow**, role **Export
    target**. Set `export_default_class`, and check `export_identifier_fields`
-   and `export_correlation_prefix`.
+   and `export_correlation_prefix`. The account name becomes part of the
+   `correlation_id` and must not contain `:`.
 3. Optional: flatten the attributes you need with **Modules → ServiceNow →
    Rewrite Attributes** (see [Rewrite Attributes](../basics/rewrite_attributes.md)).
 4. Create **Modules → ServiceNow → Export Rules** for class and fields.
@@ -41,7 +42,7 @@ template with all host attributes (after the ServiceNow rewrite rules) and
 | `snow_class` | e.g. `cmdb_ci_ip_switch` | CI class (table) of the host. A later rule replaces it. Without one, `export_default_class` of the account applies |
 | `snow_field` | `field:value` or a dict `{'field': 'value', …}` | Sets one or more fields. Fields of later rules are added; the same field set again is replaced |
 | `snow_identifier_fields` | e.g. `correlation_id` or `asset_tag,correlation_id` | Replaces `export_identifier_fields` of the account for the matching hosts |
-| `snow_correlation_id` | e.g. `cmdbsyncer:netbox:{{ id }}` | `correlation_id` of a CI created for the host, instead of `<prefix><account>:<hostname>` |
+| `snow_correlation_id` | e.g. `cmdbsyncer:snow-export:nb-{{ id }}` | `correlation_id` of a CI created for the host, instead of `<prefix><account>:<hostname>` |
 | `ignore_host` | – | The host is not exported |
 
 ### `snow_field` in detail
@@ -107,7 +108,7 @@ host before it writes:
      - If the CI was deleted in ServiceNow meanwhile, the export goes on
        with step 2 and creates it again if nothing is found.
 2. **Identifier fields**, in the order of `export_identifier_fields`
-   (default `serial_number,correlation_id`) or `snow_identifier_fields`. A
+   (default `correlation_id`) or `snow_identifier_fields`. A
    field without a value for the host is skipped; for each other field the
    export searches the class for `field=value`.
      - One hit: that is the CI.
@@ -123,8 +124,10 @@ host before it writes:
 3. **Nothing found:** the CI is created (POST) with all fields of the
    payload, including `name` and `correlation_id`.
 
-With the default, a device with a serial number is matched by its serial
-first; a device without one falls back to the `correlation_id`.
+With the default `correlation_id`, the export only finds CIs this account
+created. With `serial_number,correlation_id`, a device with a serial number
+is matched by its serial first; a device without one falls back to the
+`correlation_id`.
 
 When a CI is found, the export compares every field of the payload with the
 CI and PATCHes only the fields that differ. A field counts as unchanged when
@@ -146,16 +149,16 @@ same serial number.
     `correlation_id` themselves. Such a CI is updated with the other fields,
     but keeps its `correlation_id`.
 
-**Choosing identifier fields.** The default `serial_number,correlation_id`
-finds a device by its serial number first. That keeps the CI across a
-rename, and it also **adopts** CIs that already exist in ServiceNow with the
-same serial — created by Discovery, SCCM or by hand: they are updated with
-the fields of your rules, including `name`, and keep their own
-`correlation_id`. Make sure the serial numbers are unique in the class and
-that the rules send `serial_number`. If the export should only ever touch
-CIs this account created, set `export_identifier_fields` to `correlation_id`;
-then a rename creates a new CI (see below). `name` can be added as a further
-identifier, but is no help with renames.
+**Choosing identifier fields.** The default `correlation_id` only ever
+touches CIs this account created; a rename creates a new CI (see below).
+`serial_number,correlation_id` finds a device by its serial number first.
+That keeps the CI across a rename, but it also **adopts** CIs that already
+exist in ServiceNow with the same serial — created by Discovery, SCCM or by
+hand: they are updated with the fields of your rules, including `name`, and
+keep their own `correlation_id`. Opt in only if that is wanted, make sure the
+serial numbers are unique in the class and that the rules send
+`serial_number`. `name` can be added as a further identifier, but is no help
+with renames.
 
 ### Renames
 
@@ -163,22 +166,25 @@ A renamed host is a new host in the Syncer, without a stored `sys_id`. The
 default correlation id contains the hostname
 (`<export_correlation_prefix><account>:<hostname>`, e.g.
 `cmdbsyncer:snow-export:sw-core-01`), so it no longer matches. What happens
-depends on the serial number:
+depends on the identifier fields and the serial number:
 
-- **With a serial** (and `serial_number` among the identifier fields and sent
-  by the rules): the export finds the CI by its serial and updates `name`. If
-  this account created the CI, its `correlation_id` is changed to the new
-  hostname as well; a foreign CI keeps its `correlation_id`, an empty one is
-  set. No second CI is created.
-- **Without a serial:** only the `correlation_id` is left, it finds nothing,
-  and a new CI is created; the old one stays and is no longer updated. A
+- **With `serial_number,correlation_id` and a serial** sent by the rules:
+  the export finds the CI by its serial and updates `name`. If this account
+  created the CI, its `correlation_id` is changed to the new hostname as
+  well; a foreign CI keeps its `correlation_id`, an empty one is set. No
+  second CI is created.
+- **With the default `correlation_id`, or without a serial:** only the
+  `correlation_id` is left, it finds nothing, and a new CI is created; the
+  old one stays and is no longer updated. A
   `snow_correlation_id` built from a stable value avoids that, e.g.
   `cmdbsyncer:snow-export:nb-{{ id }}` for the Netbox device id. Starting it
-  with `<export_correlation_prefix><account>:` keeps the CI an own CI of the
-  account, whose `correlation_id` the export may still change later. With
-  any other text after the prefix (e.g. `cmdbsyncer:netbox:{{ id }}`) the
-  import still recognises the CI, but the export never changes its
-  `correlation_id` again — decide on the scheme before the first export.
+  with `<export_correlation_prefix><account>:` is required: the import only
+  leaves out CIs with that start (see
+  [Import](import.md#cis-the-syncer-exported-itself)), and only then the
+  export may still change the `correlation_id` later. With any other text
+  after the prefix (e.g. `cmdbsyncer:netbox:{{ id }}`) the CI comes back as
+  a host with the next ServiceNow import — decide on the scheme before the
+  first export.
 
 The old host stays in the Syncer until an import removes it. Set
 `delete_host_if_not_found_on_import` on the import account (e.g. Netbox, see
@@ -226,9 +232,8 @@ with the changed fields:
  -- ServiceNow export (dry run, nothing written): created: 1, updated: 1, unchanged: 1, errors: 0
 ```
 
-The dry run log writes request bodies at INFO level. Make sure your version
-masks secrets in form bodies before you run a dry run with OAuth on a system
-whose logs others can read.
+The dry run log writes request bodies at INFO level, with secrets masked:
+the OAuth token request shows `client_secret` as `***REDACTED***`.
 
 ## Output and Errors
 
