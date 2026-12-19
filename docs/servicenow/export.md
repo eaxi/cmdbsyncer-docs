@@ -53,7 +53,11 @@ serial_number:{{ serial or '' }}
 
 - Only the first colon separates field and value, the value may contain
   colons (`comments:see http://…`).
-- A dict must be a valid Python literal after rendering.
+- A dict is read as a Python literal **before** rendering: the field names
+  are literal, each value is a template of its own. An attribute value with
+  a quote in it therefore stays inside its field and cannot add fields.
+  Inside a dict value write strings in a template with double quotes,
+  `{'location': '{{ site | default("-") }}'}`.
 - `name` is always set to the hostname, and `correlation_id` to the
   correlation id; a `snow_field` for either replaces that value.
 - All values are sent as strings.
@@ -62,10 +66,10 @@ serial_number:{{ serial or '' }}
   alone when the attribute is empty, make the whole outcome render empty:
   `{% if serial %}serial_number:{{ serial }}{% endif %}`. An outcome that
   renders to nothing sets no field.
-- **Undefined attributes:** the templates are rendered in *nullify* mode — if
-  a template uses an attribute the host does not have, the whole outcome
-  renders empty and sets no field. Guard optional attributes with
-  `{{ x | default('-') }}` or `{% if x is defined %}`.
+- **Undefined attributes:** if a template uses an attribute the host does
+  not have, the whole outcome sets no field — for a dict, none of its
+  fields. Guard optional attributes with `{{ x | default('-') }}` or
+  `{% if x is defined %}`.
 - **`None`:** a label with the value `None` renders as the text `None`.
   Write `{{ serial or '' }}`.
 - **Choice fields** (`install_status`, `operational_status`, `device_type`,
